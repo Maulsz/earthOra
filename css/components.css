@@ -1,0 +1,896 @@
+/* ==========================================================================
+   components.css — Komponen yang dipakai ulang
+   Isi: button, site header & navigasi, chip filter, search field,
+        article card, modal artikel, accordion (details), tabs isu.
+   ========================================================================== */
+
+/* ==========================================================================
+   Button
+   ========================================================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-6);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+/* Ikon panah di dalam tombol bergeser sedikit saat hover
+   sebagai petunjuk "tombol ini membawa Anda ke tempat lain". */
+.button__icon {
+  width: 1.125em;
+  height: 1.125em;
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.button:hover .button__icon {
+  transform: translateX(4px);
+}
+
+.button--primary {
+  background-color: var(--color-forest-500);
+  color: var(--color-natural-white);
+}
+
+.button--primary:hover {
+  background-color: var(--color-forest-700);
+}
+
+.button--accent {
+  background-color: var(--color-lichen);
+  color: var(--color-botanical-900);
+}
+
+.button--accent:hover {
+  background-color: var(--color-lichen-light);
+}
+
+.button--ghost {
+  border-color: var(--section-line-strong);
+  color: var(--section-text);
+}
+
+.button--ghost:hover {
+  background-color: var(--section-hover);
+  border-color: var(--section-text);
+}
+
+.button--link {
+  padding: 0;
+  color: var(--section-accent);
+}
+
+.button--link:hover {
+  text-decoration: underline;
+}
+
+.button--small {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-small);
+}
+
+/* ==========================================================================
+   Site header & navigasi
+   ========================================================================== */
+
+.site-header {
+  --focus-color: var(--color-forest-500);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-height);
+  background-color: var(--color-natural-white);
+  transition: box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* Ditambahkan oleh navigation.js setelah halaman di-scroll sedikit. */
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-soft);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.logo {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+/* Tombol menu (hanya terlihat di layar < 1024px). */
+.nav-toggle {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.nav-toggle__icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Ikon "close" hanya terlihat saat menu terbuka, ikon "menu" sebaliknya. */
+.nav-toggle__icon--close {
+  display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__icon--open {
+  display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__icon--close {
+  display: block;
+}
+
+/* Saat menu terbuka, logo dan tombol berada di atas panel gelap. */
+.site-header.is-menu-open .logo,
+.site-header.is-menu-open .nav-toggle {
+  color: var(--color-on-dark);
+}
+
+.site-header.is-menu-open {
+  --focus-color: var(--color-lichen);
+}
+
+/* Panel menu mobile: layar penuh, gelap, tersembunyi secara default.
+   visibility: hidden membuat link di dalamnya tidak bisa difokus dengan Tab
+   ketika menu tertutup. */
+.site-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--header-height) var(--gutter) var(--space-12);
+  background-color: var(--color-botanical-900);
+  color: var(--color-on-dark);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    visibility 0s linear var(--duration-base);
+}
+
+.site-nav.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.site-nav__link {
+  display: inline-block;
+  padding-block: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.site-nav__link:hover,
+.site-nav__link.is-active {
+  color: var(--color-lichen);
+}
+
+.site-nav__cta {
+  margin-top: var(--space-12);
+  align-self: flex-start;
+}
+
+/* Di panel menu mobile yang gelap, CTA memakai warna Lichen
+   (aturan design system: CTA utama di latar gelap = Lichen). */
+.site-nav .site-nav__cta {
+  background-color: var(--color-lichen);
+  color: var(--color-botanical-900);
+}
+
+/* Versi desktop: menu tampil sebagai baris link biasa. */
+@media (min-width: 1024px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-12);
+    padding: 0;
+    background: none;
+    color: var(--color-ink);
+    visibility: visible;
+    opacity: 1;
+    transition: none;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    gap: var(--space-8);
+  }
+
+  .site-nav__link {
+    position: relative;
+    padding-block: var(--space-2);
+    font-family: var(--font-body);
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  /* Garis bawah tipis untuk link aktif, muncul dari kiri ke kanan. */
+  .site-nav__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link.is-active {
+    color: var(--color-ink);
+  }
+
+  .site-nav__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .site-nav .site-nav__cta {
+    margin-top: 0;
+    background-color: var(--color-forest-500);
+    color: var(--color-natural-white);
+  }
+
+  .site-nav .site-nav__cta:hover {
+    background-color: var(--color-forest-700);
+  }
+}
+
+/* ==========================================================================
+   Search field
+   ========================================================================== */
+
+.search-field {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 24rem;
+}
+
+.search-field__label {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--section-muted);
+}
+
+.search-field__control {
+  position: relative;
+}
+
+.search-field__icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-4);
+  width: 20px;
+  height: 20px;
+  color: var(--section-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-field__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-4) 0 calc(var(--space-4) + 28px);
+  border: 1px solid var(--section-line-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-natural-white);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.search-field__input:hover,
+.search-field__input:focus {
+  border-color: var(--color-forest-500);
+}
+
+.search-field__input:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   Chip filter kategori
+   ========================================================================== */
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--section-line-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--section-text);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.chip:hover {
+  border-color: var(--section-text);
+}
+
+/* aria-pressed="true" diatur oleh articles.js. Kita memakai atribut ARIA
+   sebagai selector sehingga status visual & status aksesibilitas selalu sama. */
+.chip[aria-pressed="true"] {
+  background-color: var(--color-forest-500);
+  border-color: var(--color-forest-500);
+  color: var(--color-natural-white);
+}
+
+/* ==========================================================================
+   Article card
+   ========================================================================== */
+
+.article-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.article-card__media {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+}
+
+.article-card__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.article-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--text-small);
+  color: var(--section-muted);
+}
+
+.article-card__category {
+  font-weight: 600;
+  color: var(--section-accent);
+}
+
+.article-card__title {
+  font-family: var(--font-body);
+  font-size: var(--text-h4);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* Tombol judul dibuat "melebar" menutupi seluruh card lewat ::after,
+   sehingga seluruh card bisa diklik tetapi hanya ada SATU elemen interaktif
+   (lebih baik untuk keyboard & screen reader). */
+.article-card__button {
+  text-align: left;
+  line-height: inherit;
+}
+
+.article-card__button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.article-card__excerpt {
+  color: var(--section-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-card:hover .article-card__image {
+  transform: scale(1.03);
+}
+
+.article-card:hover .article-card__button {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* ==========================================================================
+   Modal artikel (<dialog>)
+   ========================================================================== */
+
+.article-modal {
+  --focus-color: var(--color-forest-500);
+  width: min(48rem, 100% - 2 * var(--space-4));
+  max-width: none;
+  max-height: min(92vh, 60rem);
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-natural-white);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+.article-modal::backdrop {
+  background-color: var(--color-backdrop);
+}
+
+.article-modal[open] {
+  animation: modal-enter var(--duration-base) var(--ease-out);
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Area scroll ada di dalam dialog agar tombol close tetap terlihat. */
+.article-modal__scroll {
+  max-height: min(92vh, 60rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.article-modal__close {
+  position: absolute;
+  top: var(--space-4);
+  /* Cukup jauh dari tepi kanan agar tidak menimpa scrollbar area konten. */
+  right: var(--space-6);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-natural-white);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-soft);
+}
+
+.article-modal__close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.article-modal__media {
+  background-color: var(--color-paper);
+}
+
+.article-modal__image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.article-modal__body {
+  padding: var(--space-8) var(--gutter) var(--space-12);
+}
+
+.article-modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.article-modal__category {
+  font-weight: 600;
+  color: var(--color-forest-500);
+}
+
+.article-modal__title {
+  font-size: var(--text-h3);
+  margin-bottom: var(--space-6);
+}
+
+.article-modal__content {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 65ch;
+}
+
+.article-modal__sources {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-line-light);
+  font-size: var(--text-small);
+}
+
+.article-modal__sources-title {
+  font-size: var(--text-small);
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+}
+
+.article-modal__sources-list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+}
+
+.article-modal__sources-list a {
+  color: var(--color-forest-500);
+}
+
+@media (min-width: 768px) {
+  .article-modal__body {
+    padding: var(--space-12) var(--space-16) var(--space-16);
+  }
+}
+
+/* ==========================================================================
+   Accordion aksi (<details>) — tanpa JavaScript
+   ========================================================================== */
+
+.action-item {
+  /* Lebar kolom angka dipakai di dua tempat (summary & tips),
+     jadi disimpan dalam satu variabel agar keduanya selalu sejajar. */
+  --action-number-width: 3.25rem;
+  --action-gap: var(--space-4);
+  border-top: 1px solid var(--section-line);
+}
+
+.action-item:last-child {
+  border-bottom: 1px solid var(--section-line);
+}
+
+/* <summary> adalah bagian yang diklik untuk membuka/menutup <details>. */
+.action-item__summary {
+  display: grid;
+  grid-template-columns: var(--action-number-width) 1fr 44px;
+  align-items: start;
+  gap: var(--action-gap);
+  padding-block: var(--space-6);
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Menghapus segitiga bawaan browser; kita memakai indikator plus sendiri. */
+.action-item__summary::-webkit-details-marker {
+  display: none;
+}
+
+.action-item__number {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--section-accent);
+}
+
+.action-item__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: var(--space-2);
+}
+
+.action-item__teaser {
+  display: block;
+  color: var(--section-muted);
+}
+
+/* Indikator plus → silang (berputar 45°) ketika item terbuka. */
+.action-item__indicator {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--section-line-strong);
+  border-radius: var(--radius-pill);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.action-item__indicator::before,
+.action-item__indicator::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.action-item__indicator::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.action-item__summary:hover .action-item__indicator {
+  background-color: var(--section-hover);
+}
+
+.action-item[open] .action-item__indicator {
+  transform: rotate(45deg);
+}
+
+.action-item__tips {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0 0 var(--space-8) calc(var(--action-number-width) + var(--action-gap));
+  color: var(--section-text);
+}
+
+.action-item__tips li {
+  position: relative;
+  padding-left: var(--space-6);
+}
+
+/* Penanda daftar berupa garis pendek, lebih tenang daripada bullet. */
+.action-item__tips li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 12px;
+  height: 1px;
+  background-color: var(--section-accent);
+}
+
+@media (min-width: 768px) {
+  .action-item {
+    --action-number-width: 5.5rem;
+    --action-gap: var(--space-6);
+  }
+}
+
+/* ==========================================================================
+   Tabs isu lingkungan
+   ========================================================================== */
+
+.issue-tabs__list {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-8);
+  scrollbar-width: thin;
+}
+
+.issue-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--section-line-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--section-muted);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.issue-tab__number {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-label);
+  opacity: 0.7;
+}
+
+.issue-tab:hover {
+  color: var(--section-text);
+}
+
+.issue-tab[aria-selected="true"] {
+  background-color: var(--color-botanical-900);
+  border-color: var(--color-botanical-900);
+  color: var(--color-on-dark);
+}
+
+/* Desktop: daftar tab vertikal di kiri, tampil sebagai daftar editorial. */
+@media (min-width: 1024px) {
+  .issue-tabs {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: var(--space-16);
+  }
+
+  .issue-tabs__list {
+    flex-direction: column;
+    gap: 0;
+    overflow: visible;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .issue-tab {
+    gap: var(--space-4);
+    align-items: baseline;
+    min-height: auto;
+    padding: var(--space-4) 0;
+    border: none;
+    border-top: 1px solid var(--section-line);
+    border-radius: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .issue-tab:last-child {
+    border-bottom: 1px solid var(--section-line);
+  }
+
+  .issue-tab__number {
+    font-family: var(--font-body);
+    min-width: 2ch;
+  }
+
+  .issue-tab[aria-selected="true"] {
+    background: none;
+    border-color: var(--section-line);
+    color: var(--color-forest-500);
+  }
+}
+
+.issue-panel {
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* Atribut hidden diatur oleh issue-tabs.js; pastikan selalu menyembunyikan
+   panel walaupun panel memakai display: grid. */
+.issue-panel[hidden] {
+  display: none;
+}
+
+.issue-panel__media {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.issue-panel__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.issue-panel__title {
+  margin-bottom: var(--space-4);
+}
+
+.issue-panel__text {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 60ch;
+}
+
+.issue-panel__subheading {
+  margin-top: var(--space-4);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--section-accent);
+}
+
+.issue-panel__points {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.issue-panel__points li {
+  position: relative;
+  padding-left: var(--space-6);
+}
+
+.issue-panel__points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 12px;
+  height: 1px;
+  background-color: var(--section-accent);
+}
+
+.issue-panel__action {
+  margin-top: var(--space-4);
+  justify-self: start;
+}
+
+@media (min-width: 768px) {
+  .issue-panel {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .issue-panel__image {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .issue-panel:not([hidden]) {
+    animation: panel-enter var(--duration-base) var(--ease-out);
+  }
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

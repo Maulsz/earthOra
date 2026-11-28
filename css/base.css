@@ -1,0 +1,163 @@
+/* ==========================================================================
+   base.css — Reset ringan, typography dasar, dan aturan global
+   ========================================================================== */
+
+/* ---------- Reset ringan ---------- */
+
+/* box-sizing: border-box membuat padding & border dihitung di dalam lebar
+   elemen, sehingga ukuran layout lebih mudah diprediksi. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  /* Saat melompat ke #section, sisakan ruang setinggi navbar sticky
+     agar judul section tidak tertutup navbar. */
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Smooth scrolling hanya untuk pengguna yang tidak meminta gerakan minimal. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-ink);
+  background-color: var(--color-natural-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Saat menu mobile atau modal terbuka, halaman di belakangnya tidak ikut
+   di-scroll. Class is-scroll-locked ditambahkan oleh JavaScript. */
+body.is-scroll-locked {
+  overflow: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+/* ---------- Typography ---------- */
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.015em;
+  /* Mencegah satu kata tersisa sendirian di baris terakhir judul. */
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-hero);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+h4 {
+  font-family: var(--font-body);
+  font-size: var(--text-h4);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+strong {
+  font-weight: 600;
+}
+
+/* ---------- Focus ---------- */
+
+/* Outline hanya muncul saat navigasi keyboard (:focus-visible),
+   bukan saat diklik mouse. Warna menyesuaikan tema section. */
+:focus-visible {
+  outline: 2px solid var(--focus-color, var(--color-forest-500));
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Seleksi teks ---------- */
+
+::selection {
+  background-color: var(--color-lichen);
+  color: var(--color-botanical-900);
+}
+
+/* ---------- Gerakan minimal ---------- */
+
+/* Pengguna yang mengaktifkan "reduce motion" di sistem operasinya tidak
+   mendapat animasi dan transisi panjang. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,95 @@
+/* ==========================================================================
+   variables.css — Design tokens EARTHORA
+   --------------------------------------------------------------------------
+   Semua nilai desain (warna, font, ukuran, spacing, radius, shadow, animasi)
+   didefinisikan DI SINI sebagai CSS custom properties.
+   File CSS lain hanya boleh MEMAKAI variabel ini, tidak boleh menulis nilai
+   warna langsung. Sumber dokumentasi: references/design/DESIGN-BRIEF.md
+   ========================================================================== */
+
+:root {
+  /* ---------- Warna dasar (palet alam) ---------- */
+  --color-natural-white: #f6f5ef;
+  --color-paper: #ecebe3;
+  --color-sage-100: #e3e8da;
+  --color-sage-300: #c5d0b8;
+  --color-forest-500: #3e6b3c;
+  --color-forest-700: #2c4f2b;
+  --color-botanical-800: #1c2b22;
+  --color-botanical-900: #14201a;
+  --color-lichen: #c9dc6e;
+  --color-lichen-light: #d8e68f;
+
+  /* ---------- Warna teks ---------- */
+  --color-ink: #1a1f1b;
+  --color-ink-muted: #5b635c;
+  --color-on-dark: #edeee6;
+  --color-on-dark-muted: #a9b3a6;
+
+  /* ---------- Warna transparan (garis, overlay, backdrop) ---------- */
+  --color-line-light: rgba(26, 31, 27, 0.14);
+  --color-line-light-strong: rgba(26, 31, 27, 0.32);
+  --color-line-dark: rgba(237, 238, 230, 0.16);
+  --color-line-dark-strong: rgba(237, 238, 230, 0.4);
+  --color-hover-light: rgba(26, 31, 27, 0.05);
+  --color-hover-dark: rgba(237, 238, 230, 0.08);
+  --color-overlay: rgba(20, 32, 26, 0.55);
+  --color-backdrop: rgba(20, 32, 26, 0.72);
+  --color-transparent-botanical: rgba(20, 32, 26, 0);
+
+  /* ---------- Font ---------- */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* ---------- Ukuran teks (fluid: mobile → desktop) ---------- */
+  --text-hero: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);      /* 44px → 88px */
+  --text-h2: clamp(2.125rem, 1.4rem + 3.2vw, 3.75rem);    /* 34px → 60px */
+  --text-h3: clamp(1.5rem, 1.25rem + 1vw, 2rem);          /* 24px → 32px */
+  --text-h4: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem); /* 19px → 22px */
+  --text-lead: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem); /* 18px → 21px */
+  --text-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem);   /* 16px → 17px */
+  --text-small: 0.875rem;                                 /* 14px */
+  --text-label: 0.75rem;                                  /* 12px */
+  --text-stat: clamp(3rem, 2rem + 4.5vw, 6rem);           /* 48px → 96px */
+
+  /* ---------- Line height ---------- */
+  --leading-tight: 1.05;
+  --leading-heading: 1.15;
+  --leading-body: 1.65;
+
+  /* ---------- Spacing (basis 4px) ---------- */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-12: 3rem;    /* 48px */
+  --space-16: 4rem;    /* 64px */
+  --space-24: 6rem;    /* 96px */
+  --space-32: 8rem;    /* 128px */
+  --section-space: clamp(4rem, 2rem + 8vw, 9rem); /* 64px → 144px */
+
+  /* ---------- Container ---------- */
+  --container-wide: 85rem;   /* 1360px */
+  --container: 75rem;        /* 1200px */
+  --container-narrow: 45rem; /* 720px */
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --header-height: 4.5rem;   /* 72px */
+
+  /* ---------- Border radius ---------- */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* ---------- Shadow ---------- */
+  --shadow-soft: 0 8px 24px rgba(20, 32, 26, 0.08);
+  --shadow-modal: 0 24px 64px rgba(20, 32, 26, 0.24);
+
+  /* ---------- Animasi ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 700ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

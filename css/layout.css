@@ -1,0 +1,159 @@
+/* ==========================================================================
+   layout.css — Container, tema section, grid, dan utilitas layout
+   ========================================================================== */
+
+/* ---------- Container ---------- */
+
+/* Container membatasi lebar konten dan memberi jarak kiri-kanan (gutter).
+   min() memilih nilai terkecil: lebar maksimum ATAU lebar layar dikurangi
+   gutter di kedua sisi. */
+.container {
+  width: min(var(--container), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.container--wide {
+  width: min(var(--container-wide), 100% - 2 * var(--gutter));
+}
+
+.container--narrow {
+  width: min(var(--container-narrow), 100% - 2 * var(--gutter));
+}
+
+/* ---------- Section & tema ---------- */
+
+.section {
+  padding-block: var(--section-space);
+}
+
+/* Setiap tema mengisi variabel lokal --section-*. Komponen di dalamnya
+   (tombol, link, garis) cukup memakai variabel ini sehingga otomatis
+   menyesuaikan tema terang/gelap tanpa menulis CSS dua kali. */
+.section--light {
+  --section-bg: var(--color-natural-white);
+  --section-text: var(--color-ink);
+  --section-muted: var(--color-ink-muted);
+  --section-accent: var(--color-forest-500);
+  --section-line: var(--color-line-light);
+  --section-line-strong: var(--color-line-light-strong);
+  --section-hover: var(--color-hover-light);
+  --focus-color: var(--color-forest-500);
+  background-color: var(--section-bg);
+  color: var(--section-text);
+}
+
+/* Variasi terang dengan latar sage, untuk memberi ritme antar-section terang. */
+.section--sage {
+  --section-bg: var(--color-sage-100);
+}
+
+.section--dark {
+  --section-bg: var(--color-botanical-900);
+  --section-text: var(--color-on-dark);
+  --section-muted: var(--color-on-dark-muted);
+  --section-accent: var(--color-sage-300);
+  --section-line: var(--color-line-dark);
+  --section-line-strong: var(--color-line-dark-strong);
+  --section-hover: var(--color-hover-dark);
+  --focus-color: var(--color-lichen);
+  background-color: var(--section-bg);
+  color: var(--section-text);
+}
+
+/* ---------- Kepala section (label + judul + lead) ---------- */
+
+.section-header {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+
+.section-header__lead {
+  font-size: var(--text-lead);
+  color: var(--section-muted);
+  max-width: 34rem;
+}
+
+/* Di layar lebar: judul di kiri, paragraf lead di kanan bawah. */
+@media (min-width: 1024px) {
+  .section-header--split {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: var(--space-16);
+    margin-bottom: var(--space-16);
+  }
+}
+
+/* ---------- Label kecil (eyebrow) ---------- */
+
+/* Dipakai hemat: hanya untuk memberi konteks judul section,
+   tanpa latar/badge agar tidak menjadi dekorasi berlebihan. */
+.eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--section-accent);
+  margin-bottom: var(--space-4);
+}
+
+/* Kata beraksen di dalam judul. */
+.text-accent {
+  color: var(--section-accent);
+}
+
+.section--dark .text-accent {
+  color: var(--color-lichen);
+}
+
+/* ---------- Utilitas aksesibilitas ---------- */
+
+/* Menyembunyikan elemen secara visual tetapi tetap dibaca screen reader. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: tersembunyi sampai pengguna keyboard menekan Tab pertama kali. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-botanical-900);
+  color: var(--color-on-dark);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---------- Animasi muncul saat scroll ---------- */
+
+/* Class reveal-ready ditambahkan ke <html> oleh js/modules/scroll-reveal.js.
+   Tanpa JavaScript, class ini tidak ada sehingga semua konten tetap terlihat. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
