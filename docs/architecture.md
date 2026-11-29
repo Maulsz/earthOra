@@ -5,6 +5,7 @@ JavaScript saling terhubung. Untuk detail JavaScript, lihat
 `docs/javascript-architecture.md`.
 
 > Status: **Diimplementasikan (v1)** — 28 November 2026.
+> Diperbarui untuk **redesign v2** — 29 November 2026 (lihat `docs/decisions.md` D-15).
 
 ---
 
@@ -75,7 +76,7 @@ earthOra/
 │   └── modules/               # 5 modul fitur
 ├── docs/                      # Dokumentasi project (+ testing.md)
 │   └── code/                  # Dokumentasi per file JS
-└── references/design/         # Referensi visual & design brief
+└── references/design/         # DESIGN-BRIEF.md (acuan desain)
 ```
 
 ### Alasan struktur ini
@@ -91,8 +92,9 @@ earthOra/
   bedanya *data* dan *logika*.
 - **`docs/code/` berpasangan 1:1** dengan file JavaScript sehingga mudah
   menemukan penjelasan setiap file.
-- **`references/` dipisah dari `assets/`** karena gambar referensi bukan bagian
-  dari website dan tidak boleh ikut dipakai di halaman.
+- **`references/` dipisah dari `assets/`** karena dokumen desain bukan bagian
+  dari website. Sejak v2 folder ini hanya berisi `DESIGN-BRIEF.md` (gambar
+  referensi v1 dihapus, D-16).
 
 ---
 
@@ -106,18 +108,35 @@ paralel dan urutannya terlihat langsung di HTML):
 | ------ | --------------------- | ---------------------------------------------------------- |
 | 1      | `css/variables.css`   | Design tokens (warna, font, spacing, radius, shadow, motion) |
 | 2      | `css/base.css`        | Reset ringan, style elemen dasar, typography dasar, focus  |
-| 3      | `css/layout.css`      | Container, grid, section (terang/gelap), utilitas layout   |
-| 4      | `css/components.css`  | Button, navbar, chip filter, article card, modal, tabs, accordion |
+| 3      | `css/layout.css`      | Container, grid editorial 4/8/12 kolom, tema section, penanda bab, kepala section, utilitas, reveal |
+| 4      | `css/components.css`  | Button, logo, navbar, figure + caption, search, chip filter, article card, modal, accordion, tabs |
 | 5      | `css/sections.css`    | Style khusus tiap section (hero, mission, issues, ...)     |
 
 Mengapa urutan ini? CSS dibaca dari atas ke bawah; aturan yang lebih umum
 dimuat lebih dulu dan aturan yang lebih spesifik belakangan. Dengan begitu
 pemula tidak perlu "melawan" CSS dengan `!important`.
 
-**Tema section:** class `.section--light` dan `.section--dark` mengubah
-custom properties lokal (`--section-bg`, `--section-text`, dst.). Komponen di
-dalamnya cukup memakai variabel tersebut sehingga tombol, link, dan teks
-otomatis menyesuaikan tema tanpa CSS ganda.
+**Tema section:** class `.section--paper`, `.section--sage`,
+`.section--forest`, dan `.section--forest-deep` (footer) mengisi custom
+properties lokal (`--section-bg`, `--section-text`, `--section-muted`,
+`--section-accent`, `--section-index`, `--section-line`, `--focus-color`, dst.).
+Komponen di dalamnya cukup memakai variabel tersebut sehingga tombol, link,
+label bab, dan garis otomatis menyesuaikan tema tanpa CSS ganda.
+
+**Grid editorial:** class `.grid` (4 kolom → 8 kolom di 768px → 12 kolom di
+1024px). Setiap anak grid default memenuhi seluruh lebar; `sections.css`
+menentukan kolom setiap elemen per section. Contoh dari `css/sections.css`:
+
+```css
+  .mission__figure {
+    grid-column: 1 / span 5;
+  }
+
+  .mission__essay {
+    grid-column: 7 / -1;
+    padding-bottom: var(--space-10);
+  }
+```
 
 ---
 

@@ -5,6 +5,9 @@
 > dilanjutkan sampai selesai. Beberapa pemeriksaan Tahap 7 masih perlu
 > dilakukan developer — lihat `docs/testing.md` bagian 6.
 >
+> **Redesign v2 ("Contemporary Nature Journal") selesai** pada 29 November 2026
+> atas permintaan developer — lihat tahap 8.
+>
 > Untuk pengembangan berikutnya: setiap tahap diakhiri laporan dan persetujuan
 > developer, dan dokumentasi diperbarui di setiap tahap.
 
@@ -17,7 +20,7 @@
 `README.md`, seluruh dokumen di `docs/`.
 
 - [x] Deliverable ada dan konsisten.
-- [x] Gambar referensi tidak diubah.
+- [x] Gambar referensi tidak diubah (kemudian dihapus di tahap 8, D-16).
 - [x] Developer memberi lampu hijau untuk melanjutkan.
 
 ## Tahap 2 — Design System ✅
@@ -28,7 +31,7 @@
 
 - [x] Semua token `DESIGN-BRIEF.md` ada di `css/variables.css` dengan nilai sama.
 - [x] Semua pasangan warna teks/latar lolos WCAG AA (lihat `docs/testing.md`).
-- [x] Font termuat dengan fallback (Fraunces → Georgia, Inter → system-ui).
+- [x] Font termuat dengan fallback (v1: Fraunces + Inter; v2: lihat tahap 8).
 
 ## Tahap 3 — Homepage Development ✅
 
@@ -72,6 +75,20 @@ dokumentasi pasangannya di `docs/code/`.
 - [ ] Lighthouse, W3C validator, screen reader nyata, Firefox/Safari —
       perlu dilakukan developer.
 - [ ] Developer menyetujui rilis v1.
+
+## Tahap 8 — Redesign v2 "Contemporary Nature Journal" ✅
+
+**Tujuan:** mengganti pendekatan visual secara menyeluruh tanpa mengubah
+konten, fitur, atau teknologi.
+**Deliverables:** `DESIGN-BRIEF.md` v2, lima file CSS baru, `index.html`
+dengan struktur grid editorial, favicon baru, dokumentasi diperbarui.
+
+- [x] Gambar referensi v1 dihapus; aturan terkait di `AGENTS.md`/`CLAUDE.md` diperbarui.
+- [x] Design system baru di `css/variables.css` = `DESIGN-BRIEF.md`.
+- [x] Semua section memakai desain baru.
+- [x] Semua fitur lama tetap berjalan (58 uji otomatis lulus, `docs/testing.md`).
+- [x] Tanpa overflow horizontal di 320–1920px.
+- [ ] Developer meninjau dan menyetujui hasil redesign.
 
 ---
 

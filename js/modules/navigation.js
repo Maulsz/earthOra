@@ -5,15 +5,16 @@
 // 1. Membuka & menutup menu mobile lewat tombol "Menu".
 // 2. Menutup menu saat link diklik, saat tombol Escape ditekan, atau saat
 //    layar dilebarkan ke ukuran desktop.
-// 3. Memberi bayangan pada navbar setelah halaman di-scroll.
+// 3. Menandai navbar (class is-scrolled) setelah halaman di-scroll.
+//    Tampilannya ditentukan CSS — saat ini berupa garis tipis di bawah navbar.
 // 4. Menandai link navbar yang sesuai dengan section yang sedang terlihat.
 //
 // Catatan: smooth scrolling TIDAK ditangani di sini, melainkan oleh CSS
 // (scroll-behavior: smooth di css/base.css).
 // ==========================================================================
 
-// Jarak scroll (px) sebelum navbar diberi bayangan.
-const SCROLL_SHADOW_THRESHOLD = 16;
+// Jarak scroll (px) sebelum navbar dianggap "sudah di-scroll".
+const SCROLLED_THRESHOLD = 16;
 
 // Breakpoint desktop — harus sama dengan media query navbar di components.css.
 const DESKTOP_MEDIA_QUERY = "(min-width: 1024px)";
@@ -55,11 +56,11 @@ export function initNavigation() {
   const desktopQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
   desktopQuery.addEventListener("change", handleScreenSizeChange);
 
-  // --- Bayangan navbar saat scroll ---
+  // --- Status navbar saat scroll ---
   // { passive: true } memberi tahu browser bahwa kita tidak akan memanggil
   // preventDefault(), sehingga scrolling tetap mulus.
-  window.addEventListener("scroll", updateHeaderShadow, { passive: true });
-  updateHeaderShadow();
+  window.addEventListener("scroll", updateHeaderScrollState, { passive: true });
+  updateHeaderScrollState();
 
   // --- Link aktif ---
   observeSections();
@@ -124,11 +125,16 @@ function handleToggleClick() {
  * Event delegation: satu listener di container menu menangani klik pada
  * semua link di dalamnya. event.target adalah elemen yang benar-benar
  * diklik; closest() mencari elemen [data-nav-link] terdekat ke atas.
+ *
+ * Di mobile, <nav> juga berfungsi sebagai lapisan redup di bawah panel
+ * dropdown. Jika event.target adalah <nav> itu sendiri, berarti pengguna
+ * mengklik area redup di luar panel → menu juga ditutup.
  */
 function handleMenuClick(event) {
   const clickedLink = event.target.closest("[data-nav-link]");
+  const clickedBackdrop = event.target === nav.menu;
 
-  if (clickedLink && isMenuOpen()) {
+  if ((clickedLink || clickedBackdrop) && isMenuOpen()) {
     closeMenu();
   }
 }
@@ -147,8 +153,8 @@ function handleScreenSizeChange(event) {
   }
 }
 
-function updateHeaderShadow() {
-  const hasScrolled = window.scrollY > SCROLL_SHADOW_THRESHOLD;
+function updateHeaderScrollState() {
+  const hasScrolled = window.scrollY > SCROLLED_THRESHOLD;
   // classList.toggle(nama, kondisi) menambah class jika kondisi true,
   // dan menghapusnya jika false.
   nav.header.classList.toggle("is-scrolled", hasScrolled);

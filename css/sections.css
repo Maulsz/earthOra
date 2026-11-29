@@ -2,94 +2,205 @@
    sections.css — Style khusus setiap section halaman
    Urutan mengikuti urutan section di index.html:
    hero → mission → issues → impact → take-action → learn → join → footer
+
+   Setiap section memakai grid 12 kolom dari layout.css (.grid), tetapi
+   dengan komposisi yang berbeda-beda agar halaman tidak terasa repetitif.
    ========================================================================== */
 
 /* ==========================================================================
-   01. Hero
+   Hero — "sampul" jurnal
    ========================================================================== */
 
 .hero {
-  display: grid;
-  gap: var(--space-12);
-  padding-top: var(--space-12);
+  padding-block: var(--space-10) var(--space-4);
 }
 
-.hero__content {
-  padding-inline: var(--gutter);
+.hero__grid {
+  row-gap: var(--space-8);
+}
+
+.hero__kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--section-index);
 }
 
 .hero__title {
-  max-width: 12ch;
-  margin-bottom: var(--space-6);
+  max-width: 18ch;
 }
 
 .hero__lead {
   max-width: 34rem;
   font-size: var(--text-lead);
   color: var(--section-muted);
-  margin-bottom: var(--space-8);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4) var(--space-8);
+  gap: var(--space-3);
+  margin-top: var(--space-8);
 }
 
 .hero__note {
   max-width: 30rem;
-  margin-top: var(--space-12);
+  margin-top: var(--space-8);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--section-line);
+  border-top: var(--border-hairline) solid var(--section-line);
   font-size: var(--text-small);
   color: var(--section-muted);
 }
 
-.hero__media {
-  margin-inline: var(--gutter);
-  overflow: hidden;
-  border-radius: var(--radius-lg);
+.hero__image {
+  aspect-ratio: 4 / 3;
+  object-position: center 40%;
 }
 
-.hero__image {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+@media (min-width: 768px) {
+  .hero__image {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+/* Desktop: judul memenuhi lebar (dua baris), lalu kolom pengantar sempit
+   di kiri dan foto lebar di kanan — komposisi sampul majalah. */
+@media (min-width: 1024px) {
+  .hero__grid {
+    row-gap: var(--space-10);
+  }
+
+  .hero__intro {
+    grid-column: 1 / span 4;
+    grid-row: 3;
+  }
+
+  .hero__figure {
+    grid-column: 5 / -1;
+    grid-row: 3;
+  }
+
+  .hero__image {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Daftar isi di bawah sampul. */
+.hero-contents {
+  margin-top: var(--space-16);
+}
+
+.hero-contents__label {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--section-muted);
+}
+
+.hero-contents__list {
+  display: grid;
+  border-top: var(--border-hairline) solid var(--section-line-strong);
+}
+
+.hero-contents__link {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: baseline;
+  min-height: 44px;
+  padding-block: var(--space-3);
+  border-bottom: var(--border-hairline) solid var(--section-line);
+  text-decoration: none;
+}
+
+.hero-contents__index {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--section-index);
+}
+
+.hero-contents__title {
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition:
+    color var(--duration-base) var(--ease-out),
+    text-decoration-color var(--duration-base) var(--ease-out);
+}
+
+/* Deskripsi singkat hanya tampil di layar yang cukup lebar. */
+.hero-contents__text {
+  display: none;
+  grid-column: 2;
+  font-size: var(--text-small);
+  color: var(--section-muted);
+}
+
+.hero-contents__link:hover .hero-contents__title {
+  color: var(--section-accent);
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 768px) {
+  .hero-contents__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    border-top: none;
+  }
+
+  .hero-contents__link {
+    grid-template-columns: 1fr;
+    /* Baris tidak ikut meregang saat deskripsi item lain lebih panjang,
+       sehingga judul keenam item tetap sejajar. */
+    align-content: start;
+    row-gap: var(--space-1);
+    height: 100%;
+    padding-block: var(--space-4) var(--space-5);
+    border-top: var(--border-hairline) solid var(--section-line-strong);
+    border-bottom: none;
+  }
+
+  .hero-contents__text {
+    display: block;
+    grid-column: 1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-contents__list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 /* Animasi masuk: elemen hero muncul berurutan saat halaman dibuka. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__content > * {
+  .hero__grid > * {
     animation: hero-rise var(--duration-slow) var(--ease-out) both;
   }
 
-  .hero__content > :nth-child(2) {
-    animation-delay: 80ms;
+  .hero__title {
+    animation-delay: 60ms;
   }
 
-  .hero__content > :nth-child(3) {
+  .hero__intro {
     animation-delay: 160ms;
   }
 
-  .hero__content > :nth-child(4) {
+  .hero__figure {
     animation-delay: 240ms;
-  }
-
-  .hero__content > :nth-child(5) {
-    animation-delay: 320ms;
-  }
-
-  .hero__media {
-    animation: hero-fade 1200ms var(--ease-out) both;
   }
 }
 
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -97,346 +208,552 @@
   }
 }
 
-@keyframes hero-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Desktop: teks di kiri sejajar container, foto potret menembus tepi kanan. */
-@media (min-width: 1024px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-    align-items: center;
-    gap: var(--space-16);
-    min-height: calc(100svh - var(--header-height));
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-
-  /* Padding kiri = sisa ruang di luar container, sehingga teks sejajar
-     dengan konten section lain, sementara foto bebas sampai tepi layar. */
-  .hero__content {
-    padding-inline-start: max(var(--gutter), calc((100vw - var(--container)) / 2));
-    padding-inline-end: 0;
-    padding-block: var(--space-16);
-  }
-
-  .hero__media {
-    align-self: stretch;
-    margin: 0 0 var(--space-8);
-    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
-  }
-
-  .hero__image {
-    aspect-ratio: auto;
-  }
-}
-
 /* ==========================================================================
-   02. Our Mission
+   01. Our Mission — foto potret, esai yang "turun" ke bawah, tiga pilar
    ========================================================================== */
 
 .mission__grid {
-  display: grid;
-  gap: var(--space-12);
-}
-
-.mission__media {
-  overflow: hidden;
-  border-radius: var(--radius-lg);
+  row-gap: var(--space-10);
 }
 
 .mission__image {
-  width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
 }
 
 .mission__title {
+  max-width: 16ch;
   margin-bottom: var(--space-6);
 }
 
+.mission__essay {
+  display: flex;
+  flex-direction: column;
+}
+
 .mission__intro {
+  max-width: 34rem;
   font-size: var(--text-lead);
   color: var(--section-muted);
-  max-width: 36rem;
-  margin-bottom: var(--space-12);
 }
 
-/* Tiga pilar ditampilkan sebagai daftar bernomor bergaris tipis,
-   bukan card, agar terasa editorial. */
-.pillar-list {
-  counter-reset: pillar;
+/* "How we work": catatan pinggir (marginalia) dengan garis hijau di kiri —
+   bukan card. Nomor 01–03 dibuat dengan CSS counter. */
+.method-note {
+  max-width: 30rem;
+  margin-top: var(--space-10);
+  padding-left: var(--space-5);
+  border-left: var(--border-strong) solid var(--section-accent);
 }
 
+.method-note__title {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-body);
+  text-transform: uppercase;
+  color: var(--section-index);
+}
+
+.method-note__list {
+  display: grid;
+  gap: var(--space-3);
+  counter-reset: method;
+}
+
+.method-note__list li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  counter-increment: method;
+  color: var(--section-muted);
+}
+
+.method-note__list li::before {
+  content: counter(method, decimal-leading-zero);
+  padding-top: 0.3em;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--section-index);
+}
+
+/* Tiga pilar: tulisan dengan garis tipis, bukan card. */
 .pillar {
   display: grid;
-  grid-template-columns: 3rem 1fr;
-  gap: var(--space-4);
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  /* align-content: start mencegah baris grid ikut meregang saat teks
+     pilar lain lebih panjang, sehingga judul ketiga pilar tetap sejajar. */
+  align-content: start;
+  column-gap: var(--space-3);
   padding-block: var(--space-6);
-  border-top: 1px solid var(--section-line);
-}
-
-.pillar:last-child {
-  border-bottom: 1px solid var(--section-line);
+  border-top: var(--border-hairline) solid var(--section-line);
 }
 
 .pillar__number {
-  font-family: var(--font-display);
-  font-size: var(--text-h4);
-  color: var(--section-accent);
+  grid-row: span 2;
+  padding-top: 0.45em;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--section-index);
 }
 
 .pillar__title {
   margin-bottom: var(--space-2);
+  font-size: var(--text-h4);
+  letter-spacing: -0.01em;
 }
 
 .pillar__text {
+  max-width: 34ch;
   color: var(--section-muted);
 }
 
 @media (min-width: 768px) {
   .mission__image {
-    aspect-ratio: 16 / 11;
+    aspect-ratio: 3 / 2;
+  }
+
+  .pillar-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    margin-top: var(--space-6);
+  }
+
+  .pillar {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-4);
+    padding-bottom: 0;
+    border-top-color: var(--section-line-strong);
+  }
+
+  .pillar__number {
+    grid-row: auto;
+    padding-top: 0;
   }
 }
 
+/* Desktop: foto potret 5 kolom di kiri; kolom kanan setinggi foto berisi
+   judul + intro di atas dan "How we work" di bawah (margin-top: auto
+   mendorong catatan ke dasar kolom, sejajar dengan dasar foto). */
 @media (min-width: 1024px) {
-  .mission__grid {
-    grid-template-columns: 5fr 6fr;
-    gap: var(--space-16);
-    align-items: center;
+  .mission__figure {
+    grid-column: 1 / span 5;
   }
 
   .mission__image {
     aspect-ratio: 4 / 5;
   }
+
+  .mission__essay {
+    grid-column: 7 / -1;
+  }
+
+  .mission__intro {
+    margin-bottom: var(--space-10);
+  }
+
+  .method-note {
+    margin-top: auto;
+  }
+
+  .pillar-list {
+    margin-top: var(--space-12);
+  }
 }
 
 /* ==========================================================================
-   03. Environmental Issues
+   02. Environmental Issues
    ========================================================================== */
 
-/* Style tabs & panel ada di components.css. Di sini hanya penyesuaian section. */
-.issues .section-header {
-  margin-bottom: var(--space-12);
-}
+/* Style tabs & panel ada di components.css. Section ini hanya memakai
+   latar sage (.section--sage) sebagai "halaman sisipan". */
 
 /* ==========================================================================
-   04. Environmental Impact
+   03. Environmental Impact — deep green, foto full-bleed, ledger data
    ========================================================================== */
 
-.impact {
-  padding-top: 0;
-}
-
-/* Foto full-bleed sebagai "pintu masuk" ke chapter gelap. Gradasi di bawah
-   foto punya fungsi: menyatukan foto dengan latar gelap tanpa garis keras. */
-.impact__intro {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: clamp(26rem, 70vh, 44rem);
-  padding-bottom: var(--space-12);
+/* Foto pakis full-bleed sebagai jeda antara pengantar dan data. */
+.impact__band {
+  height: clamp(12rem, 28vw, 26rem);
+  margin-bottom: var(--space-16);
   overflow: hidden;
 }
 
-.impact__backdrop {
-  position: absolute;
-  inset: 0;
+.impact__band-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 45%;
 }
 
-.impact__intro::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    var(--color-transparent-botanical) 20%,
-    var(--color-botanical-900) 100%
-  );
-}
-
-.impact__intro-content {
-  position: relative;
-  z-index: 1;
-}
-
-.impact__title {
-  max-width: 14ch;
-  margin-bottom: var(--space-6);
-}
-
-.impact__lead {
-  max-width: 36rem;
-  font-size: var(--text-lead);
-  color: var(--section-muted);
-}
-
-/* Statistik sebagai baris editorial: angka besar | keterangan + sumber. */
 .stat-list {
-  margin-top: var(--space-12);
+  display: grid;
+  row-gap: var(--space-12);
 }
 
+/* Setiap statistik: topik → angka → keterangan → sumber, dipisahkan garis
+   tipis di atasnya seperti baris buku besar (ledger). */
 .stat {
   display: grid;
-  gap: var(--space-4);
-  padding-block: var(--space-8);
-  border-top: 1px solid var(--section-line);
+  align-content: start;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: var(--border-hairline) solid var(--section-line-strong);
 }
 
-.stat:last-child {
-  border-bottom: 1px solid var(--section-line);
+.stat__topic {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--section-index);
 }
 
 .stat__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.15em;
   font-family: var(--font-display);
   font-size: var(--text-stat);
-  font-weight: 300;
+  font-weight: var(--weight-semibold);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: var(--tracking-display);
   font-variant-numeric: lining-nums;
 }
 
 .stat__unit {
-  font-size: 0.4em;
+  font-family: var(--font-body);
+  font-size: 0.32em;
+  font-weight: var(--weight-medium);
   letter-spacing: 0;
-  color: var(--section-accent);
-  margin-left: 0.15em;
+  color: var(--section-muted);
 }
 
 .stat__description {
-  font-size: var(--text-lead);
   max-width: 34rem;
-  margin-bottom: var(--space-3);
 }
 
 .stat__source {
-  font-size: var(--text-small);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.5;
   color: var(--section-muted);
 }
 
 .stat__source a {
   color: var(--section-text);
+  text-decoration-color: var(--section-line-strong);
 }
 
 .stat__source a:hover {
-  color: var(--color-lichen);
+  color: var(--color-ochre);
+  text-decoration-color: currentColor;
+}
+
+/* Statistik pertama (iklim) ditonjolkan: angka sangat besar sebagai
+   tipografi yang menjadi elemen visual utama section. */
+.stat--feature .stat__value {
+  font-size: var(--text-stat-feature);
+}
+
+.stat--feature .stat__description {
+  font-size: var(--text-lead);
+}
+
+/* ---------- Skala pemanasan (di dalam statistik iklim) ---------- */
+
+/* Sumbu skala dimulai dari 1.0°C dan berakhir di 2.0°C agar perbedaan
+   kecil (1.34 vs 1.5 vs 1.55) terlihat jelas. Posisi setiap penanda ditulis
+   sebagai rumus (nilai − 1.0) ÷ (2.0 − 1.0) × 100% supaya mudah dicek
+   terhadap datanya. */
+.warming-scale {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 34rem;
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: var(--border-hairline) solid var(--section-line);
+}
+
+.warming-scale__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.warming-scale__track {
+  position: relative;
+  height: 28px;
+}
+
+/* Garis sumbu horizontal. */
+.warming-scale__track::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: var(--border-hairline);
+  background-color: var(--section-line-strong);
+}
+
+/* Rentang pemanasan jangka panjang 1.34–1.41°C. */
+.warming-scale__range {
+  position: absolute;
+  top: 50%;
+  left: calc((1.34 - 1) / (2 - 1) * 100%);
+  width: calc((1.41 - 1.34) / (2 - 1) * 100%);
+  height: 10px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-sage-300);
+  transform: translateY(-50%);
+}
+
+/* Garis batas Perjanjian Paris: 1.5°C (garis penuh) dan 2.0°C (putus-putus). */
+.warming-scale__limit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: var(--border-hairline) solid var(--section-text);
+}
+
+.warming-scale__limit--goal {
+  left: calc((1.5 - 1) / (2 - 1) * 100%);
+}
+
+.warming-scale__limit--max {
+  right: 0;
+  border-left-style: dashed;
+}
+
+/* Titik tahun 2024 = 1.55°C. Outline berwarna latar memisahkan titik
+   dari garis 1.5°C di dekatnya. */
+.warming-scale__marker {
+  position: absolute;
+  top: 50%;
+  left: calc((1.55 - 1) / (2 - 1) * 100%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  outline: 3px solid var(--section-bg);
+  background-color: var(--color-ochre);
+  transform: translate(-50%, -50%);
+}
+
+.warming-scale__axis {
+  position: relative;
+  height: 1.25rem;
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--section-muted);
+}
+
+.warming-scale__tick {
+  position: absolute;
+  top: 0;
+}
+
+.warming-scale__tick--start {
+  left: 0;
+}
+
+.warming-scale__tick--goal {
+  left: calc((1.5 - 1) / (2 - 1) * 100%);
+  transform: translateX(-50%);
+}
+
+.warming-scale__tick--max {
+  right: 0;
+}
+
+/* Keterangan: penanda kecil (dibuat dengan ::before) yang sama bentuknya
+   dengan elemen di skala, lalu label dan nilai. */
+.warming-scale__legend {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-small);
+}
+
+.warming-scale__item {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-3);
+}
+
+.warming-scale__item::before {
+  content: "";
+  justify-self: center;
+}
+
+.warming-scale__item--year::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-ochre);
+}
+
+.warming-scale__item--trend::before {
+  width: 16px;
+  height: 8px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-sage-300);
+}
+
+.warming-scale__item--limit::before {
+  width: 0;
+  height: 14px;
+  border-left: var(--border-hairline) solid var(--section-text);
+}
+
+.warming-scale__label {
+  color: var(--section-muted);
+}
+
+.warming-scale__value {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  white-space: nowrap;
+}
+
+.warming-scale__note {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--section-muted);
+}
+
+.warming-scale__note a {
+  color: var(--section-text);
+  text-decoration-color: var(--section-line-strong);
+}
+
+.warming-scale__note a:hover {
+  color: var(--color-ochre);
 }
 
 .impact__note {
-  margin-top: var(--space-8);
   max-width: 40rem;
+  margin-top: var(--space-12);
   font-size: var(--text-small);
   color: var(--section-muted);
 }
 
 @media (min-width: 768px) {
-  .stat {
-    grid-template-columns: 5fr 7fr;
-    gap: var(--space-12);
-    align-items: center;
+  .stat-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .stat--feature {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Layar lebar: statistik utama 5 kolom setinggi dua baris; empat statistik
+   lain mengisi 2 × 2 di kanan. Kolom ke-6 sengaja kosong sebagai jarak.
+   Kolom ditulis eksplisit agar browser tidak menaruh statistik ke-4 di
+   kolom kosong tersebut. Baru dipakai mulai 1280px — di bawahnya kolom
+   3/12 terlalu sempit untuk deskripsi, jadi layout 2 kolom dipertahankan. */
+@media (min-width: 1280px) {
+  .stat-list {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: var(--space-16);
+  }
+
+  .stat--feature {
+    grid-column: 1 / span 5;
+    grid-row: 1 / span 2;
+  }
+
+  .stat:nth-child(2),
+  .stat:nth-child(4) {
+    grid-column: 7 / span 3;
+  }
+
+  .stat:nth-child(3),
+  .stat:nth-child(5) {
+    grid-column: 10 / span 3;
   }
 }
 
 /* ==========================================================================
-   05. Take Action
+   04. Take Action — pengantar sticky di kiri, accordion di kanan
    ========================================================================== */
 
-/* Section ini melanjutkan latar gelap Impact; garis tipis menandai
-   pergantian topik tanpa memutus suasana. */
-.take-action {
-  padding-top: 0;
-}
-
-.take-action__divider {
-  border: none;
-  border-top: 1px solid var(--section-line);
-  margin-bottom: var(--section-space);
-}
-
 .take-action__grid {
-  display: grid;
-  gap: var(--space-12);
-}
-
-/* Foto pakis bersifat atmosferik (dekoratif). Di layar kecil foto gelap ini
-   hanya menjadi area kosong yang panjang, jadi baru ditampilkan di desktop. */
-.take-action__media {
-  display: none;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  /* Diperlukan agar mix-blend-mode tetap bekerja saat elemen ini sticky
-     (sticky membuat "stacking context" baru yang terisolasi). */
-  background-color: var(--section-bg);
-}
-
-/* Foto pakis berlatar hitam: mix-blend-mode: lighten membuat warna hitam
-   foto "menyatu" dengan hijau gelap section, sehingga tepi foto tidak
-   terlihat sebagai kotak. */
-.take-action__image {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  mix-blend-mode: lighten;
+  row-gap: var(--space-10);
 }
 
 .take-action__title {
   margin-bottom: var(--space-6);
+  /* "pretty" (bukan "balance") di kolom sempit agar tidak menyisakan
+     satu kata pendek sendirian di baris tengah. */
+  text-wrap: pretty;
 }
 
 .take-action__lead {
+  max-width: 30rem;
   font-size: var(--text-lead);
   color: var(--section-muted);
-  max-width: 34rem;
-  margin-bottom: var(--space-12);
+}
+
+/* Foto pakis bersifat pendukung suasana. Di layar kecil foto ini hanya
+   memperpanjang halaman sebelum daftar aksi, jadi baru tampil di desktop
+   (lihat docs/decisions.md D-12). */
+.take-action__figure {
+  display: none;
+}
+
+.take-action__image {
+  aspect-ratio: 16 / 10;
 }
 
 @media (min-width: 1024px) {
-  .take-action__grid {
-    grid-template-columns: 5fr 7fr;
-    gap: var(--space-16);
-    align-items: start;
-  }
-
-  /* Foto tetap terlihat (sticky) saat daftar aksi di-scroll. */
-  .take-action__media {
-    display: block;
+  /* Pengantar tetap terlihat (sticky) saat daftar aksi di-scroll. */
+  .take-action__intro {
+    grid-column: 1 / span 5;
     position: sticky;
     top: calc(var(--header-height) + var(--space-8));
+    align-self: start;
   }
 
-  .take-action__image {
-    aspect-ratio: 5 / 7;
+  .take-action__figure {
+    display: grid;
+    margin-top: var(--space-12);
+  }
+
+  .action-list {
+    grid-column: 7 / -1;
   }
 }
 
 /* ==========================================================================
-   06. Learn & Discover
+   05. Learn & Discover
    ========================================================================== */
 
 .learn__toolbar {
   display: grid;
   gap: var(--space-6);
-  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-6);
+  border-bottom: var(--border-hairline) solid var(--section-line);
 }
 
 .learn__status {
-  margin-bottom: var(--space-8);
-  font-size: var(--text-small);
+  margin-block: var(--space-4) var(--space-10);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
   color: var(--section-muted);
 }
 
 .article-grid {
   display: grid;
-  gap: var(--space-12) var(--space-8);
+  gap: var(--space-12) var(--grid-gap);
 }
 
 .learn__empty {
@@ -449,13 +766,12 @@
 }
 
 .learn__empty-title {
-  font-size: var(--text-h3);
   margin-bottom: var(--space-3);
 }
 
 .learn__empty-text {
-  color: var(--section-muted);
   margin-bottom: var(--space-6);
+  color: var(--section-muted);
 }
 
 @media (min-width: 768px) {
@@ -464,9 +780,11 @@
   }
 }
 
-@media (min-width: 1024px) {
+/* Pencarian & filter berdampingan hanya jika ketujuh chip muat dalam
+   satu baris; di bawah 1280px keduanya bertumpuk. */
+@media (min-width: 1280px) {
   .learn__toolbar {
-    grid-template-columns: minmax(16rem, 22rem) 1fr;
+    grid-template-columns: minmax(16rem, 24rem) 1fr;
     align-items: end;
     gap: var(--space-12);
   }
@@ -474,81 +792,86 @@
   .learn__toolbar .chip-group {
     justify-content: flex-end;
   }
+}
 
+@media (min-width: 1024px) {
   .article-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Artikel pertama tampil sebagai "cerita utama": dua kolom dan dua baris.
+     Fotonya mengisi sisa tinggi card (position: absolute) sehingga tinggi
+     card mengikuti dua baris di sebelahnya, bukan ukuran foto. */
+  .article-card:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .article-card:first-child .article-card__media {
+    position: relative;
+    flex: 1;
+    min-height: 20rem;
+  }
+
+  .article-card:first-child .article-card__image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .article-card:first-child .article-card__title {
+    font-size: var(--text-h3);
+    max-width: 24ch;
+  }
+
+  .article-card:first-child .article-card__excerpt {
+    max-width: 52ch;
+    font-size: var(--text-lead);
   }
 }
 
 /* ==========================================================================
-   07. Join the Movement
+   06. Join the Movement — deep green, menyatu dengan footer
    ========================================================================== */
 
 .join {
   padding-bottom: var(--space-16);
 }
 
-/* Latar container foto disamakan dengan latar section. mix-blend-mode
-   memadukan foto dengan latar DI BELAKANGNYA; memberi latar di sini
-   memastikan selalu ada warna yang bisa dipadukan. */
-.join__media {
-  background-color: var(--section-bg);
-}
-
 .join__grid {
-  display: grid;
-  gap: var(--space-12);
+  row-gap: var(--space-12);
   align-items: center;
 }
 
 .join__title {
-  font-size: var(--text-hero);
-  line-height: var(--leading-tight);
   max-width: 12ch;
-  margin-bottom: var(--space-8);
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
 }
 
 .join__lead {
+  max-width: 32rem;
+  margin-top: var(--space-6);
   font-size: var(--text-lead);
   color: var(--section-muted);
-  max-width: 34rem;
-  margin-bottom: var(--space-8);
 }
 
 .join__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-bottom: var(--space-12);
+  gap: var(--space-3);
+  margin-top: var(--space-8);
 }
 
-.join__orgs-title {
-  font-size: var(--text-small);
-  color: var(--section-muted);
-  margin-bottom: var(--space-3);
+/* Foto daun berlatar hitam. mix-blend-mode: lighten membuat hitam foto
+   "hilang" ke warna hijau section (D-13). Container diberi latar yang
+   sama agar selalu ada warna untuk dipadukan. */
+.join__media {
+  background-color: var(--section-bg);
 }
 
-.join__orgs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
-}
-
-.join__orgs a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 500;
-  text-decoration: none;
-  border-bottom: 1px solid var(--section-line-strong);
-  transition: border-color var(--duration-fast) var(--ease-out);
-}
-
-.join__orgs a:hover {
-  border-color: var(--color-lichen);
-}
-
-/* Foto daun berlatar hitam, dipadukan dengan lighten seperti di Take Action. */
 .join__image {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -556,10 +879,71 @@
   mix-blend-mode: lighten;
 }
 
+.join__orgs {
+  padding-top: var(--space-8);
+  border-top: var(--border-hairline) solid var(--section-line);
+}
+
+.join__orgs-title {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-body);
+  text-transform: uppercase;
+  color: var(--section-muted);
+}
+
+.org-list {
+  display: grid;
+}
+
+/* Tautan organisasi: ikon panah serong menandakan tautan ke situs luar. */
+.org-list__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 56px;
+  padding-block: var(--space-3);
+  border-bottom: var(--border-hairline) solid var(--section-line);
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.org-list__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.org-list__link:hover {
+  color: var(--color-ochre);
+}
+
+.org-list__link:hover .org-list__icon {
+  transform: translate(2px, -2px);
+}
+
+@media (min-width: 768px) {
+  .org-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+}
+
 @media (min-width: 1024px) {
-  .join__grid {
-    grid-template-columns: 7fr 5fr;
-    gap: var(--space-16);
+  .join__content {
+    grid-column: 1 / span 7;
+  }
+
+  .join__media {
+    grid-column: 9 / -1;
   }
 
   .join__image {
@@ -568,84 +952,112 @@
 }
 
 /* ==========================================================================
-   08. Footer
+   Footer
    ========================================================================== */
 
-/* Footer memakai latar yang sama dengan Join agar terbaca sebagai satu blok. */
 .site-footer {
-  position: relative;
   padding-block: var(--space-16) var(--space-8);
 }
 
 .site-footer__grid {
-  display: grid;
-  gap: var(--space-12);
-  padding-top: var(--space-12);
-  border-top: 1px solid var(--section-line);
-}
-
-.site-footer__brand .logo {
-  color: var(--section-text);
+  row-gap: var(--space-10);
 }
 
 .site-footer__tagline {
   margin-top: var(--space-4);
   font-family: var(--font-display);
   font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
 }
 
 .site-footer__about {
+  max-width: 24rem;
   margin-top: var(--space-3);
-  max-width: 22rem;
   font-size: var(--text-small);
   color: var(--section-muted);
 }
 
 .site-footer__heading {
   margin-bottom: var(--space-4);
-  font-family: var(--font-body);
+  font-family: var(--font-mono);
   font-size: var(--text-label);
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-body);
   text-transform: uppercase;
-  color: var(--section-muted);
+  color: var(--section-index);
 }
 
-.site-footer__links {
-  display: grid;
-  gap: var(--space-1);
-}
-
+/* Garis bawah selalu ada tetapi transparan; saat hover warna teks dan
+   garis memudar bersamaan ke ochre (transisi dari aturan a di base.css). */
 .site-footer__links a {
   display: inline-block;
   padding-block: var(--space-1);
-  text-decoration: none;
   font-size: var(--text-small);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
 }
 
 .site-footer__links a:hover {
-  color: var(--color-lichen);
-  text-decoration: underline;
+  color: var(--color-ochre);
+  text-decoration-color: currentColor;
 }
 
 .site-footer__bottom {
   display: flex;
   flex-wrap: wrap;
+  /* center: link "Back to top" punya area sentuh 44px, jadi semua item
+     disejajarkan di tengah agar teksnya tetap segaris. */
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
   margin-top: var(--space-16);
   padding-top: var(--space-6);
-  border-top: 1px solid var(--section-line);
-  font-size: var(--text-small);
+  border-top: var(--border-hairline) solid var(--section-line);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
   color: var(--section-muted);
 }
 
 .site-footer__bottom a {
   color: var(--section-text);
+  text-decoration-color: var(--section-line-strong);
+}
+
+.site-footer__bottom a:hover {
+  color: var(--color-ochre);
+  text-decoration-color: currentColor;
+}
+
+/* "Back to top": berguna karena halaman ini panjang. Panah ↑ adalah
+   teks biasa (bagian dari label), bukan ikon dekoratif. */
+.site-footer__top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 @media (min-width: 768px) {
-  .site-footer__grid {
-    grid-template-columns: 2fr 1fr 1fr;
+  .site-footer__nav {
+    grid-column: 1 / span 4;
+  }
+
+  .site-footer__sources {
+    grid-column: 5 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-footer__brand {
+    grid-column: 1 / span 5;
+  }
+
+  .site-footer__nav {
+    grid-column: 7 / span 2;
+  }
+
+  .site-footer__sources {
+    grid-column: 9 / -1;
   }
 }

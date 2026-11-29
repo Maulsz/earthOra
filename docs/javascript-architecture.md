@@ -28,7 +28,7 @@ js/
 ├── data/
 │   └── articles.js            # CATEGORY_LABELS + 9 artikel (data saja)
 └── modules/
-    ├── navigation.js          # Menu mobile, bayangan navbar, link aktif
+    ├── navigation.js          # Menu mobile, status scroll navbar, link aktif
     ├── scroll-reveal.js       # Animasi muncul saat scroll
     ├── issue-tabs.js          # Tabs Environmental Issues + link ke artikel
     ├── articles.js            # Render, pencarian, filter kategori

@@ -1,7 +1,8 @@
 /* ==========================================================================
    components.css — Komponen yang dipakai ulang
-   Isi: button, site header & navigasi, chip filter, search field,
-        article card, modal artikel, accordion (details), tabs isu.
+   Isi: button, logo, site header & navigasi, figure (foto + caption),
+        search field, chip filter, article card, modal artikel,
+        accordion (details), tabs isu.
    ========================================================================== */
 
 /* ==========================================================================
@@ -12,20 +13,27 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-height: 48px;
   padding: 0 var(--space-6);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid transparent;
+  border-radius: var(--radius-sm);
   font-size: var(--text-body);
-  font-weight: 500;
+  font-weight: var(--weight-semibold);
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   transition:
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+    color var(--duration-fast) var(--ease-out),
+    text-decoration-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+/* Umpan balik "tertekan" yang sangat kecil saat tombol diklik. */
+.button:active {
+  transform: translateY(1px);
 }
 
 /* Ikon panah di dalam tombol bergeser sedikit saat hover
@@ -41,41 +49,53 @@
   transform: translateX(4px);
 }
 
+/* Primary: aksi utama di latar terang. */
 .button--primary {
-  background-color: var(--color-forest-500);
-  color: var(--color-natural-white);
+  background-color: var(--color-forest-700);
+  color: var(--color-paper);
 }
 
 .button--primary:hover {
-  background-color: var(--color-forest-700);
+  background-color: var(--color-forest-900);
 }
 
-.button--accent {
-  background-color: var(--color-lichen);
-  color: var(--color-botanical-900);
-}
-
-.button--accent:hover {
-  background-color: var(--color-lichen-light);
-}
-
-.button--ghost {
+/* Secondary: aksi pendamping. Warna mengikuti tema section,
+   jadi tombol yang sama bekerja di latar terang maupun hijau. */
+.button--secondary {
   border-color: var(--section-line-strong);
   color: var(--section-text);
 }
 
-.button--ghost:hover {
+.button--secondary:hover {
   background-color: var(--section-hover);
   border-color: var(--section-text);
 }
 
+/* Inverse: aksi utama di latar deep green. Hover memakai ochre —
+   satu-satunya tempat aksen ochre dipakai sebagai warna latar. */
+.button--inverse {
+  background-color: var(--color-on-forest);
+  color: var(--color-forest-800);
+}
+
+.button--inverse:hover {
+  background-color: var(--color-ochre);
+  color: var(--color-forest-900);
+}
+
+/* Link: aksi ringan di dalam konten ("Read related articles"). */
 .button--link {
+  min-height: 44px;
   padding: 0;
   color: var(--section-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--section-line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
 }
 
 .button--link:hover {
-  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
 .button--small {
@@ -85,22 +105,79 @@
 }
 
 /* ==========================================================================
+   Logo (tanda bulat + wordmark)
+   ========================================================================== */
+
+/* Warna tanda logo disimpan di variabel lokal agar logo yang sama bisa
+   tampil di header terang, menu mobile hijau, dan footer hijau. */
+.logo {
+  --logo-disc: var(--color-forest-700);
+  --logo-detail: var(--color-paper);
+  --logo-sun: var(--color-ochre);
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--section-text, var(--color-ink));
+}
+
+.logo__mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.logo__mark-disc {
+  fill: var(--logo-disc);
+}
+
+.logo__mark-wave {
+  fill: none;
+  stroke: var(--logo-detail);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.logo__mark-sun {
+  fill: var(--logo-sun);
+}
+
+.section--forest .logo {
+  --logo-disc: var(--color-on-forest);
+  --logo-detail: var(--color-forest-800);
+}
+
+/* ==========================================================================
    Site header & navigasi
    ========================================================================== */
 
+/* Header memakai variabel tema kertas sendiri karena berada di luar
+   section mana pun. */
 .site-header {
-  --focus-color: var(--color-forest-500);
+  --section-text: var(--color-ink);
+  --focus-color: var(--color-forest-700);
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: var(--z-header);
   height: var(--header-height);
-  background-color: var(--color-natural-white);
-  transition: box-shadow var(--duration-base) var(--ease-out);
+  background-color: var(--color-paper);
+  border-bottom: var(--border-hairline) solid transparent;
+  transition: border-color var(--duration-base) var(--ease-out);
 }
 
-/* Ditambahkan oleh navigation.js setelah halaman di-scroll sedikit. */
-.site-header.is-scrolled {
-  box-shadow: var(--shadow-soft);
+/* Ditambahkan oleh navigation.js setelah halaman di-scroll sedikit, atau
+   saat menu dropdown terbuka. Garis tipis (bukan bayangan) cukup untuk
+   memisahkan navbar dari konten di bawahnya. */
+.site-header.is-scrolled,
+.site-header.is-menu-open {
+  border-bottom-color: var(--color-line);
 }
 
 .site-header__inner {
@@ -110,120 +187,158 @@
   height: 100%;
 }
 
-.logo {
-  position: relative;
-  z-index: 2;
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-decoration: none;
-  color: var(--color-ink);
-}
+/* ---------- Tombol hamburger (hanya < 1024px) ---------- */
 
-/* Tombol menu (hanya terlihat di layar < 1024px). */
+/* Area sentuh 44 × 44px, tetapi ikonnya hanya tiga garis tipis.
+   margin-right negatif membuat garis ikon sejajar dengan tepi container. */
 .nav-toggle {
   position: relative;
   z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-2);
-  font-size: var(--text-small);
-  font-weight: 500;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: calc(var(--space-3) * -1);
+  border-radius: var(--radius-sm);
   color: var(--color-ink);
 }
 
 .nav-toggle__icon {
-  width: 24px;
-  height: 24px;
+  position: relative;
+  width: 22px;
+  height: 14px;
 }
 
-/* Ikon "close" hanya terlihat saat menu terbuka, ikon "menu" sebaliknya. */
-.nav-toggle__icon--close {
-  display: none;
+/* Tiga garis ditumpuk dengan position: absolute: atas, tengah, bawah. */
+.nav-toggle__bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 1px;
+  background-color: currentColor;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
 }
 
-.nav-toggle[aria-expanded="true"] .nav-toggle__icon--open {
-  display: none;
+.nav-toggle__bar:nth-child(1) {
+  top: 0;
 }
 
-.nav-toggle[aria-expanded="true"] .nav-toggle__icon--close {
-  display: block;
+.nav-toggle__bar:nth-child(2) {
+  top: 6.25px;
 }
 
-/* Saat menu terbuka, logo dan tombol berada di atas panel gelap. */
-.site-header.is-menu-open .logo,
-.site-header.is-menu-open .nav-toggle {
-  color: var(--color-on-dark);
+.nav-toggle__bar:nth-child(3) {
+  top: 12.5px;
 }
 
-.site-header.is-menu-open {
-  --focus-color: var(--color-lichen);
+/* Saat menu terbuka (aria-expanded="true"), garis atas & bawah bergeser
+   ke tengah lalu berputar membentuk ×, garis tengah menghilang. Status
+   visual dibaca dari atribut ARIA yang sama dengan status aksesibilitas. */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(6.25px) rotate(45deg);
 }
 
-/* Panel menu mobile: layar penuh, gelap, tersembunyi secara default.
-   visibility: hidden membuat link di dalamnya tidak bisa difokus dengan Tab
-   ketika menu tertutup. */
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-6.25px) rotate(-45deg);
+}
+
+/* ---------- Menu dropdown (mobile & tablet) ---------- */
+
+/* <nav> menutupi layar DI BAWAH header sebagai lapisan redup (scrim).
+   Panel menu ada di dalamnya. Yang dianimasikan hanya WARNA latar <nav>
+   (bukan opacity seluruh <nav>), sehingga panel tetap solid dan konten
+   halaman tidak tembus pandang di balik panel selama animasi.
+   visibility: hidden membuat link tidak bisa difokus dengan Tab saat menu
+   tertutup; perubahannya ditunda sampai animasi tutup selesai. */
 .site-nav {
   position: fixed;
-  inset: 0;
+  inset: var(--header-height) 0 0;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: var(--header-height) var(--gutter) var(--space-12);
-  background-color: var(--color-botanical-900);
-  color: var(--color-on-dark);
+  background-color: transparent;
   visibility: hidden;
-  opacity: 0;
   transition:
-    opacity var(--duration-base) var(--ease-out),
-    visibility 0s linear var(--duration-base);
+    background-color var(--duration-medium) var(--ease-out),
+    visibility 0s linear var(--duration-medium);
 }
 
 .site-nav.is-open {
+  background-color: var(--color-scrim);
   visibility: visible;
-  opacity: 1;
   transition:
-    opacity var(--duration-base) var(--ease-out),
+    background-color var(--duration-medium) var(--ease-out),
     visibility 0s linear 0s;
 }
 
-.site-nav__list {
+/* Panel dropdown "terbuka dari atas ke bawah" dengan clip-path:
+   inset(0 0 100% 0) memotong seluruh panel dari bawah (tak terlihat),
+   inset(0) menampilkannya penuh. Hanya clip-path & transform yang
+   dianimasikan sehingga tetap ringan. */
+.site-nav__panel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  max-height: calc(100dvh - var(--header-height));
+  padding: var(--space-2) var(--gutter) var(--space-8);
+  overflow-y: auto;
+  border-bottom: var(--border-hairline) solid var(--color-line);
+  background-color: var(--color-paper);
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(-8px);
+  transition:
+    clip-path var(--duration-medium) var(--ease-out),
+    transform var(--duration-medium) var(--ease-out);
 }
 
+.site-nav.is-open .site-nav__panel {
+  clip-path: inset(0);
+  transform: none;
+}
+
+.site-nav__list li {
+  border-bottom: var(--border-hairline) solid var(--color-line);
+}
+
+/* Setiap link diberi nomor bab yang sama dengan label section,
+   sehingga menu terasa seperti daftar isi jurnal. */
 .site-nav__link {
-  display: inline-block;
-  padding-block: var(--space-2);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
   font-family: var(--font-display);
-  font-size: var(--text-h2);
-  line-height: 1.1;
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
   text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.site-nav__index {
+  min-width: 2ch;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-bark);
 }
 
 .site-nav__link:hover,
 .site-nav__link.is-active {
-  color: var(--color-lichen);
+  color: var(--color-forest-700);
 }
 
 .site-nav__cta {
-  margin-top: var(--space-12);
-  align-self: flex-start;
+  margin-top: var(--space-6);
 }
 
-/* Di panel menu mobile yang gelap, CTA memakai warna Lichen
-   (aturan design system: CTA utama di latar gelap = Lichen). */
-.site-nav .site-nav__cta {
-  background-color: var(--color-lichen);
-  color: var(--color-botanical-900);
-}
-
-/* Versi desktop: menu tampil sebagai baris link biasa. */
+/* Versi desktop: menu tampil sebagai baris link biasa di header. */
 @media (min-width: 1024px) {
   .nav-toggle {
     display: none;
@@ -231,41 +346,52 @@
 
   .site-nav {
     position: static;
-    flex-direction: row;
+    display: flex;
     align-items: center;
-    gap: var(--space-12);
-    padding: 0;
+    gap: var(--space-10);
     background: none;
-    color: var(--color-ink);
     visibility: visible;
-    opacity: 1;
     transition: none;
   }
 
+  /* display: contents "menghapus" kotak panel sehingga daftar link dan
+     tombol CTA langsung menjadi anak flex dari <nav>. */
+  .site-nav__panel {
+    display: contents;
+  }
+
   .site-nav__list {
-    flex-direction: row;
+    display: flex;
     gap: var(--space-8);
+  }
+
+  .site-nav__list li {
+    border: none;
+  }
+
+  .site-nav__index {
+    display: none;
   }
 
   .site-nav__link {
     position: relative;
-    padding-block: var(--space-2);
+    padding-block: var(--space-3);
     font-family: var(--font-body);
-    font-size: var(--text-small);
-    font-weight: 500;
+    font-size: 0.9375rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: 0;
     color: var(--color-ink-muted);
-    transition: color var(--duration-fast) var(--ease-out);
   }
 
-  /* Garis bawah tipis untuk link aktif, muncul dari kiri ke kanan. */
+  /* Garis bawah untuk link aktif, muncul dari kiri ke kanan. */
   .site-nav__link::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
-    height: 1px;
-    background-color: currentColor;
+    bottom: var(--space-1);
+    height: var(--border-strong);
+    background-color: var(--color-forest-700);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--duration-base) var(--ease-out);
@@ -280,15 +406,42 @@
     transform: scaleX(1);
   }
 
-  .site-nav .site-nav__cta {
+  .site-nav__cta {
     margin-top: 0;
-    background-color: var(--color-forest-500);
-    color: var(--color-natural-white);
   }
+}
 
-  .site-nav .site-nav__cta:hover {
-    background-color: var(--color-forest-700);
-  }
+/* ==========================================================================
+   Figure — foto dengan caption bergaya catatan lapangan
+   ========================================================================== */
+
+/* Foto diperlakukan seperti cetakan di jurnal: sudut hampir tegas,
+   tanpa bayangan, dengan caption bernomor di bawahnya. */
+.figure {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.figure__image {
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-stone);
+}
+
+.figure__caption {
+  display: flex;
+  gap: var(--space-3);
+  max-width: 44ch;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--section-muted);
+}
+
+.figure__index {
+  flex-shrink: 0;
+  color: var(--section-index);
 }
 
 /* ==========================================================================
@@ -299,13 +452,12 @@
   display: grid;
   gap: var(--space-2);
   width: 100%;
-  max-width: 24rem;
+  max-width: 26rem;
 }
 
 .search-field__label {
   font-size: var(--text-small);
-  font-weight: 500;
-  color: var(--section-muted);
+  font-weight: var(--weight-semibold);
 }
 
 .search-field__control {
@@ -327,19 +479,23 @@
   width: 100%;
   min-height: 48px;
   padding: 0 var(--space-4) 0 calc(var(--space-4) + 28px);
-  border: 1px solid var(--section-line-strong);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-natural-white);
+  border: var(--border-hairline) solid var(--section-line-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
   transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.search-field__input::placeholder {
+  color: var(--color-ink-muted);
 }
 
 .search-field__input:hover,
 .search-field__input:focus {
-  border-color: var(--color-forest-500);
+  border-color: var(--color-forest-700);
 }
 
 .search-field__input:focus-visible {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
 }
 
 /* ==========================================================================
@@ -355,10 +511,10 @@
 .chip {
   min-height: 44px;
   padding: 0 var(--space-4);
-  border: 1px solid var(--section-line-strong);
-  border-radius: var(--radius-pill);
+  border: var(--border-hairline) solid var(--section-line);
+  border-radius: var(--radius-sm);
   font-size: var(--text-small);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   color: var(--section-text);
   transition:
     background-color var(--duration-fast) var(--ease-out),
@@ -373,26 +529,30 @@
 /* aria-pressed="true" diatur oleh articles.js. Kita memakai atribut ARIA
    sebagai selector sehingga status visual & status aksesibilitas selalu sama. */
 .chip[aria-pressed="true"] {
-  background-color: var(--color-forest-500);
-  border-color: var(--color-forest-500);
-  color: var(--color-natural-white);
+  background-color: var(--color-forest-700);
+  border-color: var(--color-forest-700);
+  color: var(--color-paper);
 }
 
 /* ==========================================================================
    Article card
    ========================================================================== */
 
+/* Card artikel tanpa border dan tanpa bayangan: foto, meta, judul,
+   ringkasan. Satu-satunya elemen di halaman yang memakai pola "card",
+   karena artikel memang koleksi yang bisa diklik. */
 .article-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .article-card__media {
+  margin-bottom: var(--space-2);
   overflow: hidden;
-  border-radius: var(--radius-md);
-  background-color: var(--color-paper);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-stone);
 }
 
 .article-card__image {
@@ -402,24 +562,35 @@
   transition: transform var(--duration-slow) var(--ease-out);
 }
 
+/* Meta (kategori · waktu baca) memakai font mono seperti anotasi. */
 .article-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
-  font-size: var(--text-small);
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   color: var(--section-muted);
 }
 
+/* Titik pemisah dibuat dengan CSS agar template HTML di articles.js
+   tidak perlu diubah. */
+.article-card__meta > * + *::before {
+  content: "·";
+  margin-right: var(--space-2);
+}
+
 .article-card__category {
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   color: var(--section-accent);
 }
 
 .article-card__title {
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-size: var(--text-h4);
-  font-weight: 600;
-  line-height: 1.3;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
   letter-spacing: -0.01em;
 }
 
@@ -429,12 +600,31 @@
 .article-card__button {
   text-align: left;
   line-height: inherit;
+  /* Garis bawah selalu ada tetapi transparan, lalu memudar masuk saat
+     card di-hover — lebih halus daripada menambah underline mendadak. */
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--duration-base) var(--ease-out);
 }
 
 .article-card__button::after {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: var(--radius-xs);
+}
+
+/* Fokus keyboard digambar di seluruh card (lewat ::after),
+   bukan hanya di sekitar teks judul. */
+.article-card__button:focus-visible {
+  outline: none;
+}
+
+.article-card__button:focus-visible::after {
+  outline: var(--border-strong) solid var(--focus-color);
+  outline-offset: 6px;
 }
 
 .article-card__excerpt {
@@ -450,9 +640,7 @@
 }
 
 .article-card:hover .article-card__button {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-decoration-color: currentColor;
 }
 
 /* ==========================================================================
@@ -460,15 +648,18 @@
    ========================================================================== */
 
 .article-modal {
-  --focus-color: var(--color-forest-500);
-  width: min(48rem, 100% - 2 * var(--space-4));
+  --section-text: var(--color-ink);
+  --section-muted: var(--color-ink-muted);
+  --section-line: var(--color-line);
+  --focus-color: var(--color-forest-700);
+  width: min(50rem, 100% - 2 * var(--space-4));
   max-width: none;
-  max-height: min(92vh, 60rem);
+  max-height: min(92dvh, 60rem);
   margin: auto;
   padding: 0;
   border: none;
-  border-radius: var(--radius-lg);
-  background-color: var(--color-natural-white);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
   color: var(--color-ink);
   box-shadow: var(--shadow-modal);
   overflow: hidden;
@@ -485,7 +676,7 @@
 @keyframes modal-enter {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -495,9 +686,12 @@
 
 /* Area scroll ada di dalam dialog agar tombol close tetap terlihat. */
 .article-modal__scroll {
-  max-height: min(92vh, 60rem);
+  max-height: min(92dvh, 60rem);
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Warna scrollbar diwariskan dari <html> (base.css); lebarnya tidak
+     diwariskan sehingga ditulis lagi di sini. */
+  scrollbar-width: thin;
 }
 
 .article-modal__close {
@@ -510,10 +704,14 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-natural-white);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-paper);
   color: var(--color-ink);
-  box-shadow: var(--shadow-soft);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.article-modal__close:hover {
+  background-color: var(--color-stone);
 }
 
 .article-modal__close svg {
@@ -522,7 +720,7 @@
 }
 
 .article-modal__media {
-  background-color: var(--color-paper);
+  background-color: var(--color-stone);
 }
 
 .article-modal__image {
@@ -538,20 +736,29 @@
 .article-modal__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-2);
   margin-bottom: var(--space-4);
-  font-size: var(--text-small);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 
+.article-modal__meta > * + *::before {
+  content: "·";
+  margin-right: var(--space-2);
+}
+
 .article-modal__category {
-  font-weight: 600;
-  color: var(--color-forest-500);
+  font-weight: var(--weight-medium);
+  color: var(--color-forest-700);
 }
 
 .article-modal__title {
+  max-width: 24ch;
+  margin-bottom: var(--space-8);
   font-size: var(--text-h3);
-  margin-bottom: var(--space-6);
 }
 
 .article-modal__content {
@@ -560,17 +767,27 @@
   max-width: 65ch;
 }
 
+/* Paragraf pertama sebagai pembuka (standfirst) bergaya editorial. */
+.article-modal__content > p:first-child {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
 .article-modal__sources {
-  margin-top: var(--space-8);
+  margin-top: var(--space-10);
   padding-top: var(--space-6);
-  border-top: 1px solid var(--color-line-light);
+  border-top: var(--border-hairline) solid var(--color-line);
   font-size: var(--text-small);
 }
 
 .article-modal__sources-title {
-  font-size: var(--text-small);
-  font-weight: 600;
   margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-bark);
 }
 
 .article-modal__sources-list {
@@ -580,7 +797,13 @@
 }
 
 .article-modal__sources-list a {
-  color: var(--color-forest-500);
+  color: var(--color-forest-700);
+  text-decoration-color: var(--color-line-strong);
+}
+
+.article-modal__sources-list a:hover {
+  color: var(--color-forest-900);
+  text-decoration-color: currentColor;
 }
 
 @media (min-width: 768px) {
@@ -596,19 +819,40 @@
 .action-item {
   /* Lebar kolom angka dipakai di dua tempat (summary & tips),
      jadi disimpan dalam satu variabel agar keduanya selalu sejajar. */
-  --action-number-width: 3.25rem;
+  --action-number-width: 2.5rem;
   --action-gap: var(--space-4);
-  border-top: 1px solid var(--section-line);
+  border-top: var(--border-hairline) solid var(--section-line);
+  /* Mengizinkan transisi dari height: 0 ke height: auto (lihat di bawah). */
+  interpolate-size: allow-keywords;
+}
+
+/* Animasi buka/tutup yang halus, murni CSS.
+   ::details-content adalah "wadah" isi <details> yang dibuat browser.
+   - height 0 → auto dianimasikan berkat interpolate-size di atas.
+   - content-visibility ikut di-transisikan (allow-discrete) agar isi tetap
+     terlihat selama animasi TUTUP berlangsung, baru disembunyikan di akhir.
+   Browser yang belum mendukung fitur ini tetap membuka/menutup accordion
+   secara instan — fungsinya tidak berubah (progressive enhancement). */
+.action-item::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height var(--duration-medium) var(--ease-in-out),
+    content-visibility var(--duration-medium) allow-discrete;
+}
+
+.action-item[open]::details-content {
+  height: auto;
 }
 
 .action-item:last-child {
-  border-bottom: 1px solid var(--section-line);
+  border-bottom: var(--border-hairline) solid var(--section-line);
 }
 
 /* <summary> adalah bagian yang diklik untuk membuka/menutup <details>. */
 .action-item__summary {
   display: grid;
-  grid-template-columns: var(--action-number-width) 1fr 44px;
+  grid-template-columns: var(--action-number-width) minmax(0, 1fr) 44px;
   align-items: start;
   gap: var(--action-gap);
   padding-block: var(--space-6);
@@ -622,37 +866,43 @@
 }
 
 .action-item__number {
-  font-family: var(--font-display);
-  font-size: var(--text-h2);
-  font-weight: 300;
-  line-height: 1;
-  color: var(--section-accent);
+  padding-top: 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  color: var(--section-index);
 }
 
 .action-item__title {
   display: block;
   font-family: var(--font-display);
   font-size: var(--text-h3);
-  font-weight: 500;
-  line-height: 1.2;
-  margin-bottom: var(--space-2);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-snug);
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .action-item__teaser {
   display: block;
+  margin-top: var(--space-1);
   color: var(--section-muted);
 }
 
-/* Indikator plus → silang (berputar 45°) ketika item terbuka. */
+.action-item__summary:hover .action-item__title {
+  color: var(--section-accent);
+}
+
+/* Indikator plus → minus ketika item terbuka. Kotaknya diam; hanya garis
+   vertikal (::after) yang berputar rata menjadi horizontal. */
 .action-item__indicator {
   position: relative;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--section-line-strong);
-  border-radius: var(--radius-pill);
-  transition:
-    transform var(--duration-base) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+  border: var(--border-hairline) solid var(--section-line-strong);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 .action-item__indicator::before,
@@ -669,21 +919,35 @@
 
 .action-item__indicator::after {
   transform: translate(-50%, -50%) rotate(90deg);
+  transition: transform var(--duration-medium) var(--ease-in-out);
 }
 
 .action-item__summary:hover .action-item__indicator {
   background-color: var(--section-hover);
 }
 
-.action-item[open] .action-item__indicator {
-  transform: rotate(45deg);
+.action-item[open] .action-item__indicator::after {
+  transform: translate(-50%, -50%) rotate(180deg);
 }
 
-.action-item__tips {
+/* Selector dua class sengaja dipakai: reset ul[role="list"] di base.css
+   (padding: 0) lebih spesifik daripada satu class, sehingga tanpa ini
+   tips tidak akan menjorok sejajar judul aksi. */
+.action-item .action-item__tips {
   display: grid;
   gap: var(--space-3);
   padding: 0 0 var(--space-8) calc(var(--action-number-width) + var(--action-gap));
-  color: var(--section-text);
+  /* Tips muncul sedikit dari atas sambil memudar, seiring panel terbuka. */
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--duration-medium) var(--ease-out),
+    transform var(--duration-medium) var(--ease-out);
+}
+
+.action-item[open] .action-item__tips {
+  opacity: 1;
+  transform: none;
 }
 
 .action-item__tips li {
@@ -704,7 +968,7 @@
 
 @media (min-width: 768px) {
   .action-item {
-    --action-number-width: 5.5rem;
+    --action-number-width: 3.5rem;
     --action-gap: var(--space-6);
   }
 }
@@ -713,37 +977,65 @@
    Tabs isu lingkungan
    ========================================================================== */
 
+/* Tab tampil seperti "pembatas halaman" jurnal: nomor + nama isu di bawah
+   garis. Di layar kecil daftar tab bisa digeser horizontal dan dibuat
+   menembus gutter agar terlihat jelas bahwa masih ada tab berikutnya. */
 .issue-tabs__list {
-  display: flex;
-  gap: var(--space-2);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(9.5rem, 1fr);
+  column-gap: var(--space-4);
+  margin: 0 calc(var(--gutter) * -1) var(--space-10);
+  padding-inline: var(--gutter);
   overflow-x: auto;
-  padding-bottom: var(--space-2);
-  margin-bottom: var(--space-8);
-  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
 }
 
 .issue-tab {
+  position: relative;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-2);
-  flex-shrink: 0;
   min-height: 44px;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--section-line-strong);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-small);
-  font-weight: 500;
+  padding: var(--space-4) 0;
+  border-top: var(--border-hairline) solid var(--section-line-strong);
+  text-align: left;
   color: var(--section-muted);
-  transition:
-    color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+  scroll-snap-align: start;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+/* Garis tebal penanda tab aktif. Dibuat dengan pseudo-element agar
+   ketebalan border tidak berubah (tidak menggeser layout). */
+.issue-tab::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: var(--section-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
 .issue-tab__number {
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
   font-size: var(--text-label);
-  opacity: 0.7;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+}
+
+.issue-tab__label {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: var(--leading-snug);
 }
 
 .issue-tab:hover {
@@ -751,54 +1043,24 @@
 }
 
 .issue-tab[aria-selected="true"] {
-  background-color: var(--color-botanical-900);
-  border-color: var(--color-botanical-900);
-  color: var(--color-on-dark);
+  color: var(--section-text);
 }
 
-/* Desktop: daftar tab vertikal di kiri, tampil sebagai daftar editorial. */
+.issue-tab[aria-selected="true"] .issue-tab__number {
+  color: var(--section-index);
+}
+
+.issue-tab[aria-selected="true"]::before {
+  transform: scaleX(1);
+}
+
 @media (min-width: 1024px) {
-  .issue-tabs {
-    display: grid;
-    grid-template-columns: 4fr 8fr;
-    gap: var(--space-16);
-  }
-
   .issue-tabs__list {
-    flex-direction: column;
-    gap: 0;
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: var(--grid-gap);
+    margin-inline: 0;
+    padding-inline: 0;
     overflow: visible;
-    margin-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  .issue-tab {
-    gap: var(--space-4);
-    align-items: baseline;
-    min-height: auto;
-    padding: var(--space-4) 0;
-    border: none;
-    border-top: 1px solid var(--section-line);
-    border-radius: 0;
-    font-family: var(--font-display);
-    font-size: var(--text-h3);
-    font-weight: 400;
-    text-align: left;
-  }
-
-  .issue-tab:last-child {
-    border-bottom: 1px solid var(--section-line);
-  }
-
-  .issue-tab__number {
-    font-family: var(--font-body);
-    min-width: 2ch;
-  }
-
-  .issue-tab[aria-selected="true"] {
-    background: none;
-    border-color: var(--section-line);
-    color: var(--color-forest-500);
   }
 }
 
@@ -813,70 +1075,80 @@
   display: none;
 }
 
-.issue-panel__media {
-  overflow: hidden;
-  border-radius: var(--radius-md);
-}
-
 .issue-panel__image {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  aspect-ratio: 3 / 2;
 }
 
 .issue-panel__title {
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
 .issue-panel__text {
   display: grid;
   gap: var(--space-4);
   max-width: 60ch;
+  color: var(--section-muted);
+}
+
+/* Paragraf pertama sebagai pembuka yang lebih besar. */
+.issue-panel__text > p:first-child {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--section-text);
 }
 
 .issue-panel__subheading {
-  margin-top: var(--space-4);
+  margin-top: var(--space-10);
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
   font-size: var(--text-label);
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--section-accent);
+  color: var(--section-index);
 }
 
+/* Poin "why it matters" sebagai daftar bergaris seperti buku catatan. */
 .issue-panel__points {
-  display: grid;
-  gap: var(--space-3);
+  max-width: 60ch;
+  border-top: var(--border-hairline) solid var(--section-line);
 }
 
 .issue-panel__points li {
-  position: relative;
-  padding-left: var(--space-6);
-}
-
-.issue-panel__points li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.8em;
-  width: 12px;
-  height: 1px;
-  background-color: var(--section-accent);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-hairline) solid var(--section-line);
 }
 
 .issue-panel__action {
-  margin-top: var(--space-4);
+  margin-top: var(--space-6);
   justify-self: start;
 }
 
 @media (min-width: 768px) {
   .issue-panel {
-    grid-template-columns: 5fr 7fr;
-    gap: var(--space-12);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--space-12);
     align-items: start;
   }
 
   .issue-panel__image {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Mengikuti grid 12 kolom: foto 5 kolom, kolom ke-6 kosong, teks 6 kolom. */
+  .issue-panel {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .issue-panel__figure {
+    grid-column: 1 / span 5;
+  }
+
+  .issue-panel__body {
+    grid-column: 7 / -1;
   }
 }
 

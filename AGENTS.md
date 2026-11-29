@@ -198,17 +198,24 @@ dimuat ulang — ini disengaja.
 Panduan lengkap ada di **`references/design/DESIGN-BRIEF.md`**. Baca file itu
 sebelum membuat atau mengubah tampilan apa pun. Ringkasan aturan wajib:
 
-- Arah desain: **Nature Editorial + Dark Botanical** — section terang untuk
-  edukasi, informasi, artikel, dan storytelling; section gelap untuk kampanye,
-  visual storytelling, dan call to action.
+- Arah desain: **Contemporary Nature Journal** — jurnal alam digital yang
+  modern: latar kertas terang sebagai identitas utama, bab bernomor, foto
+  dengan caption, dan anotasi bergaya catatan lapangan (font mono).
+- Latar terang adalah default. Deep green hanya dipakai bila mendukung
+  storytelling (saat ini: Environmental Impact, Join the Movement, footer).
+  Pergantian terang/gelap **bukan** aturan desain dan tidak boleh dipaksakan
+  hanya demi variasi.
 - Gunakan hanya token dari design system (warna, typography, spacing, radius,
   shadow, motion). Jangan menambah warna atau ukuran baru tanpa memperbarui
   `DESIGN-BRIEF.md` dan `css/variables.css` sekaligus.
-- Jangan meniru gambar referensi secara mentah. Referensi adalah inspirasi.
-- **Hindari:** badge berlebihan, ikon dekoratif tanpa fungsi, card di hampir
-  setiap elemen, layout yang sama berulang di setiap section, gradient yang tidak
-  perlu, glassmorphism berlebihan, elemen dekoratif acak, border dan rounded
-  container berlebihan, tampilan "template AI" generik.
+- Project tidak memakai gambar referensi desain. `DESIGN-BRIEF.md` adalah
+  satu-satunya acuan desain.
+- **Hindari (prinsip anti-AI-slop, detail di `DESIGN-BRIEF.md` bagian 14):**
+  gradient dekoratif, glassmorphism, floating card, bento grid generik, badge
+  atau pill label di setiap section, rounded corner di hampir semua elemen,
+  shadow berlebihan, ikon dekoratif tanpa fungsi, animasi scroll berlebihan,
+  heading superbesar di setiap section, layout simetris yang berulang, dan
+  elemen yang hanya mengisi ruang kosong.
 - Setiap elemen visual harus punya tujuan yang bisa dijelaskan.
 - Animasi halus, bermakna, dan menghormati `prefers-reduced-motion`.
 - Kontras teks minimal WCAG AA (4.5:1 untuk teks normal, 3:1 untuk teks besar).
@@ -291,9 +298,7 @@ earthOra/
 │   └── code/                  # Dokumentasi per file JavaScript
 └── references/
     └── design/
-        ├── reference-light.png  # Referensi Nature Editorial (JANGAN DIUBAH)
-        ├── reference-dark.png   # Referensi Dark Botanical (JANGAN DIUBAH)
-        └── DESIGN-BRIEF.md      # Analisis referensi, arah desain, design system
+        └── DESIGN-BRIEF.md      # Arah desain & design system (acuan desain utama)
 ```
 
 Rincian rencana isi `css/` dan `js/` ada di `docs/architecture.md` dan
@@ -304,8 +309,6 @@ dan boleh dihapus setelah folder berisi file.
 
 ## 9. Aturan Modifikasi File
 
-- **Jangan mengubah, memindahkan, atau mengganti nama** file di
-  `references/design/*.png`.
 - **Jangan mengubah `AGENTS.md`** tanpa persetujuan eksplisit developer.
 - Jangan membuat file atau folder baru yang belum memiliki tujuan jelas. Jika
   perlu file baru, jelaskan tujuannya dan perbarui struktur folder di dokumen
@@ -391,7 +394,7 @@ Detail: `docs/roadmap.md`.
 | Dokumen                                  | Isi                                             |
 | ---------------------------------------- | ----------------------------------------------- |
 | `README.md`                              | Pengantar project, cara menjalankan, credits    |
-| `references/design/DESIGN-BRIEF.md`      | Analisis referensi, arah desain, design system  |
+| `references/design/DESIGN-BRIEF.md`      | Arah desain & design system                     |
 | `docs/architecture.md`                   | Arsitektur project dan struktur CSS             |
 | `docs/sitemap.md`                        | Urutan dan isi setiap section                   |
 | `docs/javascript-architecture.md`        | Modul JS, alur data, state                      |

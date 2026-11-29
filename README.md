@@ -8,6 +8,7 @@ JavaScript — sehingga kualitas kode dan dokumentasinya sama pentingnya dengan
 tampilan website.
 
 > **Status project: v1 selesai (Tahap 1–7)** — 28 November 2026.
+> **Redesign v2 "Contemporary Nature Journal" selesai** — 29 November 2026.
 > Beberapa pemeriksaan akhir masih perlu dilakukan developer
 > (Lighthouse, W3C validator, screen reader, browser lain) — lihat
 > [`docs/testing.md`](docs/testing.md).
@@ -35,9 +36,10 @@ tampilan website.
 
 EARTHORA (*Environmental Education & Awareness Platform*) menyajikan informasi
 tentang isu lingkungan, data bersumber, panduan tindakan sederhana, dan artikel
-edukasi — dengan gaya visual **Nature Editorial + Dark Botanical**: section
-terang untuk edukasi dan artikel, section gelap untuk data, kampanye, dan
-ajakan bertindak.
+edukasi — dengan gaya visual **Contemporary Nature Journal**: jurnal alam
+digital yang modern dengan latar kertas terang, bab bernomor, foto ber-caption,
+dan anotasi bergaya catatan lapangan. Deep green hanya dipakai untuk bagian
+data (Environmental Impact) dan ajakan penutup (Join the Movement).
 
 Target pengunjung: pelajar dan mahasiswa, masyarakat umum, komunitas pecinta
 lingkungan, dan siapa pun yang tertarik pada isu keberlanjutan.
@@ -77,15 +79,15 @@ Semua fitur berjalan **tanpa backend, database, maupun penyimpanan browser**.
 
 | Fitur v1 | Implementasi | Status |
 | --- | --- | --- |
-| Responsive navigation | Menu layar penuh di mobile, link aktif, navbar sticky | ✅ |
+| Responsive navigation | Hamburger + menu dropdown di mobile, link aktif, navbar sticky | ✅ |
 | Konten edukasi lingkungan | Our Mission, Take Action (5 aksi + tips) | ✅ |
 | Informasi isu lingkungan | Tabs 5 isu dengan navigasi keyboard | ✅ |
 | Penyajian artikel | 9 artikel bersumber, dirender dari data JS | ✅ |
 | Pencarian artikel | Pencarian langsung saat mengetik | ✅ |
 | Filter kategori artikel | 7 chip kategori, bisa digabung dengan pencarian | ✅ |
 | Detail artikel | Modal `<dialog>` dengan daftar sumber | ✅ |
-| Komponen UI interaktif | Tabs, accordion `<details>`, modal, filter, menu | ✅ |
-| Layout responsif | Diuji di 390px, 820px, 1440px | ✅ |
+| Komponen UI interaktif | Tabs, accordion `<details>` beranimasi, modal, filter, menu dropdown | ✅ |
+| Layout responsif | Grid editorial 4/8/12 kolom, diuji otomatis di 320–1920px | ✅ |
 | Smooth navigation & scrolling | CSS `scroll-behavior` + `scroll-padding-top` | ✅ |
 
 Fitur tambahan: statistik lingkungan bersumber (WMO, FAO, OECD, WWF, WHO),
@@ -99,7 +101,8 @@ Rincian per section: [`docs/sitemap.md`](docs/sitemap.md).
 - **HTML5** — struktur dan konten.
 - **CSS3** — tampilan, layout, animasi (tanpa framework/preprocessor).
 - **Vanilla JavaScript (ES6+, ES Modules)** — interaksi.
-- **Google Fonts** — Fraunces & Inter (satu-satunya dependensi eksternal, D-02).
+- **Google Fonts** — Bricolage Grotesque, Instrument Sans & IBM Plex Mono
+  (satu-satunya dependensi eksternal, D-02).
 
 Tidak memakai framework JavaScript, build tool, npm, backend, database, maupun
 `localStorage`/`sessionStorage`. Alasan lengkap:
@@ -126,7 +129,7 @@ python -m http.server 8000
 ```
 
 Koneksi internet dibutuhkan untuk memuat font. Tanpa internet, website tetap
-berjalan dengan font cadangan (Georgia & font sistem).
+berjalan dengan font cadangan (font sistem).
 
 ## 7. Struktur Folder
 
@@ -141,8 +144,8 @@ earthOra/
 ├── css/
 │   ├── variables.css          # Design tokens (warna, font, spacing, ...)
 │   ├── base.css               # Reset, typography dasar, focus
-│   ├── layout.css             # Container, tema section, utilitas, reveal
-│   ├── components.css         # Button, navbar, chip, card, modal, tabs, accordion
+│   ├── layout.css             # Container, grid editorial, tema section, label bab, reveal
+│   ├── components.css         # Button, logo, navbar, figure, chip, card, modal, tabs, accordion
 │   └── sections.css           # Style khusus setiap section
 ├── js/
 │   ├── main.js                # Entry point
@@ -166,9 +169,7 @@ earthOra/
 │   └── code/                  # Dokumentasi per file JS (7 dokumen + indeks)
 └── references/
     └── design/
-        ├── reference-light.png
-        ├── reference-dark.png
-        └── DESIGN-BRIEF.md
+        └── DESIGN-BRIEF.md    # Arah desain & design system (acuan desain utama)
 ```
 
 ## 8. Arsitektur
@@ -176,8 +177,9 @@ earthOra/
 - **HTML** menyimpan struktur dan konten, termasuk atribut `data-*` sebagai
   "pegangan" untuk JavaScript.
 - **CSS** mengatur tampilan; semua nilainya berasal dari design tokens di
-  `css/variables.css`. Class `.section--light` / `.section--dark` mengatur
-  variabel tema sehingga komponen otomatis menyesuaikan.
+  `css/variables.css`. Class `.section--paper` / `--sage` / `--forest` mengatur
+  variabel tema sehingga komponen otomatis menyesuaikan, dan class `.grid`
+  menyediakan grid editorial 12 kolom.
 - **JavaScript** (`js/main.js`) memanggil modul fitur di `js/modules/`. Modul
   mengubah class/atribut HTML (misalnya `aria-expanded`, `hidden`), dan CSS yang
   menentukan tampilannya.
@@ -227,6 +229,7 @@ dan [`docs/javascript-architecture.md`](docs/javascript-architecture.md).
 | 5 | Responsive Optimization | ✅ Selesai |
 | 6 | Code Documentation | ✅ Selesai |
 | 7 | Testing and Quality Audit | ✅ Selesai (beberapa uji perlu developer) |
+| 8 | Redesign v2 "Contemporary Nature Journal" | ✅ Selesai (menunggu tinjauan developer) |
 
 **Fitur masa depan** (setelah ada backend & database): Eco Challenge, Progress
 Tracker, User Activity History, Persistent Eco Quiz Scores, User Accounts,
@@ -264,7 +267,7 @@ ke WebP untuk website ini.
 | `article-bamboo-jar.webp` | EcoPanda | [Unsplash](https://unsplash.com/photos/9lPvAl4MWSg) |
 | `article-cleanup.webp` | Vitaly Gariev | [Unsplash](https://unsplash.com/photos/volunteers-cleaning-a-park-with-blue-trash-bags-U20gjfPjtuI) |
 
-`favicon.svg` dibuat khusus untuk project ini.
+`favicon.svg` dibuat khusus untuk project ini (diperbarui ke palet v2).
 
 ### Data & Statistik
 
@@ -276,14 +279,18 @@ Semua angka dikutip apa adanya dari publikasi resmi (diverifikasi 28 November 20
 - WWF — [Living Planet Report 2024](https://www.worldwildlife.org/publications/2024-living-planet-report)
 - IPBES — [Global Assessment media release](https://www.ipbes.net/news/Media-Release-Global-Assessment) (2019)
 - WHO — [Ambient (outdoor) air pollution fact sheet](https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health) (2024)
+- UNFCCC — [The Paris Agreement](https://unfccc.int/process-and-meetings/the-paris-agreement) (2015)
 - UNEP — [10 ways you can help fight the climate crisis](https://www.unep.org/news-and-stories/story/10-ways-you-can-help-fight-climate-crisis)
 
 ### Font
 
-- [Fraunces](https://fonts.google.com/specimen/Fraunces) dan
-  [Inter](https://fonts.google.com/specimen/Inter) — SIL Open Font License, via Google Fonts.
+- [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque),
+  [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans), dan
+  [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) —
+  SIL Open Font License, via Google Fonts.
 
-### Referensi Desain
+### Desain
 
-Dua gambar di `references/design/` dipakai hanya sebagai inspirasi internal dan
-tidak ditampilkan di website.
+Desain EARTHORA v2 dirancang khusus untuk project ini dan didokumentasikan di
+[`references/design/DESIGN-BRIEF.md`](references/design/DESIGN-BRIEF.md).
+`favicon.svg` dan tanda logo di header dibuat khusus untuk project ini.

@@ -8,6 +8,7 @@ Semua teks yang tampil ke pengunjung ditulis dalam Bahasa Inggris. Copy final
 ada di `index.html`; kutipan di dokumen ini adalah ringkasannya.
 
 > Status: **Diimplementasikan (v1)** — 28 November 2026.
+> Komposisi diperbarui untuk **redesign v2** — 29 November 2026.
 
 ---
 
@@ -15,16 +16,19 @@ ada di `index.html`; kutipan di dokumen ini adalah ringkasannya.
 
 > **Status: diterapkan** (lihat `docs/decisions.md` D-01).
 
-| No | Section                  | `id`         | Tema   | Chapter cerita      |
-| -- | ------------------------ | ------------ | ------ | ------------------- |
-| 01 | Hero                     | `home`       | Terang | Understand          |
-| 02 | Our Mission              | `mission`    | Terang | Understand          |
-| 03 | Environmental Issues     | `issues`     | Terang | Understand          |
-| 04 | Environmental Impact     | `impact`     | Gelap  | Evidence & Act      |
-| 05 | Take Action              | `take-action`| Gelap  | Evidence & Act      |
-| 06 | Learn & Discover         | `learn`      | Terang | Learn deeper        |
-| 07 | Join the Movement        | `join`       | Gelap  | Join                |
-| 08 | Footer                   | —            | Gelap  | Join                |
+Kolom **Bab** adalah nomor yang tampil di halaman (penanda bab & daftar isi
+Hero). Hero adalah "sampul" sehingga tidak bernomor.
+
+| Bab | Section                  | `id`         | Tema (v2)     | Chapter cerita      |
+| --- | ------------------------ | ------------ | ------------- | ------------------- |
+| —   | Hero (sampul)            | `home`       | Paper         | Understand          |
+| 01  | Our Mission              | `mission`    | Paper         | Understand          |
+| 02  | Environmental Issues     | `issues`     | Sage          | Understand          |
+| 03  | Environmental Impact     | `impact`     | Deep Forest   | Evidence            |
+| 04  | Take Action              | `take-action`| Paper         | Act                 |
+| 05  | Learn & Discover         | `learn`      | Paper         | Learn deeper        |
+| 06  | Join the Movement        | `join`       | Deep Forest   | Join                |
+| —   | Footer                   | —            | Night Forest  | Join                |
 
 ### Perubahan dari rencana awal dan alasannya
 
@@ -35,10 +39,11 @@ Rekomendasi: **Environmental Impact dipindah tepat setelah Environmental Issues.
 - **Alasan fungsional:** statistik adalah *bukti* dari isu yang baru dijelaskan.
   Alurnya menjadi *masalah → bukti → tindakan*, yang lebih meyakinkan daripada
   menampilkan data setelah daftar artikel.
-- **Alasan desain:** Impact dan Take Action menjadi satu "chapter gelap" yang
-  utuh (pintu masuk berupa foto full-bleed, lalu data, lalu aksi). Ritme
-  terang/gelap menjadi **T T T | G G | T | G G** — empat blok yang jelas, bukan
-  selang-seling yang terasa acak.
+- **Alasan desain (v2):** latar terang adalah identitas utama. Deep green
+  hanya dipakai untuk dua bab yang memang butuh suasana berbeda: bukti data
+  (Impact) dan ajakan penutup (Join + footer). Take Action kembali terang
+  karena isinya panduan praktis yang perlu nyaman dibaca. Pergantian
+  terang/gelap tidak lagi menjadi aturan (D-15).
 
 Tidak ada section yang digabung atau ditambah.
 
@@ -57,34 +62,40 @@ Link navbar (teks Inggris):
 | **Take Action** (tombol CTA) | `#take-action` |
 
 Logo "EARTHORA" mengarah ke `#home`. Join the Movement dicapai lewat CTA di
-section lain dan footer, agar navbar tetap ringkas (5 item).
+section lain, daftar isi Hero, dan footer, agar navbar tetap ringkas (5 item).
+Di mobile & tablet, navigasi dibuka lewat tombol hamburger (tiga garis) dan
+tampil sebagai dropdown di bawah header; setiap link diberi nomor bab
+(01, 02, 03, 05).
 
 ---
 
 ## 3. Perincian Section
 
-### 01. Hero — `#home` (Terang)
+### Hero — `#home` (Paper)
 
 **Tujuan:** menarik perhatian dan menjelaskan EARTHORA dalam 5 detik.
 
 **Konten:**
 
-- `h1` (draf): *"The Future of Our Planet Starts With Us."* — kata "Planet"
-  diberi warna Forest Green.
+- Kicker: *"Environmental Education Platform"*.
+- `h1`: *"The future of our planet starts with us."*
 - Deskripsi (draf): *"EARTHORA helps you understand the environmental challenges
   we face — and the simple, everyday actions that make a real difference."*
 - CTA primer: **"Explore the Issues"** → `#issues`.
-- CTA sekunder (link): **"Take Action"** → `#take-action`.
-- Foto: satu foto alam potret besar di kanan, menembus tepi kanan layar.
+- CTA sekunder: **"Take Action"** → `#take-action`.
+- Catatan sumber data (WMO, FAO, WWF, WHO, OECD).
+- Foto hutan dengan caption *"Fig. 01 — Evergreen canopy seen from above…"*.
+- Daftar isi *"In this journal"*: enam bab bernomor 01–06 (D-17).
 
-**Komposisi:** asimetris 7/5 kolom; headline sangat besar; tanpa floating card
-dan tanpa statistik (statistik punya section sendiri).
+**Komposisi:** sampul majalah — judul display penuh lebar (dua baris di
+desktop), kolom pengantar 4/12 di kiri, foto 16:9 di 8/12 kanan, daftar isi di
+bawah. Tanpa floating card dan tanpa statistik.
 
 **Interaksi JS:** tidak ada selain navbar. Animasi masuk ringan via CSS.
 
 ---
 
-### 02. Our Mission — `#mission` (Terang)
+### 01. Our Mission — `#mission` (Paper)
 
 **Tujuan:** menjelaskan mengapa EARTHORA ada.
 
@@ -96,13 +107,16 @@ dan tanpa statistik (statistik punya section sendiri).
   1. **Protect Nature** — melindungi ekosistem dan keanekaragaman hayati.
   2. **Reduce Pollution** — mengurangi polusi udara, air, dan plastik.
   3. **Build Sustainable Communities** — kebiasaan berkelanjutan bersama.
-- Satu foto editorial besar (posisi kiri — kebalikan dari Hero).
+- Satu foto potret di kiri dengan caption *"Fig. 02"*; di kanan judul + intro
+  dan catatan **"How we work"** (tiga standar editorial: setiap angka bersumber,
+  angka dikutip apa adanya, hal yang sering disalahpahami dijelaskan — D-23);
+  pilar sebagai tiga kolom bergaris di bawahnya.
 
 **Interaksi JS:** reveal saat scroll.
 
 ---
 
-### 03. Environmental Issues — `#issues` (Terang)
+### 02. Environmental Issues — `#issues` (Sage)
 
 **Tujuan:** edukasi inti tentang lima isu lingkungan.
 
@@ -117,8 +131,10 @@ dan tanpa statistik (statistik punya section sendiri).
 **Setiap topik berisi:** foto, judul, penjelasan singkat (2–3 paragraf pendek),
 2–3 poin "why it matters", dan tombol **"Read related articles"**.
 
-**Komposisi:** desktop — daftar tab vertikal di kiri, panel konten (foto + teks)
-di kanan. Mobile — tab horizontal yang bisa di-scroll, panel di bawahnya.
+**Komposisi:** tab horizontal bergaya pembatas halaman (nomor + nama, garis
+hijau tebal untuk tab aktif); di mobile bisa digeser. Panel: foto 4:5 di 5/12
+kiri, teks di 6/12 kanan dengan paragraf pembuka besar dan "Why it matters"
+sebagai daftar bergaris.
 
 **Interaksi JS:**
 
@@ -132,13 +148,20 @@ JavaScript gagal dimuat.
 
 ---
 
-### 04. Environmental Impact — `#impact` (Gelap)
+### 03. Environmental Impact — `#impact` (Deep Forest)
 
 **Tujuan:** menunjukkan bukti kondisi lingkungan dengan data nyata.
 
 **Konten:**
 
-- Foto full-bleed sebagai pintu masuk chapter gelap.
+- Band foto pakis full-bleed di antara pengantar dan data (satu-satunya
+  elemen full-bleed di halaman).
+- Ledger data: statistik iklim ditonjolkan sangat besar, empat lainnya 2×2.
+- Skala pemanasan di bawah statistik iklim: 2024 (1.55°C) vs estimasi
+  pemanasan jangka panjang WMO (1.34–1.41°C) vs batas Perjanjian Paris
+  (1.5°C dan 2°C), dengan judul *"One hot year is not the long-term trend"*.
+  Sumber: WMO (2025) dan UNFCCC — The Paris Agreement (D-23).
+  Setiap statistik diberi label topik (Climate Change, Deforestation, …).
 - `h2` (draf): *"The numbers behind the story."*
 - 5 statistik — satu untuk setiap isu, urutannya sama dengan tabs Issues.
   **Setiap statistik memiliki:** angka, keterangan, lembaga sumber, tahun
@@ -158,7 +181,7 @@ Semua angka diverifikasi langsung dari publikasi resmi pada 28 November 2026.
 
 ---
 
-### 05. Take Action — `#take-action` (Gelap)
+### 04. Take Action — `#take-action` (Paper)
 
 **Tujuan:** mengubah kesadaran menjadi tindakan sehari-hari.
 
@@ -171,15 +194,15 @@ satu kalimat ringkas, dan daftar tips praktis yang bisa dibuka:
 4. Use Reusable Products
 5. Reduce Food Waste
 
-**Komposisi:** foto pakis dramatis di kiri (sticky, hanya desktop — D-12),
-daftar aksi di kanan.
+**Komposisi:** judul, lead, dan foto pakis ber-caption *"Fig. 03"* sebagai
+pengantar sticky di kiri (foto hanya desktop — D-12), daftar aksi di kanan.
 
 **Interaksi:** **accordion** memakai elemen native `<details>`/`<summary>`
-(tanpa JS) — lihat `docs/decisions.md` D-06.
+(tanpa JS) dengan animasi buka/tutup CSS — lihat `docs/decisions.md` D-06 dan D-21.
 
 ---
 
-### 06. Learn & Discover — `#learn` (Terang)
+### 05. Learn & Discover — `#learn` (Paper)
 
 **Tujuan:** pusat artikel edukasi.
 
@@ -189,7 +212,8 @@ daftar aksi di kanan.
 - Kolom pencarian (`<input type="search">`, label "Search articles").
 - Chip filter kategori: All, Climate, Forests, Oceans, Biodiversity, Air,
   Sustainable Living.
-- Grid card artikel (1 kolom mobile, 2 tablet, 3 desktop).
+- Grid card artikel (1 kolom mobile, 2 tablet, 3 desktop); artikel pertama
+  tampil sebagai cerita utama 2×2 di desktop (D-17).
 - Teks hasil (draf): *"Showing 6 articles"* — diumumkan ke screen reader
   dengan `aria-live="polite"`.
 - Empty state (draf): *"No articles match your search. Try another keyword or
@@ -205,7 +229,7 @@ menerima filter dari section Issues.
 
 ---
 
-### 07. Join the Movement — `#join` (Gelap)
+### 06. Join the Movement — `#join` (Deep Forest)
 
 **Tujuan:** penutup emosional dan ajakan berkontribusi.
 
@@ -213,16 +237,17 @@ menerima filter dari section Issues.
 
 - `h2` (draf): *"A better Earth starts with us."* (tagline).
 - Paragraf ajakan singkat.
-- CTA utama warna Lichen: **"Start With One Action"** → `#take-action`.
+- CTA utama (tombol inverse, terang di atas hijau): **"Start With One Action"** → `#take-action`.
 - CTA sekunder: **"Keep Learning"** → `#learn`.
-- Tautan ke organisasi: UN Environment Programme, WWF, UN Decade on Restoration.
+- Tautan ke organisasi: UN Environment Programme, WWF, UN Decade on Restoration
+  (daftar tiga kolom dengan ikon panah serong penanda situs luar).
 - Foto daun tropis berlatar gelap yang menyatu dengan section (D-13).
 
 Tanpa formulir karena tidak ada backend (D-07).
 
 ---
 
-### 08. Footer (Gelap, menyatu dengan Join)
+### Footer (Night Forest, menyatu dengan Join)
 
 **Konten:**
 
@@ -230,6 +255,7 @@ Tanpa formulir karena tidak ada backend (D-07).
 - Kolom navigasi: Explore (link section) dan Data Sources (WMO, FAO, OECD, WWF, WHO).
 - Tidak ada ikon media sosial (D-08).
 - Catatan: *"EARTHORA is an educational project."* + kredit foto.
+- Link **"Back to top ↑"** → `#home` (D-25).
 - © tahun berjalan.
 
 **Interaksi JS:** tahun di copyright dapat diisi otomatis dengan

@@ -8,15 +8,16 @@
       name="description"
       content="EARTHORA is an environmental education platform that explains the challenges facing our planet and the everyday actions that make a real difference."
     />
-    <meta name="theme-color" content="#f6f5ef" />
+    <meta name="theme-color" content="#f4f1ea" />
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
 
-    <!-- Font: Fraunces (judul) + Inter (teks). Lihat docs/decisions.md D-02. -->
+    <!-- Font: Bricolage Grotesque (judul), Instrument Sans (teks & UI),
+         IBM Plex Mono (anotasi). Lihat docs/decisions.md D-02. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Inter:wght@400..600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..600&display=swap"
     />
 
     <!-- Urutan CSS penting: dari yang paling umum ke paling spesifik. -->
@@ -37,8 +38,15 @@
          HEADER & NAVIGASI
          ================================================================ -->
     <header class="site-header" data-site-header>
-      <div class="site-header__inner container container--wide">
-        <a class="logo" href="#home" aria-label="EARTHORA — back to top">EARTHORA</a>
+      <div class="site-header__inner container">
+        <a class="logo" href="#home" aria-label="EARTHORA — back to top">
+          <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <circle class="logo__mark-disc" cx="16" cy="16" r="15" />
+            <path class="logo__mark-wave" d="M6 19.5c3.3-2.8 6.7-2.8 10 0s6.7 2.8 10 0" />
+            <circle class="logo__mark-sun" cx="16" cy="11.5" r="3.25" />
+          </svg>
+          <span class="logo__text">EARTHORA</span>
+        </a>
 
         <button
           class="nav-toggle"
@@ -47,124 +55,220 @@
           aria-controls="site-nav"
           data-nav-toggle
         >
-          <span data-nav-toggle-label>Menu</span>
-          <svg class="nav-toggle__icon nav-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <path d="M4 8h16M4 16h16" stroke-linecap="round" />
-          </svg>
-          <svg class="nav-toggle__icon nav-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
-          </svg>
+          <!-- Teks label hanya untuk screen reader; navigation.js mengubahnya
+               menjadi "Close" saat menu terbuka. Tiga garis di bawahnya
+               adalah ikon hamburger yang berubah menjadi × lewat CSS. -->
+          <span class="visually-hidden" data-nav-toggle-label>Menu</span>
+          <span class="nav-toggle__icon" aria-hidden="true">
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+            <span class="nav-toggle__bar"></span>
+          </span>
         </button>
 
+        <!-- Di mobile, <nav> adalah lapisan redup di bawah header dan
+             .site-nav__panel adalah dropdown-nya. Klik di area redup
+             (di luar panel) menutup menu. Di desktop panel memakai
+             display: contents sehingga tidak memengaruhi layout. -->
         <nav class="site-nav" id="site-nav" aria-label="Main" data-nav-menu>
-          <ul class="site-nav__list" role="list">
-            <li><a class="site-nav__link" href="#mission" data-nav-link>Mission</a></li>
-            <li><a class="site-nav__link" href="#issues" data-nav-link>Issues</a></li>
-            <li><a class="site-nav__link" href="#impact" data-nav-link>Impact</a></li>
-            <li><a class="site-nav__link" href="#learn" data-nav-link>Learn</a></li>
-          </ul>
-          <a class="button button--primary button--small site-nav__cta" href="#take-action" data-nav-link>
-            Take Action
-          </a>
+          <div class="site-nav__panel">
+            <ul class="site-nav__list" role="list">
+              <li>
+                <a class="site-nav__link" href="#mission" data-nav-link>
+                  <span class="site-nav__index" aria-hidden="true">01</span>Mission
+                </a>
+              </li>
+              <li>
+                <a class="site-nav__link" href="#issues" data-nav-link>
+                  <span class="site-nav__index" aria-hidden="true">02</span>Issues
+                </a>
+              </li>
+              <li>
+                <a class="site-nav__link" href="#impact" data-nav-link>
+                  <span class="site-nav__index" aria-hidden="true">03</span>Impact
+                </a>
+              </li>
+              <li>
+                <a class="site-nav__link" href="#learn" data-nav-link>
+                  <span class="site-nav__index" aria-hidden="true">05</span>Learn
+                </a>
+              </li>
+            </ul>
+            <a class="button button--primary button--small site-nav__cta" href="#take-action" data-nav-link>
+              Take Action
+            </a>
+          </div>
         </nav>
       </div>
     </header>
 
     <main id="main-content" data-page-content>
       <!-- ================================================================
-           01. HERO (terang)
+           HERO — "sampul" jurnal: judul besar, foto lebar, daftar isi
            ================================================================ -->
-      <section class="hero section--light" id="home" aria-labelledby="hero-title">
-        <div class="hero__content">
-          <span class="eyebrow">Environmental Education Platform</span>
+      <section class="hero section--paper" id="home" aria-labelledby="hero-title">
+        <div class="hero__grid container grid">
+          <p class="hero__kicker">Environmental Education Platform</p>
+
           <h1 class="hero__title" id="hero-title">
-            The Future of Our <span class="text-accent">Planet</span> Starts With Us.
+            The future of our planet starts with us.
           </h1>
-          <p class="hero__lead">
-            EARTHORA helps you understand the environmental challenges we face — and the
-            simple, everyday actions that make a real difference.
-          </p>
-          <div class="hero__actions">
-            <a class="button button--primary" href="#issues">
-              Explore the Issues
-              <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <a class="button button--link" href="#take-action">Take Action</a>
+
+          <div class="hero__intro">
+            <p class="hero__lead">
+              EARTHORA helps you understand the environmental challenges we face — and the
+              simple, everyday actions that make a real difference.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#issues">
+                Explore the Issues
+                <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="button button--secondary" href="#take-action">Take Action</a>
+            </div>
+            <p class="hero__note">
+              Every figure on this site links to its original source — including the WMO,
+              FAO, WWF, WHO and OECD.
+            </p>
           </div>
-          <p class="hero__note">
-            Every figure on this site links to its original source — including the WMO,
-            FAO, WWF, WHO and OECD.
-          </p>
+
+          <figure class="hero__figure figure">
+            <img
+              class="figure__image hero__image"
+              src="assets/images/hero-forest.webp"
+              alt="Aerial view of a dense evergreen forest stretching into the distance"
+              width="1000"
+              height="1250"
+              fetchpriority="high"
+            />
+            <figcaption class="figure__caption">
+              <span class="figure__index">Fig. 01</span>
+              Evergreen canopy seen from above. Forests store carbon and shelter most of the
+              world’s land-based species.
+            </figcaption>
+          </figure>
         </div>
 
-        <figure class="hero__media">
-          <img
-            class="hero__image"
-            src="assets/images/hero-forest.webp"
-            alt="Aerial view of a dense evergreen forest stretching into the distance"
-            width="1000"
-            height="1250"
-            fetchpriority="high"
-          />
-        </figure>
+        <!-- Daftar isi: navigasi fungsional ke setiap bab, sekaligus
+             memperkenalkan nomor bab 01–06 yang dipakai di seluruh halaman. -->
+        <nav class="hero-contents container" aria-label="Page contents">
+          <p class="hero-contents__label">In this journal</p>
+          <ol class="hero-contents__list" role="list">
+            <li>
+              <a class="hero-contents__link" href="#mission">
+                <span class="hero-contents__index">01</span>
+                <span class="hero-contents__title">Our Mission</span>
+                <span class="hero-contents__text">Why understanding comes first</span>
+              </a>
+            </li>
+            <li>
+              <a class="hero-contents__link" href="#issues">
+                <span class="hero-contents__index">02</span>
+                <span class="hero-contents__title">Environmental Issues</span>
+                <span class="hero-contents__text">Five connected challenges</span>
+              </a>
+            </li>
+            <li>
+              <a class="hero-contents__link" href="#impact">
+                <span class="hero-contents__index">03</span>
+                <span class="hero-contents__title">Environmental Impact</span>
+                <span class="hero-contents__text">The evidence, with sources</span>
+              </a>
+            </li>
+            <li>
+              <a class="hero-contents__link" href="#take-action">
+                <span class="hero-contents__index">04</span>
+                <span class="hero-contents__title">Take Action</span>
+                <span class="hero-contents__text">Everyday habits that add up</span>
+              </a>
+            </li>
+            <li>
+              <a class="hero-contents__link" href="#learn">
+                <span class="hero-contents__index">05</span>
+                <span class="hero-contents__title">Learn &amp; Discover</span>
+                <span class="hero-contents__text">Sourced stories and guides</span>
+              </a>
+            </li>
+            <li>
+              <a class="hero-contents__link" href="#join">
+                <span class="hero-contents__index">06</span>
+                <span class="hero-contents__title">Join the Movement</span>
+                <span class="hero-contents__text">Where to go from here</span>
+              </a>
+            </li>
+          </ol>
+        </nav>
       </section>
 
       <!-- ================================================================
-           02. OUR MISSION (terang)
+           01. OUR MISSION — foto potret kiri, esai kanan, tiga pilar
            ================================================================ -->
-      <section class="mission section section--light" id="mission" aria-labelledby="mission-title">
-        <div class="mission__grid container">
-          <figure class="mission__media" data-reveal>
-            <img
-              class="mission__image"
-              src="assets/images/mission-seedling.webp"
-              alt="Cupped hands holding dark soil with a young fern seedling"
-              width="1000"
-              height="1250"
-              loading="lazy"
-            />
-          </figure>
+      <section class="mission section section--paper" id="mission" aria-labelledby="mission-title">
+        <div class="container">
+          <p class="section-label"><span class="section-label__index">01</span> Our Mission</p>
 
-          <div class="mission__content" data-reveal>
-            <span class="eyebrow">Our Mission</span>
-            <h2 class="mission__title" id="mission-title">
-              Small choices, shared by many, <span class="text-accent">change the world.</span>
-            </h2>
-            <p class="mission__intro">
-              We believe that understanding comes before action. EARTHORA turns complex
-              environmental science into clear stories, honest data and practical steps anyone
-              can take.
-            </p>
+          <div class="mission__grid grid">
+            <figure class="mission__figure figure" data-reveal>
+              <img
+                class="figure__image mission__image"
+                src="assets/images/mission-seedling.webp"
+                alt="Cupped hands holding dark soil with a young fern seedling"
+                width="1000"
+                height="1250"
+                loading="lazy"
+              />
+              <figcaption class="figure__caption">
+                <span class="figure__index">Fig. 02</span>
+                A young fern in a handful of forest soil.
+              </figcaption>
+            </figure>
 
-            <ol class="pillar-list" role="list">
+            <div class="mission__essay" data-reveal>
+              <h2 class="mission__title" id="mission-title">
+                Small choices, shared by many, change the world.
+              </h2>
+              <p class="mission__intro">
+                We believe that understanding comes before action. EARTHORA turns complex
+                environmental science into clear stories, honest data and practical steps anyone
+                can take.
+              </p>
+
+              <!-- Standar editorial EARTHORA: mengisi kolom esai dengan
+                   informasi yang benar-benar dipegang project ini
+                   (lihat AGENTS.md bagian 5 tentang statistik). -->
+              <aside class="method-note" aria-labelledby="method-note-title">
+                <h3 class="method-note__title" id="method-note-title">How we work</h3>
+                <ol class="method-note__list" role="list">
+                  <li>Every figure names its source, the year of the data and a link to the original report.</li>
+                  <li>Numbers are quoted exactly as published — never rounded up for effect.</li>
+                  <li>Where the science is often misread, we explain it rather than simplify it away.</li>
+                </ol>
+              </aside>
+            </div>
+
+            <ol class="pillar-list" role="list" data-reveal>
               <li class="pillar">
                 <span class="pillar__number" aria-hidden="true">01</span>
-                <div>
-                  <h3 class="pillar__title">Protect Nature</h3>
-                  <p class="pillar__text">
-                    Explain why forests, oceans and wildlife matter — and what keeps them healthy.
-                  </p>
-                </div>
+                <h3 class="pillar__title">Protect Nature</h3>
+                <p class="pillar__text">
+                  Explain why forests, oceans and wildlife matter — and what keeps them healthy.
+                </p>
               </li>
               <li class="pillar">
                 <span class="pillar__number" aria-hidden="true">02</span>
-                <div>
-                  <h3 class="pillar__title">Reduce Pollution</h3>
-                  <p class="pillar__text">
-                    Show where pollution in our air, water and land comes from, and how to cut it at the source.
-                  </p>
-                </div>
+                <h3 class="pillar__title">Reduce Pollution</h3>
+                <p class="pillar__text">
+                  Show where pollution in our air, water and land comes from, and how to cut it at the source.
+                </p>
               </li>
               <li class="pillar">
                 <span class="pillar__number" aria-hidden="true">03</span>
-                <div>
-                  <h3 class="pillar__title">Build Sustainable Communities</h3>
-                  <p class="pillar__text">
-                    Encourage habits that people can share with family, friends and neighbours.
-                  </p>
-                </div>
+                <h3 class="pillar__title">Build Sustainable Communities</h3>
+                <p class="pillar__text">
+                  Encourage habits that people can share with family, friends and neighbours.
+                </p>
               </li>
             </ol>
           </div>
@@ -172,17 +276,16 @@
       </section>
 
       <!-- ================================================================
-           03. ENVIRONMENTAL ISSUES (terang, latar sage) — tabs
+           02. ENVIRONMENTAL ISSUES (latar sage) — tabs
            Tanpa JavaScript, kelima panel tampil berurutan.
            issue-tabs.js mengubahnya menjadi tabs interaktif.
            ================================================================ -->
-      <section class="issues section section--light section--sage" id="issues" aria-labelledby="issues-title">
+      <section class="issues section section--sage" id="issues" aria-labelledby="issues-title">
         <div class="container">
-          <header class="section-header section-header--split" data-reveal>
-            <div>
-              <span class="eyebrow">Environmental Issues</span>
-              <h2 id="issues-title">Five challenges shaping our planet’s future.</h2>
-            </div>
+          <p class="section-label"><span class="section-label__index">02</span> Environmental Issues</p>
+
+          <header class="section-header grid" data-reveal>
+            <h2 class="section-header__title" id="issues-title">Five challenges shaping our planet’s future.</h2>
             <p class="section-header__lead">
               Each issue is connected to the others. Understanding how they work is the first
               step toward solving them.
@@ -192,39 +295,46 @@
           <div class="issue-tabs" data-issue-tabs data-reveal>
             <div class="issue-tabs__list" role="tablist" aria-label="Environmental issues">
               <button class="issue-tab" type="button" role="tab" id="issue-tab-climate" aria-controls="issue-panel-climate" data-issue-tab>
-                <span class="issue-tab__number" aria-hidden="true">01</span> Climate Change
+                <span class="issue-tab__number" aria-hidden="true">01</span>
+                <span class="issue-tab__label">Climate Change</span>
               </button>
               <button class="issue-tab" type="button" role="tab" id="issue-tab-forests" aria-controls="issue-panel-forests" data-issue-tab>
-                <span class="issue-tab__number" aria-hidden="true">02</span> Deforestation
+                <span class="issue-tab__number" aria-hidden="true">02</span>
+                <span class="issue-tab__label">Deforestation</span>
               </button>
               <button class="issue-tab" type="button" role="tab" id="issue-tab-oceans" aria-controls="issue-panel-oceans" data-issue-tab>
-                <span class="issue-tab__number" aria-hidden="true">03</span> Ocean Pollution
+                <span class="issue-tab__number" aria-hidden="true">03</span>
+                <span class="issue-tab__label">Ocean Pollution</span>
               </button>
               <button class="issue-tab" type="button" role="tab" id="issue-tab-biodiversity" aria-controls="issue-panel-biodiversity" data-issue-tab>
-                <span class="issue-tab__number" aria-hidden="true">04</span> Biodiversity Loss
+                <span class="issue-tab__number" aria-hidden="true">04</span>
+                <span class="issue-tab__label">Biodiversity Loss</span>
               </button>
               <button class="issue-tab" type="button" role="tab" id="issue-tab-air" aria-controls="issue-panel-air" data-issue-tab>
-                <span class="issue-tab__number" aria-hidden="true">05</span> Air Pollution
+                <span class="issue-tab__number" aria-hidden="true">05</span>
+                <span class="issue-tab__label">Air Pollution</span>
               </button>
             </div>
 
             <div class="issue-tabs__panels">
               <!-- Panel 1: Climate Change -->
               <article class="issue-panel" role="tabpanel" id="issue-panel-climate" aria-labelledby="issue-tab-climate" data-issue-panel>
-                <figure class="issue-panel__media">
-                  <img class="issue-panel__image" src="assets/images/issue-climate.webp" alt="A glacier’s ice wall meeting grey water" width="750" height="1000" loading="lazy" />
+                <figure class="issue-panel__figure figure">
+                  <img class="figure__image issue-panel__image" src="assets/images/issue-climate.webp" alt="A glacier’s ice wall meeting grey water" width="750" height="1000" loading="lazy" />
                 </figure>
-                <div class="issue-panel__text">
+                <div class="issue-panel__body">
                   <h3 class="issue-panel__title">Climate Change</h3>
-                  <p>
-                    Climate change is the long-term shift in global temperatures and weather patterns.
-                    Since the industrial era began, burning coal, oil and gas has released greenhouse
-                    gases that trap extra heat in the atmosphere.
-                  </p>
-                  <p>
-                    A warmer climate brings more intense heatwaves, heavier rainfall in some places,
-                    longer droughts in others, melting ice and rising seas.
-                  </p>
+                  <div class="issue-panel__text">
+                    <p>
+                      Climate change is the long-term shift in global temperatures and weather patterns.
+                      Since the industrial era began, burning coal, oil and gas has released greenhouse
+                      gases that trap extra heat in the atmosphere.
+                    </p>
+                    <p>
+                      A warmer climate brings more intense heatwaves, heavier rainfall in some places,
+                      longer droughts in others, melting ice and rising seas.
+                    </p>
+                  </div>
                   <h4 class="issue-panel__subheading">Why it matters</h4>
                   <ul class="issue-panel__points" role="list">
                     <li>Extreme weather threatens homes, harvests and health.</li>
@@ -240,20 +350,22 @@
 
               <!-- Panel 2: Deforestation -->
               <article class="issue-panel" role="tabpanel" id="issue-panel-forests" aria-labelledby="issue-tab-forests" data-issue-panel>
-                <figure class="issue-panel__media">
-                  <img class="issue-panel__image" src="assets/images/issue-deforestation.webp" alt="A cleared forest area covered in stumps and broken branches" width="750" height="1000" loading="lazy" />
+                <figure class="issue-panel__figure figure">
+                  <img class="figure__image issue-panel__image" src="assets/images/issue-deforestation.webp" alt="A cleared forest area covered in stumps and broken branches" width="750" height="1000" loading="lazy" />
                 </figure>
-                <div class="issue-panel__text">
+                <div class="issue-panel__body">
                   <h3 class="issue-panel__title">Deforestation</h3>
-                  <p>
-                    Deforestation is the permanent removal of forests to make way for farms, pasture,
-                    mining or cities. Forests store carbon, regulate rainfall and are home to most of
-                    the world’s land-based species.
-                  </p>
-                  <p>
-                    When a forest is cleared, much of the carbon it stored is released, and the
-                    habitat it provided is lost for generations.
-                  </p>
+                  <div class="issue-panel__text">
+                    <p>
+                      Deforestation is the permanent removal of forests to make way for farms, pasture,
+                      mining or cities. Forests store carbon, regulate rainfall and are home to most of
+                      the world’s land-based species.
+                    </p>
+                    <p>
+                      When a forest is cleared, much of the carbon it stored is released, and the
+                      habitat it provided is lost for generations.
+                    </p>
+                  </div>
                   <h4 class="issue-panel__subheading">Why it matters</h4>
                   <ul class="issue-panel__points" role="list">
                     <li>Cleared forests release stored carbon into the atmosphere.</li>
@@ -269,20 +381,22 @@
 
               <!-- Panel 3: Ocean Pollution -->
               <article class="issue-panel" role="tabpanel" id="issue-panel-oceans" aria-labelledby="issue-tab-oceans" data-issue-panel>
-                <figure class="issue-panel__media">
-                  <img class="issue-panel__image" src="assets/images/issue-ocean.webp" alt="Plastic waste and seaweed scattered across a tropical beach" width="750" height="1000" loading="lazy" />
+                <figure class="issue-panel__figure figure">
+                  <img class="figure__image issue-panel__image" src="assets/images/issue-ocean.webp" alt="Plastic waste and seaweed scattered across a tropical beach" width="750" height="1000" loading="lazy" />
                 </figure>
-                <div class="issue-panel__text">
+                <div class="issue-panel__body">
                   <h3 class="issue-panel__title">Ocean Pollution</h3>
-                  <p>
-                    Plastic, chemicals, sewage and fertiliser runoff end up in the ocean — often carried
-                    by rivers from far inland. Over time, plastic breaks into tiny microplastics that
-                    are almost impossible to remove.
-                  </p>
-                  <p>
-                    The ocean produces much of the oxygen we breathe and feeds billions of people,
-                    so what we put into it eventually comes back to us.
-                  </p>
+                  <div class="issue-panel__text">
+                    <p>
+                      Plastic, chemicals, sewage and fertiliser runoff end up in the ocean — often carried
+                      by rivers from far inland. Over time, plastic breaks into tiny microplastics that
+                      are almost impossible to remove.
+                    </p>
+                    <p>
+                      The ocean produces much of the oxygen we breathe and feeds billions of people,
+                      so what we put into it eventually comes back to us.
+                    </p>
+                  </div>
                   <h4 class="issue-panel__subheading">Why it matters</h4>
                   <ul class="issue-panel__points" role="list">
                     <li>Marine animals become entangled in, or swallow, plastic debris.</li>
@@ -298,20 +412,22 @@
 
               <!-- Panel 4: Biodiversity Loss -->
               <article class="issue-panel" role="tabpanel" id="issue-panel-biodiversity" aria-labelledby="issue-tab-biodiversity" data-issue-panel>
-                <figure class="issue-panel__media">
-                  <img class="issue-panel__image" src="assets/images/issue-biodiversity.webp" alt="A bee flying toward small pink flowers" width="750" height="1000" loading="lazy" />
+                <figure class="issue-panel__figure figure">
+                  <img class="figure__image issue-panel__image" src="assets/images/issue-biodiversity.webp" alt="A bee flying toward small pink flowers" width="750" height="1000" loading="lazy" />
                 </figure>
-                <div class="issue-panel__text">
+                <div class="issue-panel__body">
                   <h3 class="issue-panel__title">Biodiversity Loss</h3>
-                  <p>
-                    Biodiversity is the variety of life on Earth — from genes and species to entire
-                    ecosystems. It is declining because of habitat loss, overexploitation, climate
-                    change, pollution and invasive species.
-                  </p>
-                  <p>
-                    Every species plays a role. When one disappears, the effects ripple through the
-                    whole ecosystem.
-                  </p>
+                  <div class="issue-panel__text">
+                    <p>
+                      Biodiversity is the variety of life on Earth — from genes and species to entire
+                      ecosystems. It is declining because of habitat loss, overexploitation, climate
+                      change, pollution and invasive species.
+                    </p>
+                    <p>
+                      Every species plays a role. When one disappears, the effects ripple through the
+                      whole ecosystem.
+                    </p>
+                  </div>
                   <h4 class="issue-panel__subheading">Why it matters</h4>
                   <ul class="issue-panel__points" role="list">
                     <li>Pollinators such as bees support many of the crops we eat.</li>
@@ -327,20 +443,22 @@
 
               <!-- Panel 5: Air Pollution -->
               <article class="issue-panel" role="tabpanel" id="issue-panel-air" aria-labelledby="issue-tab-air" data-issue-panel>
-                <figure class="issue-panel__media">
-                  <img class="issue-panel__image" src="assets/images/issue-air.webp" alt="Thick smoke rising from industrial chimneys into the sky" width="750" height="1000" loading="lazy" />
+                <figure class="issue-panel__figure figure">
+                  <img class="figure__image issue-panel__image" src="assets/images/issue-air.webp" alt="Thick smoke rising from industrial chimneys into the sky" width="750" height="1000" loading="lazy" />
                 </figure>
-                <div class="issue-panel__text">
+                <div class="issue-panel__body">
                   <h3 class="issue-panel__title">Air Pollution</h3>
-                  <p>
-                    Air pollution comes from vehicles, industry, power generation, waste burning and
-                    cooking or heating with polluting fuels. The finest particles can travel deep into
-                    the lungs and even enter the bloodstream.
-                  </p>
-                  <p>
-                    It affects almost everyone, but children, older adults and people with health
-                    conditions are the most vulnerable.
-                  </p>
+                  <div class="issue-panel__text">
+                    <p>
+                      Air pollution comes from vehicles, industry, power generation, waste burning and
+                      cooking or heating with polluting fuels. The finest particles can travel deep into
+                      the lungs and even enter the bloodstream.
+                    </p>
+                    <p>
+                      It affects almost everyone, but children, older adults and people with health
+                      conditions are the most vulnerable.
+                    </p>
+                  </div>
                   <h4 class="issue-panel__subheading">Why it matters</h4>
                   <ul class="issue-panel__points" role="list">
                     <li>It is linked to heart disease, stroke, lung cancer and asthma.</li>
@@ -359,104 +477,147 @@
       </section>
 
       <!-- ================================================================
-           04. ENVIRONMENTAL IMPACT (gelap) — statistik bersumber
+           03. ENVIRONMENTAL IMPACT (deep green) — statistik bersumber
            Setiap angka WAJIB punya sumber, tahun data, dan tautan.
            ================================================================ -->
-      <section class="impact section section--dark" id="impact" aria-labelledby="impact-title">
-        <div class="impact__intro">
+      <section class="impact section section--forest" id="impact" aria-labelledby="impact-title">
+        <div class="container">
+          <p class="section-label"><span class="section-label__index">03</span> Environmental Impact</p>
+
+          <header class="section-header grid" data-reveal>
+            <h2 class="section-header__title" id="impact-title">The numbers behind the story.</h2>
+            <p class="section-header__lead">
+              Data turns concern into understanding. These figures come from the world’s leading
+              scientific and international organisations.
+            </p>
+          </header>
+        </div>
+
+        <!-- Satu-satunya foto full-bleed di halaman: jeda visual antara
+             pengantar dan data. Dekoratif, jadi alt="". -->
+        <div class="impact__band">
           <img
-            class="impact__backdrop"
+            class="impact__band-image"
             src="assets/images/impact-fern.webp"
             alt=""
             width="2000"
             height="1100"
             loading="lazy"
           />
-          <div class="impact__intro-content container">
-            <span class="eyebrow">Environmental Impact</span>
-            <h2 class="impact__title" id="impact-title">The numbers behind the story.</h2>
-            <p class="impact__lead">
-              Data turns concern into understanding. These figures come from the world’s leading
-              scientific and international organisations.
-            </p>
-          </div>
         </div>
 
         <div class="container">
+          <!-- Urutan statistik sama dengan urutan tab di section Issues. -->
           <ul class="stat-list" role="list">
-            <li class="stat" data-reveal>
+            <li class="stat stat--feature" data-reveal>
+              <p class="stat__topic">Climate Change</p>
               <p class="stat__value">1.55<span class="stat__unit">°C</span></p>
-              <div>
-                <p class="stat__description">
-                  Global average temperature in 2024 above the 1850–1900 baseline — the warmest
-                  year in the 175-year observational record.
+              <p class="stat__description">
+                Global average temperature in 2024 above the 1850–1900 baseline — the warmest
+                year in the 175-year observational record.
+              </p>
+              <p class="stat__source">
+                Source:
+                <a href="https://wmo.int/news/media-centre/wmo-confirms-2024-warmest-year-record-about-155degc-above-pre-industrial-level">World Meteorological Organization (WMO)</a>,
+                published 2025 · Data year: 2024
+              </p>
+
+              <!-- Skala pemanasan: menempatkan angka satu tahun (2024) di samping
+                   pemanasan jangka panjang dan batas Perjanjian Paris, agar
+                   1.55°C tidak dibaca sebagai "target 1.5°C sudah gagal".
+                   Visual skala bersifat aria-hidden; datanya dibacakan lewat
+                   daftar keterangan (legend) yang berupa teks biasa. -->
+              <figure class="warming-scale">
+                <figcaption class="warming-scale__title">One hot year is not the long-term trend</figcaption>
+                <div class="warming-scale__chart" aria-hidden="true">
+                  <div class="warming-scale__track">
+                    <span class="warming-scale__range"></span>
+                    <span class="warming-scale__limit warming-scale__limit--goal"></span>
+                    <span class="warming-scale__limit warming-scale__limit--max"></span>
+                    <span class="warming-scale__marker"></span>
+                  </div>
+                  <div class="warming-scale__axis">
+                    <span class="warming-scale__tick warming-scale__tick--start">1.0°C</span>
+                    <span class="warming-scale__tick warming-scale__tick--goal">1.5°C</span>
+                    <span class="warming-scale__tick warming-scale__tick--max">2.0°C</span>
+                  </div>
+                </div>
+                <ul class="warming-scale__legend" role="list">
+                  <li class="warming-scale__item warming-scale__item--year">
+                    <span class="warming-scale__label">2024, a single year</span>
+                    <span class="warming-scale__value">1.55°C</span>
+                  </li>
+                  <li class="warming-scale__item warming-scale__item--trend">
+                    <span class="warming-scale__label">Long-term warming, WMO estimate</span>
+                    <span class="warming-scale__value">1.34–1.41°C</span>
+                  </li>
+                  <li class="warming-scale__item warming-scale__item--limit">
+                    <span class="warming-scale__label">Paris Agreement: pursue 1.5°C, stay well below 2°C</span>
+                    <span class="warming-scale__value">1.5 / 2.0°C</span>
+                  </li>
+                </ul>
+                <p class="warming-scale__note">
+                  The Paris goals refer to warming averaged over decades, not a single year.
+                  Sources: <a href="https://wmo.int/news/media-centre/wmo-confirms-2024-warmest-year-record-about-155degc-above-pre-industrial-level">WMO</a> (2025) ·
+                  <a href="https://unfccc.int/process-and-meetings/the-paris-agreement">UNFCCC, The Paris Agreement</a> (2015)
                 </p>
-                <p class="stat__source">
-                  Source:
-                  <a href="https://wmo.int/news/media-centre/wmo-confirms-2024-warmest-year-record-about-155degc-above-pre-industrial-level">World Meteorological Organization (WMO)</a>,
-                  published 2025 · Data year: 2024
-                </p>
-              </div>
+              </figure>
             </li>
 
             <li class="stat" data-reveal>
+              <p class="stat__topic">Deforestation</p>
               <p class="stat__value">10.9<span class="stat__unit">M ha / yr</span></p>
-              <div>
-                <p class="stat__description">
-                  Forest lost to deforestation each year on average between 2015 and 2025 — down
-                  from 17.6 million hectares a year in 1990–2000, but still far too high.
-                </p>
-                <p class="stat__source">
-                  Source:
-                  <a href="https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en">FAO, Global Forest Resources Assessment 2025</a>
-                  · Data period: 2015–2025
-                </p>
-              </div>
+              <p class="stat__description">
+                Forest lost to deforestation each year on average between 2015 and 2025 — down
+                from 17.6 million hectares a year in 1990–2000, but still far too high.
+              </p>
+              <p class="stat__source">
+                Source:
+                <a href="https://www.fao.org/newsroom/detail/global-deforestation-slows--but-forests-remain-under-pressure--fao-report-shows/en">FAO, Global Forest Resources Assessment 2025</a>
+                · Data period: 2015–2025
+              </p>
             </li>
 
             <li class="stat" data-reveal>
+              <p class="stat__topic">Ocean Pollution</p>
               <p class="stat__value">1.7<span class="stat__unit">million tonnes</span></p>
-              <div>
-                <p class="stat__description">
-                  Plastic waste that reached the ocean in 2019, out of an estimated 6.1 million
-                  tonnes that leaked into rivers, lakes and seas.
-                </p>
-                <p class="stat__source">
-                  Source:
-                  <a href="https://www.oecd.org/en/about/news/press-releases/2022/02/plastic-pollution-is-growing-relentlessly-as-waste-management-and-recycling-fall-short.html">OECD, Global Plastics Outlook</a>,
-                  published 2022 · Data year: 2019
-                </p>
-              </div>
+              <p class="stat__description">
+                Plastic waste that reached the ocean in 2019, out of an estimated 6.1 million
+                tonnes that leaked into rivers, lakes and seas.
+              </p>
+              <p class="stat__source">
+                Source:
+                <a href="https://www.oecd.org/en/about/news/press-releases/2022/02/plastic-pollution-is-growing-relentlessly-as-waste-management-and-recycling-fall-short.html">OECD, Global Plastics Outlook</a>,
+                published 2022 · Data year: 2019
+              </p>
             </li>
 
             <li class="stat" data-reveal>
+              <p class="stat__topic">Biodiversity Loss</p>
               <p class="stat__value">73<span class="stat__unit">%</span></p>
-              <div>
-                <p class="stat__description">
-                  Average decline in monitored wildlife populations between 1970 and 2020, across
-                  5,495 species of mammals, birds, fish, reptiles and amphibians.
-                </p>
-                <p class="stat__source">
-                  Source:
-                  <a href="https://www.worldwildlife.org/publications/2024-living-planet-report">WWF, Living Planet Report 2024</a>
-                  · Data period: 1970–2020
-                </p>
-              </div>
+              <p class="stat__description">
+                Average decline in monitored wildlife populations between 1970 and 2020, across
+                5,495 species of mammals, birds, fish, reptiles and amphibians.
+              </p>
+              <p class="stat__source">
+                Source:
+                <a href="https://www.worldwildlife.org/publications/2024-living-planet-report">WWF, Living Planet Report 2024</a>
+                · Data period: 1970–2020
+              </p>
             </li>
 
             <li class="stat" data-reveal>
+              <p class="stat__topic">Air Pollution</p>
               <p class="stat__value">99<span class="stat__unit">%</span></p>
-              <div>
-                <p class="stat__description">
-                  Share of the world’s population living in places where WHO air quality guideline
-                  levels were not met.
-                </p>
-                <p class="stat__source">
-                  Source:
-                  <a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health">World Health Organization (WHO) fact sheet</a>,
-                  updated 2024 · Data year: 2019
-                </p>
-              </div>
+              <p class="stat__description">
+                Share of the world’s population living in places where WHO air quality guideline
+                levels were not met.
+              </p>
+              <p class="stat__source">
+                Source:
+                <a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health">World Health Organization (WHO) fact sheet</a>,
+                updated 2024 · Data year: 2019
+              </p>
             </li>
           </ul>
 
@@ -468,137 +629,141 @@
       </section>
 
       <!-- ================================================================
-           05. TAKE ACTION (gelap) — accordion native <details>
+           04. TAKE ACTION — pengantar sticky kiri, accordion <details> kanan
            ================================================================ -->
-      <section class="take-action section section--dark" id="take-action" aria-labelledby="take-action-title">
+      <section class="take-action section section--paper" id="take-action" aria-labelledby="take-action-title">
         <div class="container">
-          <hr class="take-action__divider" />
+          <p class="section-label"><span class="section-label__index">04</span> Take Action</p>
 
-          <div class="take-action__grid">
-            <figure class="take-action__media" data-reveal>
-              <img
-                class="take-action__image"
-                src="assets/images/action-fern.webp"
-                alt=""
-                width="1000"
-                height="1400"
-                loading="lazy"
-              />
-            </figure>
-
-            <div class="take-action__content">
-              <span class="eyebrow">Take Action</span>
+          <div class="take-action__grid grid">
+            <div class="take-action__intro">
               <h2 class="take-action__title" id="take-action-title">
-                Five everyday actions that <span class="text-accent">add up.</span>
+                Five everyday actions that add up.
               </h2>
               <p class="take-action__lead">
                 You don’t need to change everything at once. Pick one action, make it a habit,
                 then add the next.
               </p>
+              <figure class="take-action__figure figure">
+                <img
+                  class="figure__image take-action__image"
+                  src="assets/images/action-fern.webp"
+                  alt="Fern fronds catching light in deep shade"
+                  width="1000"
+                  height="1400"
+                  loading="lazy"
+                />
+                <figcaption class="figure__caption">
+                  <span class="figure__index">Fig. 03</span>
+                  Fern fronds unfold one at a time — habits grow the same way.
+                </figcaption>
+              </figure>
+            </div>
 
-              <div class="action-list">
-                <details class="action-item">
-                  <summary class="action-item__summary">
-                    <span class="action-item__number" aria-hidden="true">01</span>
-                    <span>
-                      <span class="action-item__title">Reduce Plastic Usage</span>
-                      <span class="action-item__teaser">Refuse what you don’t need, and reuse what you already have.</span>
-                    </span>
-                    <span class="action-item__indicator" aria-hidden="true"></span>
-                  </summary>
-                  <ul class="action-item__tips" role="list">
-                    <li>Carry a reusable bag, water bottle and coffee cup.</li>
-                    <li>Say no to plastic straws and cutlery when ordering takeaway.</li>
-                    <li>Choose products with less packaging, or packaging you can recycle.</li>
-                    <li>Buy loose fruit and vegetables instead of pre-packed ones.</li>
-                  </ul>
-                </details>
+            <div class="action-list">
+              <details class="action-item">
+                <summary class="action-item__summary">
+                  <span class="action-item__number" aria-hidden="true">01</span>
+                  <span class="action-item__heading">
+                    <span class="action-item__title">Reduce Plastic Usage</span>
+                    <span class="action-item__teaser">Refuse what you don’t need, and reuse what you already have.</span>
+                  </span>
+                  <span class="action-item__indicator" aria-hidden="true"></span>
+                </summary>
+                <ul class="action-item__tips" role="list">
+                  <li>Carry a reusable bag, water bottle and coffee cup.</li>
+                  <li>Say no to plastic straws and cutlery when ordering takeaway.</li>
+                  <li>Choose products with less packaging, or packaging you can recycle.</li>
+                  <li>Buy loose fruit and vegetables instead of pre-packed ones.</li>
+                </ul>
+              </details>
 
-                <details class="action-item">
-                  <summary class="action-item__summary">
-                    <span class="action-item__number" aria-hidden="true">02</span>
-                    <span>
-                      <span class="action-item__title">Save Electricity</span>
-                      <span class="action-item__teaser">Less wasted energy means fewer emissions — and lower bills.</span>
-                    </span>
-                    <span class="action-item__indicator" aria-hidden="true"></span>
-                  </summary>
-                  <ul class="action-item__tips" role="list">
-                    <li>Switch off lights and unplug chargers when you’re not using them.</li>
-                    <li>Choose LED bulbs and energy-efficient appliances.</li>
-                    <li>Use natural light and fresh air whenever you can.</li>
-                    <li>Wash clothes in cold water and let them air-dry.</li>
-                  </ul>
-                </details>
+              <details class="action-item">
+                <summary class="action-item__summary">
+                  <span class="action-item__number" aria-hidden="true">02</span>
+                  <span class="action-item__heading">
+                    <span class="action-item__title">Save Electricity</span>
+                    <span class="action-item__teaser">Less wasted energy means fewer emissions — and lower bills.</span>
+                  </span>
+                  <span class="action-item__indicator" aria-hidden="true"></span>
+                </summary>
+                <ul class="action-item__tips" role="list">
+                  <li>Switch off lights and unplug chargers when you’re not using them.</li>
+                  <li>Choose LED bulbs and energy-efficient appliances.</li>
+                  <li>Use natural light and fresh air whenever you can.</li>
+                  <li>Wash clothes in cold water and let them air-dry.</li>
+                </ul>
+              </details>
 
-                <details class="action-item">
-                  <summary class="action-item__summary">
-                    <span class="action-item__number" aria-hidden="true">03</span>
-                    <span>
-                      <span class="action-item__title">Plant More Trees</span>
-                      <span class="action-item__teaser">Plant the right tree in the right place — and help it grow.</span>
-                    </span>
-                    <span class="action-item__indicator" aria-hidden="true"></span>
-                  </summary>
-                  <ul class="action-item__tips" role="list">
-                    <li>Choose native species that suit the local soil and climate.</li>
-                    <li>Join a community planting day organised by a local group.</li>
-                    <li>Water and protect young trees during their first years.</li>
-                    <li>Protect the trees that already exist — mature trees store far more carbon than saplings.</li>
-                  </ul>
-                </details>
+              <details class="action-item">
+                <summary class="action-item__summary">
+                  <span class="action-item__number" aria-hidden="true">03</span>
+                  <span class="action-item__heading">
+                    <span class="action-item__title">Plant More Trees</span>
+                    <span class="action-item__teaser">Plant the right tree in the right place — and help it grow.</span>
+                  </span>
+                  <span class="action-item__indicator" aria-hidden="true"></span>
+                </summary>
+                <ul class="action-item__tips" role="list">
+                  <li>Choose native species that suit the local soil and climate.</li>
+                  <li>Join a community planting day organised by a local group.</li>
+                  <li>Water and protect young trees during their first years.</li>
+                  <li>Protect the trees that already exist — mature trees store far more carbon than saplings.</li>
+                </ul>
+              </details>
 
-                <details class="action-item">
-                  <summary class="action-item__summary">
-                    <span class="action-item__number" aria-hidden="true">04</span>
-                    <span>
-                      <span class="action-item__title">Use Reusable Products</span>
-                      <span class="action-item__teaser">Choose things that last over things you throw away.</span>
-                    </span>
-                    <span class="action-item__indicator" aria-hidden="true"></span>
-                  </summary>
-                  <ul class="action-item__tips" role="list">
-                    <li>Use cloth towels and napkins instead of disposable paper.</li>
-                    <li>Repair, borrow or buy second-hand before buying new.</li>
-                    <li>Store food in glass jars or reusable containers.</li>
-                    <li>Pick refillable products for cleaning and personal care.</li>
-                  </ul>
-                </details>
+              <details class="action-item">
+                <summary class="action-item__summary">
+                  <span class="action-item__number" aria-hidden="true">04</span>
+                  <span class="action-item__heading">
+                    <span class="action-item__title">Use Reusable Products</span>
+                    <span class="action-item__teaser">Choose things that last over things you throw away.</span>
+                  </span>
+                  <span class="action-item__indicator" aria-hidden="true"></span>
+                </summary>
+                <ul class="action-item__tips" role="list">
+                  <li>Use cloth towels and napkins instead of disposable paper.</li>
+                  <li>Repair, borrow or buy second-hand before buying new.</li>
+                  <li>Store food in glass jars or reusable containers.</li>
+                  <li>Pick refillable products for cleaning and personal care.</li>
+                </ul>
+              </details>
 
-                <details class="action-item">
-                  <summary class="action-item__summary">
-                    <span class="action-item__number" aria-hidden="true">05</span>
-                    <span>
-                      <span class="action-item__title">Reduce Food Waste</span>
-                      <span class="action-item__teaser">Plan, store and use food wisely.</span>
-                    </span>
-                    <span class="action-item__indicator" aria-hidden="true"></span>
-                  </summary>
-                  <ul class="action-item__tips" role="list">
-                    <li>Plan your meals and write a shopping list before you go.</li>
-                    <li>Store food properly and eat older items first.</li>
-                    <li>Know your labels: “best before” is about quality, “use by” is about safety.</li>
-                    <li>Compost the scraps you can’t eat.</li>
-                  </ul>
-                </details>
-              </div>
+              <details class="action-item">
+                <summary class="action-item__summary">
+                  <span class="action-item__number" aria-hidden="true">05</span>
+                  <span class="action-item__heading">
+                    <span class="action-item__title">Reduce Food Waste</span>
+                    <span class="action-item__teaser">Plan, store and use food wisely.</span>
+                  </span>
+                  <span class="action-item__indicator" aria-hidden="true"></span>
+                </summary>
+                <ul class="action-item__tips" role="list">
+                  <li>Plan your meals and write a shopping list before you go.</li>
+                  <li>Store food properly and eat older items first.</li>
+                  <li>Know your labels: “best before” is about quality, “use by” is about safety.</li>
+                  <li>Compost the scraps you can’t eat.</li>
+                </ul>
+              </details>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ================================================================
-           06. LEARN & DISCOVER (terang) — artikel, pencarian, filter, modal
+           05. LEARN & DISCOVER — artikel, pencarian, filter, modal
            Card artikel dirender oleh js/modules/articles.js
            dari data di js/data/articles.js.
            ================================================================ -->
-      <section class="learn section section--light" id="learn" aria-labelledby="learn-title">
+      <section class="learn section section--paper" id="learn" aria-labelledby="learn-title">
         <div class="container">
-          <header class="section-header section-header--split" data-reveal>
-            <div>
-              <span class="eyebrow">Learn &amp; Discover</span>
-              <h2 id="learn-title" tabindex="-1" data-learn-heading>Stories and guides for a healthier planet.</h2>
-            </div>
+          <p class="section-label"><span class="section-label__index">05</span> Learn &amp; Discover</p>
+
+          <!-- Tanpa data-reveal: judul ini adalah target scrollIntoView() dari
+               tombol "Read related articles". Transform animasi reveal akan
+               membuat posisi akhir scroll meleset 16px. -->
+          <header class="section-header grid">
+            <h2 class="section-header__title" id="learn-title" tabindex="-1" data-learn-heading>Stories and guides for a healthier planet.</h2>
             <p class="section-header__lead">
               Short, sourced reads on the issues that matter — and practical guides you can use today.
             </p>
@@ -637,6 +802,8 @@
           <!-- aria-live: screen reader membacakan perubahan jumlah hasil. -->
           <p class="learn__status" aria-live="polite" data-article-status></p>
 
+          <!-- Card pertama otomatis tampil lebih besar di desktop
+               (diatur CSS dengan :first-child, tanpa JavaScript tambahan). -->
           <div class="article-grid" data-article-list>
             <noscript>
               <p>Please enable JavaScript to browse, search and filter our articles.</p>
@@ -648,66 +815,91 @@
             <p class="learn__empty-text">
               No articles match your search. Try another keyword or category.
             </p>
-            <button class="button button--ghost" type="button" data-clear-filters>Clear filters</button>
+            <button class="button button--secondary" type="button" data-clear-filters>Clear filters</button>
           </div>
         </div>
       </section>
 
       <!-- ================================================================
-           07. JOIN THE MOVEMENT (gelap) — menyatu dengan footer
+           06. JOIN THE MOVEMENT (deep green) — menyatu dengan footer
            Tanpa formulir (tidak ada backend). Lihat docs/decisions.md D-07.
            ================================================================ -->
-      <section class="join section section--dark" id="join" aria-labelledby="join-title">
-        <div class="join__grid container">
-          <div class="join__content" data-reveal>
-            <span class="eyebrow">Join the Movement</span>
-            <h2 class="join__title" id="join-title">
-              A better Earth starts with <span class="text-accent">us.</span>
-            </h2>
-            <p class="join__lead">
-              Every movement begins with one person deciding to act. Start with one habit today,
-              share what you learn, and invite someone to join you.
-            </p>
-            <div class="join__actions">
-              <a class="button button--accent" href="#take-action">
-                Start With One Action
-                <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
-              <a class="button button--ghost" href="#learn">Keep Learning</a>
+      <section class="join section section--forest" id="join" aria-labelledby="join-title">
+        <div class="container">
+          <p class="section-label"><span class="section-label__index">06</span> Join the Movement</p>
+
+          <div class="join__grid grid">
+            <div class="join__content" data-reveal>
+              <h2 class="join__title" id="join-title">A better Earth starts with us.</h2>
+              <p class="join__lead">
+                Every movement begins with one person deciding to act. Start with one habit today,
+                share what you learn, and invite someone to join you.
+              </p>
+              <div class="join__actions">
+                <a class="button button--inverse" href="#take-action">
+                  Start With One Action
+                  <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <a class="button button--secondary" href="#learn">Keep Learning</a>
+              </div>
             </div>
 
-            <p class="join__orgs-title">Support organisations leading the way:</p>
-            <ul class="join__orgs" role="list">
-              <li><a href="https://www.unep.org/">UN Environment Programme</a></li>
-              <li><a href="https://www.worldwildlife.org/">WWF</a></li>
-              <li><a href="https://www.decadeonrestoration.org/">UN Decade on Restoration</a></li>
-            </ul>
-          </div>
+            <figure class="join__media" data-reveal>
+              <img
+                class="join__image"
+                src="assets/images/join-leaves.webp"
+                alt="Large tropical leaves unfolding against a dark background"
+                width="2000"
+                height="1200"
+                loading="lazy"
+              />
+            </figure>
 
-          <figure class="join__media" data-reveal>
-            <img
-              class="join__image"
-              src="assets/images/join-leaves.webp"
-              alt="Large tropical leaves unfolding against a dark background"
-              width="2000"
-              height="1200"
-              loading="lazy"
-            />
-          </figure>
+            <div class="join__orgs">
+              <h3 class="join__orgs-title">Support organisations leading the way</h3>
+              <ul class="org-list" role="list">
+                <li>
+                  <a class="org-list__link" href="https://www.unep.org/">
+                    UN Environment Programme
+                    <svg class="org-list__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="org-list__link" href="https://www.worldwildlife.org/">
+                    WWF
+                    <svg class="org-list__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="org-list__link" href="https://www.decadeonrestoration.org/">
+                    UN Decade on Restoration
+                    <svg class="org-list__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
     <!-- ================================================================
-         08. FOOTER (gelap)
+         FOOTER (deep green, satu tingkat lebih gelap dari Join)
          ================================================================ -->
-    <footer class="site-footer section--dark" data-page-content>
+    <footer class="site-footer section--forest section--forest-deep" data-page-content>
       <div class="container">
-        <div class="site-footer__grid">
+        <div class="site-footer__grid grid">
           <div class="site-footer__brand">
-            <a class="logo" href="#home">EARTHORA</a>
+            <a class="logo" href="#home">
+              <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="logo__mark-disc" cx="16" cy="16" r="15" />
+                <path class="logo__mark-wave" d="M6 19.5c3.3-2.8 6.7-2.8 10 0s6.7 2.8 10 0" />
+                <circle class="logo__mark-sun" cx="16" cy="11.5" r="3.25" />
+              </svg>
+              <span class="logo__text">EARTHORA</span>
+            </a>
             <p class="site-footer__tagline">A Better Earth Starts With Us.</p>
             <p class="site-footer__about">
               EARTHORA is an independent environmental education project. All statistics link to
@@ -715,7 +907,7 @@
             </p>
           </div>
 
-          <nav aria-label="Footer">
+          <nav class="site-footer__nav" aria-label="Footer">
             <h2 class="site-footer__heading">Explore</h2>
             <ul class="site-footer__links" role="list">
               <li><a href="#mission">Our Mission</a></li>
@@ -726,7 +918,7 @@
             </ul>
           </nav>
 
-          <div>
+          <div class="site-footer__sources">
             <h2 class="site-footer__heading">Data Sources</h2>
             <ul class="site-footer__links" role="list">
               <li><a href="https://wmo.int/">World Meteorological Organization</a></li>
@@ -741,6 +933,7 @@
         <div class="site-footer__bottom">
           <p>© <span data-current-year>2026</span> EARTHORA. Made for learning.</p>
           <p>Photography by <a href="https://unsplash.com/">Unsplash</a> contributors.</p>
+          <a class="site-footer__top" href="#home">Back to top ↑</a>
         </div>
       </div>
     </footer>

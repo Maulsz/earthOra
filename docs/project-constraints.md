@@ -32,9 +32,10 @@ pilih berkualitas.
 | Tanpa `localStorage`/`sessionStorage` | Menghindari "database palsu" di browser; fitur yang butuh penyimpanan menunggu backend |
 | Library eksternal hanya jika perlu    | Setiap dependensi menambah hal yang harus dipahami & dipelihara        |
 
-**Satu-satunya dependensi eksternal:** Google Fonts untuk memuat Fraunces dan
-Inter (D-02). Ini bukan library JavaScript; jika font gagal dimuat, website
-tetap berjalan dengan font cadangan.
+**Satu-satunya dependensi eksternal:** Google Fonts untuk memuat Bricolage
+Grotesque, Instrument Sans, dan IBM Plex Mono (D-02). Ini bukan library
+JavaScript; jika font gagal dimuat, website tetap berjalan dengan font
+cadangan (font sistem).
 
 ---
 
@@ -74,5 +75,7 @@ multi-bahasa, halaman terpisah per artikel.
 - Pekerjaan dilakukan per tahap roadmap; berhenti dan minta persetujuan di
   akhir setiap tahap.
 - Dokumentasi ditulis bersamaan dengan kode.
-- Gambar referensi di `references/design/` tidak boleh diubah atau diganti nama.
+- Acuan desain satu-satunya adalah `references/design/DESIGN-BRIEF.md`
+  (gambar referensi v1 sudah dihapus atas instruksi developer, D-16).
+- Desain mengikuti prinsip anti-AI-slop di `DESIGN-BRIEF.md` bagian 14.
 - Laporan harus jujur: sebutkan yang belum selesai atau belum diuji.

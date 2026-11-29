@@ -15,9 +15,10 @@ bertentangan dengan `AGENTS.md`.
 
 - **Bahasa:** seluruh respons, rencana, dan laporan kepada developer ditulis
   dalam Bahasa Indonesia.
-- **Sebelum tugas desain/UI:** baca `references/design/DESIGN-BRIEF.md` dan,
-  bila perlu, lihat langsung kedua gambar di `references/design/` dengan tool
-  Read. Jangan menebak tampilan dari nama file.
+- **Sebelum tugas desain/UI:** baca `references/design/DESIGN-BRIEF.md`
+  (satu-satunya acuan desain). Untuk menilai tampilan aktual, jalankan website
+  lewat local server dan periksa hasilnya di browser — jangan menebak tampilan
+  dari kode saja.
 - **Sebelum tugas JavaScript:** baca `docs/javascript-architecture.md` dan
   dokumen terkait di `docs/code/`.
 - **Batas tahap:** periksa tahap aktif di `docs/roadmap.md`. Setelah sebuah

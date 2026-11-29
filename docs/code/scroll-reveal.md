@@ -125,10 +125,20 @@ Contoh elemen di `index.html`:
 - **Hubungan dengan fitur:** mendukung prinsip desain "animasi halus dan
   bermakna" di `DESIGN-BRIEF.md`.
 
+**Catatan penting — jangan pasang `data-reveal` pada target scroll.**
+State awal reveal memakai `transform: translateY(16px)`. Jika sebuah elemen
+yang masih tersembunyi menjadi tujuan `scrollIntoView()`, browser menghitung
+posisi tujuan dari posisi yang *sudah bergeser*. Setelah reveal berjalan,
+elemen naik 16px dan berhenti lebih dekat ke navbar dari seharusnya. Karena
+itu kepala section Learn (tujuan tombol "Read related articles" di
+`articles.js`) sengaja tidak memakai `data-reveal` — lihat
+`docs/decisions.md` D-18.
+
 ## 10. Hasil / Perilaku yang Diharapkan
 
-- Saat scroll, gambar Mission, header section, statistik, dan konten Join muncul
-  perlahan.
+- Saat scroll, foto & esai Mission, pilar, kepala section Issues dan Impact,
+  tabs isu, statistik, serta konten Join muncul perlahan (14 elemen).
+- Kepala section Learn langsung terlihat (tanpa reveal, D-18).
 - **Uji reduced motion:** Chrome DevTools → `Ctrl+Shift+P` → "Emulate CSS
   prefers-reduced-motion: reduce" → muat ulang → semua konten langsung terlihat
   tanpa animasi.

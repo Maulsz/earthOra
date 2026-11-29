@@ -14,7 +14,7 @@ Setiap file kode punya satu dokumen pasangan:
 | [`article-modal.md`](article-modal.md) | `js/modules/article-modal.js` | Selesai |
 
 Semua contoh kode di dokumen-dokumen ini **disalin dari source code yang
-sebenarnya**. Pada audit terakhir (28 November 2026), setiap baris contoh kode
+sebenarnya**. Pada audit terakhir (29 November 2026, setelah redesign v2), setiap baris contoh kode
 sudah dicek otomatis dan cocok dengan source.
 
 ---

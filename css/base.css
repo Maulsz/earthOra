@@ -20,6 +20,10 @@ html {
   /* Saat melompat ke #section, sisakan ruang setinggi navbar sticky
      agar judul section tidak tertutup navbar. */
   scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  /* Selalu sisakan ruang untuk scrollbar. Tanpa ini, saat menu atau modal
+     mengunci scroll (overflow: hidden), scrollbar hilang dan seluruh
+     halaman bergeser ke kanan beberapa piksel. */
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -37,7 +41,7 @@ body {
   font-size: var(--text-body);
   line-height: var(--leading-body);
   color: var(--color-ink);
-  background-color: var(--color-natural-white);
+  background-color: var(--color-paper);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -46,6 +50,43 @@ body {
    di-scroll. Class is-scroll-locked ditambahkan oleh JavaScript. */
 body.is-scroll-locked {
   overflow: hidden;
+}
+
+/* ---------- Scrollbar ---------- */
+
+/* Scrollbar tipis berwarna hutan di atas track kertas. scrollbar-color
+   diwariskan ke semua elemen yang bisa di-scroll (termasuk modal);
+   scrollbar-width tidak diwariskan, jadi area scroll lain menuliskannya
+   sendiri (lihat .article-modal__scroll di components.css). */
+html {
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-paper);
+  scrollbar-width: thin;
+}
+
+/* Cadangan untuk browser yang belum mendukung scrollbar-color (Safari
+   versi lama). Browser yang mendukung standar di atas mengabaikan blok
+   ini sepenuhnya karena kondisi @supports bernilai salah. */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: var(--color-paper);
+  }
+
+  /* Border berwarna track membuat thumb tampak lebih ramping dan
+     "melayang" di tengah track, tanpa bayangan. */
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid var(--color-paper);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-scrollbar-thumb);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-forest-700);
+  }
 }
 
 img,
@@ -81,77 +122,85 @@ ol[role="list"] {
 
 /* ---------- Typography ---------- */
 
+/* Heading memakai Bricolage Grotesque: sans-serif modern dengan karakter
+   yang khas. font-optical-sizing membuat bentuk huruf otomatis
+   menyesuaikan ukuran (lebih rapat di ukuran besar). */
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-optical-sizing: auto;
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-heading);
-  letter-spacing: -0.015em;
+  letter-spacing: var(--tracking-heading);
   /* Mencegah satu kata tersisa sendirian di baris terakhir judul. */
   text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--text-hero);
-  line-height: var(--leading-tight);
-  letter-spacing: -0.025em;
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
 }
 
 h2 {
   font-size: var(--text-h2);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
 }
 
 h3 {
   font-size: var(--text-h3);
-  line-height: 1.2;
-  font-weight: 500;
+  line-height: var(--leading-snug);
 }
 
 h4 {
   font-family: var(--font-body);
   font-size: var(--text-h4);
-  font-weight: 600;
-  line-height: 1.3;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
 }
 
 p {
   text-wrap: pretty;
 }
 
+/* Semua link memudar halus saat warna atau garis bawahnya berubah
+   (hover/fokus), bukan berganti mendadak. */
 a {
   color: inherit;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+  transition:
+    color var(--duration-base) var(--ease-out),
+    text-decoration-color var(--duration-base) var(--ease-out);
 }
 
 strong {
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 /* ---------- Focus ---------- */
 
 /* Outline hanya muncul saat navigasi keyboard (:focus-visible),
-   bukan saat diklik mouse. Warna menyesuaikan tema section. */
+   bukan saat diklik mouse. --focus-color diisi oleh tema section
+   sehingga outline selalu kontras di latar terang maupun hijau. */
 :focus-visible {
-  outline: 2px solid var(--focus-color, var(--color-forest-500));
+  outline: var(--border-strong) solid var(--focus-color, var(--color-forest-700));
   outline-offset: 3px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
 }
 
 /* ---------- Seleksi teks ---------- */
 
 ::selection {
-  background-color: var(--color-lichen);
-  color: var(--color-botanical-900);
+  background-color: var(--color-sage-300);
+  color: var(--color-ink);
 }
 
 /* ---------- Gerakan minimal ---------- */
 
 /* Pengguna yang mengaktifkan "reduce motion" di sistem operasinya tidak
-   mendapat animasi dan transisi panjang. */
+   mendapat animasi dan transisi panjang. !important di sini disengaja:
+   preferensi aksesibilitas pengguna harus menang atas semua animasi. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -10,16 +10,16 @@ dokumen yang lebih mendalam.
 | [`architecture.md`](architecture.md)                     | Arsitektur project, hubungan HTML/CSS/JS, struktur CSS |
 | [`sitemap.md`](sitemap.md)                               | Urutan section dan perincian isi setiap section     |
 | [`javascript-architecture.md`](javascript-architecture.md) | Modul JavaScript, alur data, state, peta konsep    |
-| [`roadmap.md`](roadmap.md)                               | 7 tahap pengembangan + fitur masa depan             |
+| [`roadmap.md`](roadmap.md)                               | Tahap pengembangan + redesign v2 + fitur masa depan |
 | [`project-constraints.md`](project-constraints.md)       | Batasan dan prioritas beserta alasannya             |
 | [`decisions.md`](decisions.md)                           | Log keputusan beserta alasannya                     |
-| [`testing.md`](testing.md)                               | Laporan pengujian & audit kualitas (Tahap 7)        |
+| [`testing.md`](testing.md)                               | Laporan pengujian & audit kualitas (redesign v2)    |
 
 ## Desain
 
 | Dokumen                                                          | Isi                                       |
 | ---------------------------------------------------------------- | ----------------------------------------- |
-| [`../references/design/DESIGN-BRIEF.md`](../references/design/DESIGN-BRIEF.md) | Analisis referensi, arah desain, design system |
+| [`../references/design/DESIGN-BRIEF.md`](../references/design/DESIGN-BRIEF.md) | Arah desain "Contemporary Nature Journal" & design system |
 
 ## Dokumentasi Kode
 

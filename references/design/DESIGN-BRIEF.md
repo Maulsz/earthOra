@@ -1,386 +1,479 @@
 # EARTHORA — Design Brief
 
-> Status: **Final v1** (28 November 2026). Semua token di dokumen ini sudah
-> diimplementasikan di `css/variables.css`. File ini dan `css/variables.css`
-> wajib selalu sinkron: ubah keduanya bersamaan.
+> Status: **Final v2 — "Contemporary Nature Journal"** (29 November 2026).
+> Menggantikan arah desain v1 ("Nature Editorial + Dark Botanical") secara
+> menyeluruh. Semua token di dokumen ini sudah diimplementasikan di
+> `css/variables.css`. File ini dan `css/variables.css` **wajib selalu sinkron**:
+> ubah keduanya bersamaan.
+>
+> Dokumen ini adalah satu-satunya acuan desain EARTHORA. Tidak ada gambar
+> referensi eksternal; gambar referensi v1 sudah dihapus atas instruksi
+> developer (lihat `docs/decisions.md` D-16).
 
 ---
 
-## 1. Analisis Gambar Referensi
+## Daftar Isi
 
-Kedua gambar berikut telah diperiksa secara visual (bukan hanya dari nama file).
-
-### 1.1 `reference-light.png` — Nature Editorial
-
-Landing page organisasi lingkungan dengan latar terang.
-
-**Yang terlihat:**
-
-- **Hero split dramatis:** foto udara (aerial) yang membelah layar — sisi kiri
-  hutan hijau lebat, sisi kanan tanah gersang/terbakar. Foto ini sendiri sudah
-  bercerita: *kondisi yang kita jaga vs. kondisi yang kita hindari*. Headline
-  besar di sisi kiri di atas area putih yang memudar ke foto.
-- **Typography:** sans-serif geometris/grotesk, berat regular–medium, ukuran
-  headline sangat besar dengan *leading* rapat. Satu kata kunci diberi warna
-  hijau ("Save **Nature**", "a **Greener**") sebagai aksen.
-- **Warna:** latar off-white hangat, teks hampir hitam, hijau hutan medium
-  untuk tombol primer, dan **lime/chartreuse** terang untuk CTA navbar dan
-  kotak newsletter.
-- **Layout:** asimetris — teks di kiri, visual di kanan; di section
-  "Initiatives" posisinya dibalik (gambar kiri, teks kanan). Whitespace lapang.
-- **Komponen:** tombol berbentuk pill, card foto dengan sudut membulat besar,
-  label kecil bergaya pill ("OUR MISSION", "OUR INITIATIVES"), baris statistik
-  dalam kotak, baris logo "Trusted by", footer 5 kolom.
-
-**Yang kami ambil:**
-
-- Pendekatan editorial: headline besar, satu kata beraksen warna, whitespace lapang.
-- Fotografi alam berukuran besar yang **membawa cerita**, bukan sekadar hiasan.
-- Layout asimetris dan pembalikan arah (kiri/kanan) antar-section.
-- Latar natural white yang hangat, bukan putih murni.
-- Hijau hutan sebagai warna aksi utama.
-
-**Yang kami hindari / kurangi:**
-
-- Terlalu banyak card (mission, initiatives, stats, floating cards di hero) —
-  terasa seperti template.
-- Floating card bertumpuk di atas foto hero (Reforestation, Clean Oceans,
-  Wildlife) — mengganggu foto dan cenderung dekoratif.
-- Label pill di atas setiap heading — menjadi badge berlebihan jika diulang.
-- Statistik tanpa sumber ("520K+ Trees Planted") — EARTHORA wajib bersumber.
-- Baris logo "Trusted by" — tidak relevan, EARTHORA tidak punya mitra.
-
-### 1.2 `reference-dark.png` — Dark Botanical
-
-Landing page jasa tanaman kantor dengan latar gelap.
-
-**Yang terlihat:**
-
-- **Latar hampir hitam kehijauan** dengan foto daun pakis (fern) besar yang
-  *blur/out-of-focus* di belakang konten — menciptakan kedalaman dan suasana
-  immersive.
-- **Typography:** sans-serif geometris, berat light–regular, warna putih
-  lembut. Kontras dibangun lewat ukuran, bukan ketebalan.
-- **Foto tanaman dramatis:** pencahayaan rendah, fokus selektif, tanaman yang
-  "keluar" dari bingkai (batang bunga di bawah menembus batas section).
-- **Komponen:** panel/kotak semi-transparan (frosted), angka besar tipis
-  ("1", "2", "3", "4") sebagai penanda urutan, statistik dalam kotak bertumpuk,
-  tombol putih solid dengan sudut membulat, tombol outline pill, form gelap.
-- **Komposisi:** heading kiri + paragraf pendek kanan; video besar dengan
-  statistik di sampingnya; elemen alam yang tumpang-tindih antar-section.
-
-**Yang kami ambil:**
-
-- Deep botanical green yang hampir hitam sebagai latar section kampanye/CTA.
-- Fotografi tanaman yang gelap dan dramatis untuk suasana immersive.
-- Typography terang dengan berat ringan dan ukuran besar di atas latar gelap.
-- Angka besar bergaris tipis sebagai penanda urutan (cocok untuk Take Action).
-- Elemen foto yang **melintasi batas section** sebagai transisi alami.
-
-**Yang kami hindari / kurangi:**
-
-- Glassmorphism di hampir setiap kotak — dipakai maksimal di satu tempat, atau
-  tidak sama sekali.
-- Teks di atas foto yang ramai tanpa overlay cukup — risiko kontras rendah.
-- Field form abu-abu semi-transparan dengan kontras placeholder rendah.
+1. [Design Philosophy](#1-design-philosophy)
+2. [Visual Identity](#2-visual-identity)
+3. [Color Palette](#3-color-palette)
+4. [Typography System](#4-typography-system)
+5. [Spacing System](#5-spacing-system)
+6. [Layout System](#6-layout-system)
+7. [Components](#7-components)
+8. [Navigation](#8-navigation)
+9. [Image Treatment](#9-image-treatment)
+10. [Animation Principles](#10-animation-principles)
+11. [Responsive Guidelines](#11-responsive-guidelines)
+12. [Accessibility](#12-accessibility)
+13. [Design Treatment per Section](#13-design-treatment-per-section)
+14. [Prinsip Anti-AI-Slop](#14-prinsip-anti-ai-slop)
 
 ---
 
-## 2. Arah Desain EARTHORA
+## 1. Design Philosophy
 
-### 2.1 Konsep: "Daylight & Undergrowth"
+**Contemporary Nature Journal** — EARTHORA dirancang seperti **jurnal alam
+digital** yang disusun oleh editor modern: perpaduan antara platform
+lingkungan masa kini, storytelling editorial, dan catatan lapangan
+(*field notes*).
 
-EARTHORA dirancang seperti **sebuah perjalanan dari tepi hutan ke dalam hutan**:
+Tiga gagasan yang mengarahkan setiap keputusan:
 
-- **Daylight (terang)** — bagian edukasi, informasi, artikel, dan storytelling.
-  Terasa seperti majalah alam: tenang, lapang, mudah dibaca.
-- **Undergrowth (gelap)** — bagian kampanye, visual storytelling, dan ajakan
-  bertindak. Terasa seperti masuk ke bawah kanopi: lebih dramatis, immersive,
-  dan emosional.
+1. **Halaman adalah jurnal, bukan landing page.** Konten disusun sebagai bab
+   bernomor (01–06) dengan daftar isi di sampul (Hero). Pengunjung "membaca"
+   EARTHORA, bukan sekadar menggulir promosi.
+2. **Fakta diberi anotasi.** Foto punya caption bernomor ("Fig. 01"), setiap
+   angka punya sumber, dan label kecil memakai font mono seperti catatan
+   peneliti. Tipografi mono adalah tanda tangan visual EARTHORA.
+3. **Tenang dan terang sebagai dasar.** Latar kertas hangat adalah identitas
+   utama. Hijau tua hanya muncul ketika cerita membutuhkan suasana berbeda —
+   bukan sebagai pola selang-seling.
 
-Pergantian terang/gelap **mengikuti alur cerita**, bukan selang-seling acak:
-
-> **Understand** (terang) → **Feel the evidence & Act** (gelap) →
-> **Learn deeper** (terang) → **Join** (gelap, menyatu dengan footer)
-
-### 2.2 Kombinasi yang harmonis
-
-Agar dua gaya tidak terasa ditempel, keduanya berbagi:
-
-| Elemen yang dibagi       | Terang                         | Gelap                           |
-| ------------------------ | ------------------------------ | ------------------------------- |
-| Typeface                 | Sama                           | Sama                            |
-| Skala ukuran & spacing   | Sama                           | Sama                            |
-| Grid & container         | Sama                           | Sama                            |
-| Hijau hutan              | Warna aksi (tombol, aksen)     | Warna aksen sekunder            |
-| Soft sage                | Latar alternatif, garis halus  | Teks muted                      |
-| Kata beraksen di heading | Hijau hutan                    | Sage / lichen                   |
-
-### 2.3 Transisi antarsection
-
-Gunakan teknik berikut (bukan gradient dekoratif):
-
-1. **Foto penghubung** — foto yang setengahnya berada di section terang dan
-   setengahnya di section gelap (overlap dengan margin negatif).
-2. **Pergantian warna tegas dengan foto full-bleed** — foto lebar penuh yang
-   menjadi "pintu" ke section gelap.
-3. **Satu section gelap per "chapter"** — section gelap yang berurutan
-   (Impact → Take Action; Join → Footer) dibaca sebagai satu blok utuh sehingga
-   ritme tidak terasa terpotong-potong.
-
-### 2.4 Prinsip visual
-
-- Hierarki visual kuat: satu fokus utama per layar.
-- Fotografi berkualitas tinggi, alami, tidak berlebihan filter.
-- Layout asimetris; tidak ada dua section berurutan dengan komposisi yang sama.
-- Card **hanya** untuk item yang memang berupa koleksi yang dapat diklik
-  (artikel). Konten lain memakai typography, garis tipis, dan whitespace.
-- Ikon hanya jika fungsional (menu, close, arrow, search).
-- Setiap elemen harus bisa dijelaskan tujuannya.
+Kualitas yang dikejar: modern dan profesional, natural tetapi tidak kuno,
+bersih dengan hierarki kuat, mudah dibaca, dan **jelas dirancang dengan
+sengaja**.
 
 ---
 
-## 3. Rancangan Design System
+## 2. Visual Identity
 
-> Nilai di bawah sama persis dengan `css/variables.css`. Kontras warna sudah
-> dihitung dengan rumus WCAG (lihat `docs/testing.md`).
-
-### 3.1 Color Palette
-
-| Token                         | Hex       | Nama            | Penggunaan                                         |
-| ----------------------------- | --------- | --------------- | -------------------------------------------------- |
-| `--color-natural-white`       | `#F6F5EF` | Natural White   | Latar utama section terang                         |
-| `--color-paper`               | `#ECEBE3` | Paper           | Latar alternatif terang, area foto placeholder     |
-| `--color-sage-100`            | `#E3E8DA` | Mist Sage       | Latar section terang alternatif, hover lembut      |
-| `--color-sage-300`            | `#C5D0B8` | Soft Sage       | Garis halus, divider, aksen di latar gelap         |
-| `--color-forest-500`          | `#3E6B3C` | Forest Green    | Tombol primer, link, kata beraksen (latar terang)  |
-| `--color-forest-700`          | `#2C4F2B` | Deep Forest     | Hover tombol primer                                |
-| `--color-botanical-800`       | `#1C2B22` | Botanical       | Permukaan di section gelap (panel, modal gelap)    |
-| `--color-botanical-900`       | `#14201A` | Deep Botanical  | Latar utama section gelap & footer                 |
-| `--color-lichen`              | `#C9DC6E` | Lichen          | Aksen CTA utama di section gelap (hemat!)          |
-| `--color-lichen-light`        | `#D8E68F` | Lichen Light    | Hover tombol Lichen                                |
-| `--color-ink`                 | `#1A1F1B` | Ink             | Teks utama di latar terang                         |
-| `--color-ink-muted`           | `#5B635C` | Ink Muted       | Teks sekunder di latar terang                      |
-| `--color-on-dark`             | `#EDEEE6` | On Dark         | Teks utama di latar gelap                          |
-| `--color-on-dark-muted`       | `#A9B3A6` | On Dark Muted   | Teks sekunder di latar gelap                       |
-
-**Warna transparan** (garis, hover, overlay):
-
-| Token | Nilai | Penggunaan |
+| Elemen identitas | Wujud | Alasan |
 | --- | --- | --- |
-| `--color-line-light` / `--color-line-light-strong` | `rgba(26,31,27,.14)` / `.32` | Garis tipis & border tombol di latar terang |
-| `--color-line-dark` / `--color-line-dark-strong` | `rgba(237,238,230,.16)` / `.4` | Garis tipis & border tombol di latar gelap |
-| `--color-hover-light` / `--color-hover-dark` | `rgba(…, .05)` / `.08` | Latar hover tombol ghost |
-| `--color-overlay` | `rgba(20,32,26,.55)` | Overlay teks di atas foto |
-| `--color-backdrop` | `rgba(20,32,26,.72)` | Backdrop modal |
-| `--color-transparent-botanical` | `rgba(20,32,26,0)` | Awal gradasi foto Impact |
+| Wordmark | "EARTHORA" — Bricolage Grotesque 700, tracking 0.06em | Tegas dan modern; tracking lebar memberi kesan "nama terbitan" |
+| Tanda logo | Lingkaran hijau, garis gelombang (tanah/air), matahari ochre | Sederhana, bekerja di 16px (favicon) maupun 28px (header) |
+| Penanda bab | `01  OUR MISSION ————` (mono, uppercase, garis tipis) | Struktur jurnal; garis berfungsi sebagai pembatas bab |
+| Caption foto | `Fig. 01  Evergreen canopy seen from above…` (mono) | Foto diperlakukan sebagai dokumentasi, bukan hiasan |
+| Data | Angka besar Bricolage + topik mono ochre + sumber mono | Tipografi menjadi elemen visual utama di section data |
+| Garis tipis (hairline) | 1px, transparan | Mengganti card/kotak sebagai pemisah konten |
 
-**Kontras (WCAG, dihitung):**
+Sudut **hampir tegas** (2px pada foto, 6px pada kontrol) dipilih agar desain
+terasa editorial dan tidak "membulat semua" seperti template.
 
-- Forest Green di atas Natural White = 5.70 : 1 (AA ✓)
-- Natural White di atas Forest Green = 5.70 : 1 (AA ✓)
-- Ink Muted di atas Natural White = 5.68 : 1 (AA ✓)
-- Ink Muted / Forest Green di atas Mist Sage = 4.97 / 4.99 : 1 (AA ✓)
-- On Dark Muted di atas Deep Botanical = 7.74 : 1 (AA ✓)
-- Lichen hanya dipakai sebagai latar tombol dengan teks Deep Botanical, atau
-  sebagai aksen di latar gelap — **tidak** untuk teks di latar terang.
+---
 
-**Aturan warna:**
+## 3. Color Palette
 
-- Maksimal satu elemen Lichen per layar.
-- Warna status (error, sukses) untuk form/notifikasi ditentukan di Tahap 2 bila
-  dibutuhkan.
+Semua nilai sama persis dengan `css/variables.css`. Kontras dihitung dengan
+rumus WCAG 2.x (lihat bagian 12 dan `docs/testing.md`).
 
-### 3.2 Typography
+### 3.1 Warna inti
 
-**Keputusan final (D-02 di `docs/decisions.md`), dimuat dari Google Fonts:**
+| Token | HEX | Nama | Peran |
+| --- | --- | --- | --- |
+| `--color-paper` | `#F4F1EA` | Paper | **Latar utama** — kertas hangat (warm off-white) |
+| `--color-stone` | `#E9E4D8` | Stone | Placeholder foto, hover tombol close modal |
+| `--color-sage-100` | `#E2E7DA` | Sage Mist | Latar section Issues (satu-satunya section sage) |
+| `--color-sage-300` | `#AFBEA7` | Sage | Latar seleksi teks |
+| `--color-forest-700` | `#1F4A35` | Forest | **Identitas utama**: tombol primary, link, garis aktif, logo |
+| `--color-forest-800` | `#173A29` | Deep Forest | Latar section hijau (Impact, Join) & menu mobile |
+| `--color-forest-900` | `#11291D` | Night Forest | Footer, hover tombol primary |
+| `--color-bark` | `#7A5A3F` | Bark | Netral tanah: nomor bab, nomor "Fig.", label anotasi di latar terang |
+| `--color-ochre` | `#D9A648` | Ochre | **Aksen — hanya di latar hijau**: nomor bab, topik statistik, focus ring, hover |
 
-| Peran            | Font                    | Alasan                                                        |
-| ---------------- | ----------------------- | ------------------------------------------------------------- |
-| Display/heading  | **Fraunces** (variable) | Serif organik bernuansa editorial; berbeda dari kedua referensi sehingga EARTHORA punya identitas sendiri, tetap elegan di latar gelap. |
-| Body & UI        | **Inter** (variable)    | Sangat terbaca di ukuran kecil, netral, cocok untuk artikel dan UI. |
+### 3.2 Warna teks
 
-Alternatif yang lebih dekat dengan referensi: semua sans (**Outfit** untuk
-heading + **Inter** untuk body).
+| Token | HEX | Dipakai di |
+| --- | --- | --- |
+| `--color-ink` | `#17201A` | Teks utama di latar terang |
+| `--color-ink-muted` | `#525A53` | Teks sekunder di latar terang |
+| `--color-on-forest` | `#F2EFE6` | Teks utama di latar hijau |
+| `--color-on-forest-muted` | `#B5C2B0` | Teks sekunder di latar hijau |
 
-Fallback stack:
+### 3.3 Warna transparan
+
+| Token | Nilai | Dipakai di |
+| --- | --- | --- |
+| `--color-line` | `rgba(23, 32, 26, 0.14)` | Garis tipis pemisah di latar terang |
+| `--color-line-strong` | `rgba(23, 32, 26, 0.5)` | Border input & tombol secondary, garis tab |
+| `--color-line-on-forest` | `rgba(242, 239, 230, 0.18)` | Garis tipis di latar hijau |
+| `--color-line-on-forest-strong` | `rgba(242, 239, 230, 0.5)` | Border tombol secondary & garis statistik di latar hijau |
+| `--color-hover` / `--color-hover-on-forest` | `rgba(…, 0.05)` / `rgba(…, 0.08)` | Latar hover tombol secondary & indikator accordion |
+| `--color-backdrop` | `rgba(17, 41, 29, 0.72)` | Backdrop modal |
+| `--color-scrim` | `rgba(17, 41, 29, 0.4)` | Lapisan redup di bawah menu dropdown mobile |
+| `--color-scrollbar-thumb` | `rgba(31, 74, 53, 0.6)` | Thumb scrollbar halaman & modal (kontras 3.18:1 di Paper) |
+
+### 3.4 Aturan warna
+
+- Latar terang (Paper) adalah default. **Sage** dipakai satu kali (Issues)
+  sebagai "halaman sisipan". **Deep green** dipakai hanya untuk Impact dan
+  Join + footer — dua bagian yang memang butuh suasana berbeda (bukti data
+  dan ajakan penutup).
+- **Ochre tidak pernah dipakai di latar terang.** Di latar terang, peran
+  anotasi diambil oleh Bark.
+- Tidak ada gradient. Tidak ada warna status (error/sukses) karena v1 tidak
+  punya formulir.
+- Warna hanya ditulis di `css/variables.css` (pengecualian: `favicon.svg`,
+  yang tidak bisa membaca CSS variable, dan meta `theme-color` di HTML).
+
+---
+
+## 4. Typography System
+
+### 4.1 Font (Google Fonts, `display=swap`) — keputusan D-02
+
+| Peran | Font | Berat dimuat | Alasan |
+| --- | --- | --- | --- |
+| Display / heading | **Bricolage Grotesque** (variable, `opsz`) | 500–700 | Sans-serif modern yang berkarakter; optical sizing membuat judul besar tetap rapat dan tegas. Memberi identitas tanpa dekorasi. |
+| Body & UI | **Instrument Sans** (variable) | 400–600 | Grotesk kontemporer yang sangat terbaca di 16–17px, sedikit lebih ramping dari Inter sehingga paragraf terasa editorial. |
+| Anotasi | **IBM Plex Mono** | 400, 500 | Nomor bab, caption, meta artikel, sumber data. Memberi nuansa catatan lapangan. Dipakai **hanya** untuk teks pendek. |
+
+Fallback:
 
 ```
---font-display: "Fraunces", Georgia, "Times New Roman", serif;
---font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+--font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+--font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+--font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 ```
 
-### 3.3 Font Hierarchy
+### 4.2 Skala ukuran (fluid dengan `clamp()`)
 
-Skala fluid memakai `clamp()` (mobile → desktop).
+| Token | Mobile → Desktop | Font | Berat | Pemakaian |
+| --- | --- | --- | --- | --- |
+| `--text-display` | 44 → 104px | Display | 600 | `h1` Hero, judul Join |
+| `--text-h2` | 32 → 56px | Display | 600 | Judul section, link menu mobile |
+| `--text-h3` | 22 → 30px | Display | 600 | Judul panel isu, judul aksi, judul modal, card utama |
+| `--text-h4` | 18 → 20px | Display/Body | 600 | Judul card, label tab, pilar, tautan organisasi |
+| `--text-lead` | 18 → 21px | Body | 400 | Paragraf pembuka |
+| `--text-body` | 16 → 17px | Body | 400 | Paragraf |
+| `--text-small` | 14px | Body | 400–600 | UI kecil, catatan |
+| `--text-caption` | 13px | Mono | 400 | Caption foto, sumber statistik, status hasil, footer bawah |
+| `--text-label` | 12px | Mono | 500, uppercase | Penanda bab, meta artikel, topik statistik |
+| `--text-stat` | 48 → 72px | Display | 600 | Angka statistik |
+| `--text-stat-feature` | 72 → 152px | Display | 600 | Angka statistik utama (1.55°C) |
 
-| Token          | Ukuran (mobile → desktop) | Line-height | Berat | Font    | Pemakaian                         |
-| -------------- | ------------------------- | ----------- | ----- | ------- | --------------------------------- |
-| `--text-hero`  | 44px → 88px               | 1.05        | 400   | Display | `h1` Hero                         |
-| `--text-h2`    | 34px → 60px               | 1.08        | 400   | Display | Judul section                     |
-| `--text-h3`    | 24px → 32px               | 1.2         | 500   | Display | Sub-judul, judul isu              |
-| `--text-h4`    | 19px → 22px               | 1.3         | 600   | Body    | Judul card artikel                |
-| `--text-lead`  | 18px → 21px               | 1.55        | 400   | Body    | Paragraf pembuka section          |
-| `--text-body`  | 16px → 17px               | 1.65        | 400   | Body    | Paragraf, isi artikel             |
-| `--text-small` | 14px                      | 1.5         | 400   | Body    | Caption, meta, sumber statistik   |
-| `--text-label` | 12px, uppercase, `letter-spacing: 0.12em` | 1.4 | 600 | Body | Eyebrow label (hemat) |
-| `--text-stat`  | 48px → 96px               | 1.0         | 300   | Display | Angka statistik                   |
+### 4.3 Token pendukung
 
-Aturan: panjang baris paragraf maksimum **65–70 karakter** (`max-width: 65ch`).
+| Token | Nilai | Pemakaian |
+| --- | --- | --- |
+| `--weight-regular/medium/semibold/bold` | 400 / 500 / 600 / 700 | Berat font — dipakai terukur |
+| `--leading-display` | 0.98 | Judul display |
+| `--leading-heading` | 1.1 | Judul section |
+| `--leading-snug` | 1.3 | Judul kecil, label |
+| `--leading-body` | 1.6 | Paragraf |
+| `--tracking-display` | −0.035em | Judul display & angka |
+| `--tracking-heading` | −0.02em | Judul section |
+| `--tracking-label` | 0.08em | Label mono uppercase |
 
-Token line-height: `--leading-tight: 1.05` (hero, Join), `--leading-heading: 1.15`
-(judul umum), `--leading-body: 1.65` (paragraf).
+### 4.4 Aturan
 
-### 3.4 Spacing System
+- Hierarki dibangun lewat **ukuran dan font**, bukan banyak warna.
+- Hanya `h1` Hero, judul Join, dan angka statistik utama yang memakai ukuran
+  display. Judul section lain memakai `--text-h2` (maks. 56px).
+- Paragraf maksimal ±65 karakter per baris.
+- Mono hanya untuk teks pendek (label, caption, sumber). Tidak untuk paragraf.
+- `text-wrap: balance` untuk judul, `pretty` untuk paragraf (dan untuk judul
+  di kolom sempit seperti Take Action).
 
-Basis 4px, token bernama berdasarkan kelipatan:
+---
 
-| Token        | Nilai  | | Token         | Nilai  |
-| ------------ | ------ |-| ------------- | ------ |
-| `--space-1`  | 4px    | | `--space-8`   | 32px   |
-| `--space-2`  | 8px    | | `--space-12`  | 48px   |
-| `--space-3`  | 12px   | | `--space-16`  | 64px   |
-| `--space-4`  | 16px   | | `--space-24`  | 96px   |
-| `--space-6`  | 24px   | | `--space-32`  | 128px  |
+## 5. Spacing System
 
-Spacing vertikal section: `--section-space: clamp(64px, 10vw, 144px)`.
+Basis 4px.
 
-### 3.5 Container Width
+| Token | Nilai | | Token | Nilai |
+| --- | --- | --- | --- | --- |
+| `--space-1` | 4px | | `--space-10` | 40px |
+| `--space-2` | 8px | | `--space-12` | 48px |
+| `--space-3` | 12px | | `--space-16` | 64px |
+| `--space-4` | 16px | | `--space-20` | 80px |
+| `--space-5` | 20px | | `--space-24` | 96px |
+| `--space-6` | 24px | | | |
+| `--space-8` | 32px | | | |
 
-| Token                 | Nilai     | Pemakaian                               |
-| --------------------- | --------- | --------------------------------------- |
-| `--container-wide`    | 1360px    | Section dengan foto lebar               |
-| `--container`         | 1200px    | Default                                 |
-| `--container-narrow`  | 720px     | Isi artikel, teks panjang               |
-| `--gutter`            | `clamp(16px, 4vw, 48px)` | Padding kiri-kanan       |
-| `--header-height`     | 72px      | Tinggi navbar & `scroll-padding-top`    |
+- Jarak vertikal section: `--section-space: clamp(72px → 136px)`.
+- Penanda bab → konten: `--space-10`. Kepala section → konten: `--space-12`
+  (mobile) / `--space-16` (desktop).
+- Whitespace adalah elemen komposisi: ruang kosong di kanan atas Mission dan
+  kolom ke-8 kepala section **disengaja**.
 
-Layout memakai CSS Grid dengan rasio kolom per section (misalnya `7fr 5fr`,
-`5fr 7fr`, `4fr 8fr`) agar komposisi asimetris tidak sama di setiap section.
+---
 
-### 3.6 Border Radius
+## 6. Layout System
 
-Dipakai hemat agar tidak menjadi "rounded container everywhere".
+### 6.1 Container
 
-| Token            | Nilai   | Pemakaian                                   |
-| ---------------- | ------- | ------------------------------------------- |
-| `--radius-sm`    | 4px     | Input, elemen kecil                         |
-| `--radius-md`    | 12px    | Card artikel, gambar kecil                  |
-| `--radius-lg`    | 24px    | Foto besar editorial, modal                 |
-| `--radius-pill`  | 999px   | Tombol, chip kategori filter                |
+| Token | Nilai | Pemakaian |
+| --- | --- | --- |
+| `--container` | 1216px | Lebar konten maksimum semua section |
+| `--container-narrow` | 672px | Cadangan untuk teks panjang |
+| `--gutter` | `clamp(16px, 4vw, 48px)` | Jarak kiri-kanan layar |
+| `--header-height` | 72px | Tinggi navbar & `scroll-padding-top` |
 
-Foto full-bleed tidak memakai radius.
+Satu-satunya elemen full-bleed adalah band foto pakis di Impact.
 
-### 3.7 Shadow
+### 6.2 Grid editorial — class `.grid` (`css/layout.css`)
 
-Desain EARTHORA mengandalkan warna dan foto, bukan bayangan.
+| Lebar | Kolom | Gap |
+| --- | --- | --- |
+| < 768px | 4 | `--grid-gap` (16 → 32px) |
+| 768–1023px | 8 | `--grid-gap` |
+| ≥ 1024px | 12 | `--grid-gap` |
 
-| Token            | Nilai                                         | Pemakaian                   |
-| ---------------- | --------------------------------------------- | --------------------------- |
-| `--shadow-soft`  | `0 8px 24px rgba(20, 32, 26, 0.08)`           | Navbar saat di-scroll        |
-| `--shadow-modal` | `0 24px 64px rgba(20, 32, 26, 0.24)`          | Modal detail artikel         |
+Setiap anak grid default memenuhi seluruh lebar; tiap section menentukan
+kolomnya sendiri di `css/sections.css`. Dengan satu grid yang sama, komposisi
+setiap section berbeda tetapi tetap sejajar satu sama lain.
 
-### 3.8 Button Styles
+### 6.3 Pola komposisi yang dipakai
 
-| Varian            | Latar           | Teks             | Pemakaian                               |
-| ----------------- | --------------- | ---------------- | --------------------------------------- |
-| `.button--primary`| Forest Green    | Natural White    | Aksi utama di section terang            |
-| `.button--accent` | Lichen          | Deep Botanical   | Satu CTA utama di section gelap         |
-| `.button--ghost`  | Transparan, border 1px | Warna teks konteks | Aksi sekunder                     |
-| `.button--link`   | Tanpa latar     | Forest Green + panah | Link "Read more" / "Explore"        |
+| Pola | Di mana |
+| --- | --- |
+| Judul penuh lebar + kolom pengantar sempit + foto lebar | Hero |
+| Foto potret kiri + esai "turun" ke kanan bawah + tiga kolom | Mission |
+| Pembatas tab horizontal + foto 5/12 + teks 6/12 | Issues |
+| Foto full-bleed + ledger data asimetris (5 | 3 | 3) | Impact |
+| Pengantar sticky kiri + daftar accordion kanan | Take Action |
+| Grid artikel dengan satu "cerita utama" 2×2 | Learn |
+| Judul display + foto menyatu latar + daftar tautan 3 kolom | Join |
 
-Spesifikasi: tinggi minimal 48px (target sentuh), padding horizontal
-`--space-6`, radius pill, `font-weight: 500`. Hover: perubahan warna latar
-150ms; panah bergeser 4px. Focus: outline 2px offset 3px yang terlihat di
-latar terang dan gelap.
+Kepala section split (judul 7/12, lead 4/12) dipakai berulang di Issues,
+Impact, dan Learn sebagai **elemen sistem** yang mudah dikenali; isi di
+bawahnya selalu berbeda.
 
-### 3.9 Navigation Styles
+---
 
-- Navbar sticky, tinggi 72px, latar Natural White. Setelah di-scroll mendapat
-  `--shadow-soft` (class `.is-scrolled`).
-- Desktop: logo kiri, link kanan, satu tombol CTA ("Take Action", Forest Green).
-- Mobile (< 1024px): tombol menu (teks "Menu" + ikon) membuka panel menu
-  layar penuh berwarna Deep Botanical dengan link berukuran besar (font display)
-  dan CTA berwarna Lichen.
-- Link aktif sesuai section yang sedang terlihat diberi garis bawah tipis.
+## 7. Components
 
-### 3.10 Card Guidelines
+### 7.1 Button (`.button`)
 
-Card **hanya** dipakai untuk:
+Tinggi minimal 48px (44px untuk `--small`), radius `--radius-sm` (6px),
+font 600, transisi warna 160ms. Ikon panah bergeser 4px saat hover.
 
-1. **Article card** — gambar (rasio 4:3), kategori (teks kecil, bukan badge
-   berwarna), judul, ringkasan 2 baris, waktu baca. Seluruh card dapat diklik
-   untuk membuka modal detail.
+| Varian | Latar | Teks | Pemakaian |
+| --- | --- | --- | --- |
+| `--primary` | Forest 700 → hover Forest 900 | Paper | Aksi utama di latar terang |
+| `--secondary` | Transparan, border `--section-line-strong` | Warna teks tema | Aksi pendamping (terang & hijau) |
+| `--inverse` | On Forest → hover Ochre | Forest 800/900 | Aksi utama di latar hijau |
+| `--link` | Tanpa latar, garis bawah | `--section-accent` | "Read related articles" |
+| `--small` | — | — | CTA navbar |
 
-Tidak menggunakan card untuk: misi, langkah aksi, statistik, isu lingkungan.
-Bagian-bagian tersebut memakai typography, garis pemisah tipis, angka besar,
-dan foto.
+### 7.2 Komponen lain
 
-Card artikel: tanpa border tebal, tanpa shadow default; hover = gambar
-`scale(1.03)` di dalam container `overflow: hidden` + judul bergaris bawah.
+| Komponen | Ringkasan desain |
+| --- | --- |
+| **Penanda bab** `.section-label` | Mono 12px uppercase, nomor berwarna `--section-index`, garis tipis memanjang ke kanan |
+| **Figure** `.figure` | Foto radius 2px, latar Stone saat memuat, caption mono 13px dengan nomor "Fig." |
+| **Search field** | Tinggi 48px, border `--section-line-strong`, radius 6px, ikon kaca pembesar, focus border Forest |
+| **Chip filter** | Tinggi 44px, border tipis, radius 6px; aktif (`aria-pressed="true"`) = latar Forest |
+| **Article card** | Foto 4:3 → meta mono → judul Bricolage → ringkasan 3 baris. Tanpa border & bayangan. Hover: foto `scale(1.03)` + judul bergaris bawah. Fokus keyboard digambar di seluruh card |
+| **Modal artikel** | Latar Paper, radius 10px, satu-satunya elemen ber-shadow (`--shadow-modal`); paragraf pertama sebagai *standfirst* ukuran lead; sumber dengan label mono Bark |
+| **Accordion aksi** | `<details>` dengan garis tipis antar-item, nomor mono, judul h3, indikator 44px (+ berubah menjadi − saat terbuka). Buka/tutup dianimasikan halus lewat tinggi `::details-content` (400ms, ease-in-out); tips memudar masuk dari atas 6px |
+| **Tabs isu** | "Pembatas halaman": garis tipis di atas setiap tab, garis Forest 4px untuk tab aktif (pseudo-element, tanpa layout shift) |
+| **Scrollbar** | Halaman & modal: `scrollbar-width: thin`, thumb hijau transparan di atas track Paper (`scrollbar-color`). Cadangan `::-webkit-scrollbar` (10px, thumb radius 6px, hover Forest 700) hanya untuk browser tanpa `scrollbar-color`. Daftar tab isu di mobile tetap tanpa scrollbar (`scrollbar-width: none`) |
+| **Daftar organisasi** `.org-list` | Tautan besar dengan ikon panah serong (↗) yang menandai situs luar |
+| **Catatan metode** `.method-note` | "How we work" di Mission: catatan pinggir dengan garis Forest 2px di kiri (bukan card), judul mono Bark, tiga poin bernomor 01–03 lewat CSS counter |
+| **Skala pemanasan** `.warming-scale` | Grafik CSS murni di statistik iklim: sumbu 1.0–2.0°C, titik ochre 2024 (1.55°C), pita sage pemanasan jangka panjang (1.34–1.41°C), garis batas Paris 1.5°C (penuh) dan 2.0°C (putus-putus). Visual `aria-hidden`; datanya dibacakan lewat daftar keterangan berupa teks, plus sumber |
 
-### 3.11 Image Treatment
+### 7.3 Border, radius, shadow
 
-- **Gaya foto:** alami, cahaya lembut di section terang; low-key, fokus
-  selektif, banyak bayangan di section gelap. Hindari foto stok yang tampak
-  dipentaskan berlebihan.
-- **Rasio:** hero 4:5 (potret) atau full-bleed 16:9; artikel 4:3; isu 3:4.
-- **Overlay teks di atas foto:** foto pintu masuk Impact diberi gradasi dari
-  transparan ke Deep Botanical agar teks memenuhi kontras AA dan foto menyatu
-  dengan section (gradasi ini fungsional, bukan dekorasi).
-- **Foto berlatar hitam di section gelap:** pakai `mix-blend-mode: lighten`
-  dan beri latar `var(--section-bg)` pada container-nya (D-13).
-- **Format & performa:** WebP (fallback JPG bila perlu), lebar maksimum 2000px
-  untuk full-bleed, ±1200px untuk konten, ±800px untuk thumbnail. Target
-  < 300KB per foto besar.
-- Semua foto memiliki `alt` deskriptif dalam Bahasa Inggris.
+| Token | Nilai | Pemakaian |
+| --- | --- | --- |
+| `--border-hairline` | 1px | Semua garis pemisah |
+| `--border-strong` | 2px | Focus ring, garis bawah link aktif navbar |
+| `--radius-xs` | 2px | Foto |
+| `--radius-sm` | 6px | Tombol, input, chip, indikator accordion |
+| `--radius-md` | 10px | Modal |
+| `--shadow-modal` | `0 24px 64px rgba(17, 41, 29, 0.24)` | **Hanya** modal (lapisan yang benar-benar melayang) |
 
-### 3.12 Animation Principles
+Navbar tidak memakai bayangan; saat halaman di-scroll muncul garis tipis.
 
-| Token               | Nilai                              | Pemakaian                     |
-| ------------------- | ---------------------------------- | ----------------------------- |
-| `--duration-fast`   | 150ms                              | Hover, warna                  |
-| `--duration-base`   | 300ms                              | Buka/tutup menu, modal        |
-| `--duration-slow`   | 700ms                              | Reveal saat scroll            |
-| `--ease-out`        | `cubic-bezier(0.22, 1, 0.36, 1)`   | Default                       |
+---
 
-Prinsip:
+## 8. Navigation
 
-- Animasi menjelaskan perubahan (menu terbuka, konten muncul), bukan hiasan.
-- Reveal saat scroll: fade + geser 16–24px ke atas, satu kali per elemen.
-- Hanya menganimasikan `opacity` dan `transform` (performa).
-- `@media (prefers-reduced-motion: reduce)` mematikan reveal, parallax, dan
-  transisi panjang.
-- Tidak ada animasi berulang tanpa henti.
+- **Header sticky** 72px, latar Paper. Class `is-scrolled` (dari
+  `navigation.js`) menampilkan garis tipis di bawah header.
+- **Desktop (≥ 1024px):** logo kiri; link Mission, Issues, Impact, Learn
+  (Instrument Sans 15px, Ink Muted); tombol primary "Take Action".
+  - Hover → Ink. **Aktif** (`.is-active` + `aria-current`) → Ink dengan garis
+    Forest 2px yang tumbuh dari kiri.
+- **Mobile & tablet (< 1024px):** tombol hamburger — tiga garis 22px
+  bertumpuk tanpa teks (area sentuh 44×44px; label "Menu"/"Close" hanya untuk
+  screen reader). Saat dibuka, garis atas & bawah berputar menjadi × dan garis
+  tengah menghilang.
+- **Dropdown:** panel Paper turun tepat di bawah header (dibuka dari atas ke
+  bawah dengan `clip-path`, 400ms) di atas lapisan redup `--color-scrim`.
+  Link memakai `--text-h3` dengan nomor bab Bark dan garis tipis antar-item —
+  menu terasa seperti daftar isi. CTA primary selebar panel. Klik di area
+  redup, klik link, atau `Escape` menutup menu. Hanya warna lapisan redup yang
+  memudar; panel tetap solid selama animasi.
+- **Focus:** outline 2px Forest (terang) / Ochre (hijau), offset 3px.
+- **Daftar isi Hero** (`.hero-contents`) adalah navigasi kedua yang
+  memperkenalkan nomor bab 01–06.
+- Scroll halus & offset navbar ditangani CSS (`scroll-behavior`,
+  `scroll-padding-top`).
 
-### 3.13 Responsive Breakpoints
+---
+
+## 9. Image Treatment
+
+| Foto | Rasio tampil | Perlakuan |
+| --- | --- | --- |
+| `hero-forest` (potret) | 4:3 → 3:2 → 16:9 (desktop) | Crop lebar dari foto potret; `object-position: center 40%`; caption Fig. 01 |
+| `mission-seedling` | 4:3 → 4:5 | Potret di kiri; caption Fig. 02 |
+| `issue-*` | 3:2 → 4:5 | Satu foto per panel isu |
+| `impact-fern` | Band full-bleed 192–416px | Dekoratif (`alt=""`), jeda visual sebelum data |
+| `action-fern` | 16:10, desktop saja (D-12) | Caption Fig. 03 |
+| `join-leaves` | 4:3 → 3:4 | Latar hitam dipadukan dengan `mix-blend-mode: lighten` (D-13) |
+| `article-*` | 4:3; card utama mengisi tinggi 2 baris | `object-fit: cover`, zoom 1.03 saat hover |
+
+Aturan:
+
+- Semua foto `object-fit: cover`, radius 2px, tanpa bayangan, tanpa filter,
+  tanpa overlay gradient.
+- Tidak ada teks di atas foto (menghindari masalah kontras).
+- Visualisasi data dibuat dengan HTML + CSS (tanpa library chart) dan hanya
+  dengan angka yang bersumber.
+- Setiap `<img>` punya `alt` bermakna (atau `alt=""` bila dekoratif),
+  `width`/`height`, dan `loading="lazy"` di bawah layar pertama.
+- Caption menambah konteks (bukan mengulang `alt`).
+- Aset tetap 19 foto WebP dari Unsplash; tidak ada foto baru.
+
+---
+
+## 10. Animation Principles
+
+| Token | Nilai | Pemakaian |
+| --- | --- | --- |
+| `--duration-fast` | 160ms | Hover, warna |
+| `--duration-base` | 280ms | Ikon hamburger, modal, tab aktif |
+| `--duration-medium` | 400ms | Dropdown menu, buka/tutup accordion |
+| `--duration-slow` | 640ms | Reveal saat scroll, masuknya Hero |
+| `--ease-out` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Transisi umum |
+| `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Perubahan tinggi accordion & indikator + / − (mulai dan berhenti sama lembutnya) |
+
+- Animasi menjelaskan perubahan (menu terbuka, tab berganti, konten masuk).
+- **Link & garis bawah:** semua `<a>` mentransisikan `color` dan
+  `text-decoration-color` (280ms). Pola hover garis bawah: garis selalu ada
+  tetapi transparan, lalu memudar ke `currentColor` — dipakai di footer,
+  daftar isi Hero, judul card, dan link sumber. Tidak ada underline yang
+  muncul mendadak.
+- **Tombol:** saat ditekan (`:active`) bergeser 1px ke bawah sebagai umpan
+  balik sentuhan.
+- Reveal: fade + geser **16px**, satu kali per elemen. Elemen yang menjadi
+  target `scrollIntoView()` (judul Learn) **tidak** diberi `data-reveal`
+  agar posisi scroll tidak meleset.
+- Umumnya hanya `opacity`, `transform`, dan `clip-path` yang dianimasikan.
+  Pengecualian yang disengaja: tinggi isi accordion (`height: 0 → auto` lewat
+  `interpolate-size`), karena isi di bawahnya memang harus ikut bergeser.
+  Browser yang belum mendukungnya membuka accordion secara instan.
+- `prefers-reduced-motion: reduce` mematikan reveal, animasi Hero, dan smooth
+  scroll.
+- Tidak ada parallax, animasi berulang, atau count-up angka (D-10).
+
+---
+
+## 11. Responsive Guidelines
 
 Mobile-first dengan `min-width`:
 
-| Nama   | Min-width | Target                                   |
-| ------ | --------- | ---------------------------------------- |
-| base   | 0         | Ponsel (uji di 360px)                    |
-| `sm`   | 600px     | Ponsel besar / tablet kecil              |
-| `md`   | 768px     | Tablet potret                            |
-| `lg`   | 1024px    | Tablet lanskap / laptop — navbar desktop |
-| `xl`   | 1280px    | Desktop                                  |
+| Nama | Min-width | Perubahan utama |
+| --- | --- | --- |
+| base | 0 | Satu kolom; hamburger + dropdown; tabs digeser horizontal (menembus gutter); daftar isi sebagai list |
+| `md` | 768px | Grid 8 kolom; daftar isi 3 kolom; foto Mission 3:2; pilar 3 kolom; panel isu 2 kolom; statistik 2 kolom; artikel 2 kolom |
+| `lg` | 1024px | Grid 12 kolom; navbar desktop; komposisi Hero/Mission (foto + esai berdampingan)/Issues/Take Action/Join final; artikel 3 kolom + card utama |
+| `xl` | 1280px | Daftar isi 6 kolom; ledger statistik 5 \| 3 \| 3; toolbar Learn berdampingan |
 
-Catatan: CSS custom properties tidak bisa dipakai di dalam `@media`, jadi
-nilai breakpoint ditulis langsung dan dicatat di tabel ini sebagai acuan.
+Aturan:
+
+- Komposisi **berubah**, bukan sekadar mengecil (contoh: foto Take Action
+  disembunyikan di mobile, statistik ledger baru muncul di 1280px karena
+  kolom 3/12 terlalu sempit di 1024px).
+- Target sentuh minimal 44px untuk kontrol utama.
+- Tidak boleh ada overflow horizontal di 320–1920px (diuji otomatis).
+- CSS custom properties tidak bisa dipakai di `@media`, jadi nilai breakpoint
+  ditulis langsung dan dicatat di tabel ini.
 
 ---
 
-## 4. Penerapan per Section (ringkas)
+## 12. Accessibility
 
-Detail konten ada di `docs/sitemap.md`.
+Kontras (WCAG 2.x, dihitung):
 
-| Section                 | Tema   | Komposisi kunci                                                       |
-| ----------------------- | ------ | --------------------------------------------------------------------- |
-| Hero                    | Terang | Headline besar kiri, satu foto potret besar kanan yang menembus tepi layar |
-| Our Mission             | Terang | Teks editorial + foto besar; tiga pilar sebagai daftar bernomor bergaris tipis |
-| Environmental Issues    | Terang | Tabs: daftar topik di kiri, foto + penjelasan di kanan                 |
-| Environmental Impact    | Gelap  | Foto full-bleed sebagai pintu masuk; angka besar bersumber             |
-| Take Action             | Gelap  | Angka besar tipis (01–05) + accordion tips; foto pakis sticky (desktop) |
-| Learn & Discover        | Terang | Search + filter chip + grid card artikel + modal detail                |
-| Join the Movement       | Gelap  | Headline besar, satu CTA Lichen, foto daun tropis yang menyatu dengan latar |
-| Footer                  | Gelap  | Menyatu dengan Join the Movement                                       |
+| Pasangan | Rasio |
+| --- | --- |
+| Ink di Paper | 14.80 |
+| Ink Muted di Paper | 6.32 |
+| Forest 700 di Paper | 8.91 |
+| Bark di Paper | 5.54 |
+| Ink Muted di Sage 100 | 5.66 |
+| Forest 700 di Sage 100 | 7.98 |
+| Bark di Sage 100 | 4.96 |
+| Paper di Forest 700 (tombol primary) | 8.91 |
+| On Forest di Forest 800 | 10.91 |
+| On Forest Muted di Forest 800 | 6.76 |
+| Ochre di Forest 800 | 5.68 |
+| On Forest Muted di Forest 900 (footer) | 8.32 |
+| Forest 800 di On Forest (tombol inverse) | 10.91 |
+| Forest 900 di Ochre (hover inverse) | 6.99 |
+| Garis input/tab (`--color-line-strong`) — non-teks | ≥ 3.06 |
+
+Aturan lain: `scrollbar-gutter: stable` pada `<html>` agar halaman tidak
+bergeser saat menu/modal mengunci scroll; satu `h1`, heading berurutan, skip link, focus terlihat di semua
+tema (`--focus-color` per tema), atribut ARIA hanya bila perlu (tabs, menu,
+`aria-pressed`, `aria-live`), status aktif ditandai atribut ARIA yang juga
+dipakai CSS sebagai selector.
+
+---
+
+## 13. Design Treatment per Section
+
+Detail konten: `docs/sitemap.md`.
+
+| Section | Tema | Treatment |
+| --- | --- | --- |
+| **Hero** (sampul) | Paper | Kicker mono Bark; `h1` 104px dua baris penuh lebar; kolom 4/12 berisi lead, tombol primary + secondary, catatan sumber; foto hutan 16:9 di 8/12 dengan caption Fig. 01; daftar isi "In this journal" 01–06 |
+| **01 Our Mission** | Paper | Foto potret 5/12 kiri; kolom kanan setinggi foto: judul + intro di atas, catatan "How we work" (standar editorial EARTHORA) di dasar kolom sejajar dasar foto; tiga pilar sebagai kolom bergaris, bukan card |
+| **02 Environmental Issues** | Sage | Kepala split; tab sebagai pembatas halaman bernomor; panel: foto 4:5 + paragraf pembuka besar + "Why it matters" sebagai daftar bergaris + link artikel terkait |
+| **03 Environmental Impact** | Deep Forest | Kepala split; band foto pakis full-bleed; ledger data: 1.55°C raksasa (5 kolom, dua baris) diikuti skala pemanasan bersumber + empat statistik 2×2; topik mono ochre; sumber mono |
+| **04 Take Action** | Paper | Judul, lead, dan foto pakis (Fig. 03) sticky di kiri; accordion lima aksi di kanan |
+| **05 Learn & Discover** | Paper | Kepala split; toolbar search + chip dengan garis bawah; status mono; grid artikel dengan card pertama sebagai cerita utama 2×2 |
+| **06 Join the Movement** | Deep Forest | Judul display; tombol inverse + secondary; foto daun menyatu latar (lighten); tiga tautan organisasi dengan ↗ |
+| **Footer** | Night Forest | Satu tingkat lebih gelap dari Join; logo, tagline, dua kolom tautan berlabel mono ochre (hover: teks & garis bawah memudar ke ochre), baris bawah mono dengan link "Back to top ↑" |
+
+Ritme tema: **Paper · Paper · Sage · Forest · Paper · Paper · Forest · Night**
+— tidak selang-seling otomatis; hijau hanya di bab bukti dan bab penutup.
+
+---
+
+## 14. Prinsip Anti-AI-Slop
+
+Yang **tidak** dipakai, beserta penggantinya:
+
+| Dihindari | Pengganti di EARTHORA |
+| --- | --- |
+| Gradient dekoratif | Warna solid; tidak ada gradient sama sekali |
+| Glassmorphism, blur | Tidak ada |
+| Floating card, bento grid | Garis tipis + grid editorial |
+| Badge / pill label di setiap section | Penanda bab mono tanpa latar |
+| Rounded corner di semua elemen | 2px foto, 6px kontrol, 10px modal |
+| Shadow di mana-mana | Satu shadow: modal |
+| Ikon dekoratif | Ikon hanya untuk aksi: menu, close, panah, search, tautan luar |
+| Heading superbesar di setiap section | Ukuran display hanya di Hero, Join, dan satu angka statistik |
+| Animasi scroll berlebihan | Satu jenis reveal 16px, sekali, menghormati reduced motion |
+| Layout simetris berulang | Tujuh pola komposisi berbeda di atas satu grid |
+| Elemen pengisi ruang kosong | Ruang kosong hanya diisi konten yang menambah pemahaman (contoh: skala pemanasan, standar editorial). Jika tidak ada konten bermakna, whitespace dibiarkan |
+| Statistik tanpa sumber | Setiap angka: lembaga, tahun, tautan |
+
+**Uji sebelum menambah elemen:** "Fungsi apa yang hilang jika elemen ini
+dihapus?" Jika jawabannya "tidak ada", jangan tambahkan.

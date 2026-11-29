@@ -177,7 +177,7 @@ function handleTabKeydown(event, tabs, panels) {
 | Uji manual | Hasil |
 | --- | --- |
 | Muat halaman | Hanya panel "Climate Change" tampil, tab 01 aktif |
-| Klik "Ocean Pollution" | Panel laut tampil, tab berwarna hijau (desktop) / gelap (mobile) |
+| Klik "Ocean Pollution" | Panel laut tampil, garis hijau tebal muncul di atas tab "Ocean Pollution" |
 | Tab ke daftar tab, tekan ↓ | Pindah ke tab berikutnya; setelah tab 05 kembali ke 01 |
 | Tekan `End` / `Home` | Lompat ke tab terakhir / pertama |
 | Klik "Read related articles" di Deforestation | Halaman bergulir ke Learn, filter "Forests" aktif, 2 artikel tampil |
